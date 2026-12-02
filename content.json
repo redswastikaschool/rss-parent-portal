@@ -200,6 +200,8 @@
    }
   },
   {
+   "collapse": false,
+   "hidden": true,
    "icon": "p1",
    "id": "p1-2027",
    "parent": "level",
@@ -470,8 +472,8 @@
    },
    "thumb": "",
    "title": {
-    "en": "Joining Primary 1 in 2027",
-    "zh": "2027年一年级新生"
+    "en": "Joining Primary 1 in 2028",
+    "zh": "2028年一年级新生"
    }
   },
   {
@@ -3902,5 +3904,5 @@
   }
  ],
  "version": 2,
- "publishedAt": 1796221359218
+ "publishedAt": 1796229590346
 }
