@@ -529,14 +529,6 @@
      "id": "resources",
      "links": [
       {
-       "kind": "pdf",
-       "label": {
-        "en": "2026 Primary 1 booklist",
-        "zh": "2026年一年级书单"
-       },
-       "url": "https://drive.google.com/file/d/1OYWn__aS-5RvORaMcj1RDNLs8_A5Yzai/view?usp=sharing"
-      },
-      {
        "kind": "form",
        "label": {
         "en": "School helpline form (MIMS and SLS)",
@@ -713,14 +705,6 @@
      "id": "resources",
      "links": [
       {
-       "kind": "pdf",
-       "label": {
-        "en": "2026 Primary 2 booklist",
-        "zh": "2026年二年级书单"
-       },
-       "url": "https://drive.google.com/file/d/108KekxAn5Ay7v75nAUiPbzUlH8XfqJLG/view?usp=sharing"
-      },
-      {
        "kind": "form",
        "label": {
         "en": "School helpline form (MIMS and SLS)",
@@ -893,14 +877,6 @@
      "id": "resources",
      "links": [
       {
-       "kind": "pdf",
-       "label": {
-        "en": "2026 Primary 3 booklist",
-        "zh": "2026年三年级书单"
-       },
-       "url": "https://drive.google.com/file/d/1vvGJKp91xhh_3gX5OA1Y6nzRMIbu7fJ8/view?usp=sharing"
-      },
-      {
        "kind": "form",
        "label": {
         "en": "School helpline form (MIMS and SLS)",
@@ -1058,14 +1034,6 @@
      },
      "id": "resources",
      "links": [
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "2026 Primary 4 booklist",
-        "zh": "2026年四年级书单"
-       },
-       "url": "https://drive.google.com/file/d/10_SiFaqpj5KOkSsr90c8YBY6q83rtvht/view?usp=sharing"
-      },
       {
        "kind": "form",
        "label": {
@@ -1262,14 +1230,6 @@
      },
      "id": "resources",
      "links": [
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "2026 Primary 5 booklist",
-        "zh": "2026年五年级书单"
-       },
-       "url": "https://drive.google.com/file/d/1tOIHn6kYiyZJyrlelW0ZaEdx3k-iTPRP/view?usp=sharing"
-      },
       {
        "kind": "form",
        "label": {
@@ -1551,14 +1511,6 @@
      },
      "id": "resources",
      "links": [
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "2026 Primary 6 booklist",
-        "zh": "2026年六年级书单"
-       },
-       "url": "https://drive.google.com/file/d/1KDD_v5uE8Svsd0YrKLbVcZfi28eRSHJA/view?usp=sharing"
-      },
       {
        "kind": "form",
        "label": {
@@ -1845,38 +1797,6 @@
      "id": "term-letters",
      "links": [
       {
-       "kind": "pdf",
-       "label": {
-        "en": "Term 3 welcome letter 2026",
-        "zh": "2026年第三学期欢迎信"
-       },
-       "url": "https://drive.google.com/file/d/1oxMube88tbBaCqU4Yofm2hVXUI4KJmiT/view"
-      },
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "End of Term 2 letter 2026",
-        "zh": "2026年第二学期结束信"
-       },
-       "url": "https://drive.google.com/file/d/1NqN3JUEEVeeROfIFxI1zJPaB2uznecby/view"
-      },
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "End of Term 1 letter 2026",
-        "zh": "2026年第一学期结束信"
-       },
-       "url": "https://drive.google.com/file/d/1xFdnY8eGirFbAYn2BNzdWadyHQe7eG91/view"
-      },
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "Term 1 welcome letter 2026",
-        "zh": "2026年第一学期欢迎信"
-       },
-       "url": "https://drive.google.com/file/d/1nU3VHEJpSlP-cQnA7uE_UNqAVNwEtAYv/view"
-      },
-      {
        "kind": "web",
        "label": {
         "en": "All term letters",
@@ -1944,7 +1864,7 @@
        "items": [
         {
          "date": "2026-10-27",
-         "kind": "image",
+         "kind": "pdf",
          "name": "Homework Guidelines",
          "url": "https://drive.google.com/file/d/1tmFV3a5D21hA4_4JE4z3v1_avjsru_L1/view"
         }
@@ -1957,7 +1877,7 @@
        "levels": [
         "all"
        ],
-       "url": "https://docs.google.com/folderview?id=1uRdjYce8X_H40hJt3iZBfPMhcilHc3sl"
+       "url": "https://drive.google.com/drive/u/1/folders/1UUlDdl6SDGosLpeGMURQaVNpM0NnM7h4"
       }
      ],
      "rows": [],
@@ -2051,7 +1971,7 @@
        "levels": [
         "all"
        ],
-       "url": "https://docs.google.com/folderview?id=18W-V6mQh9nMCY-V0QymX5MRbvLMRGENn"
+       "url": "https://drive.google.com/drive/u/1/folders/1iQQWg53Ykoq7QmaZcZj1nBQ7Rm1iuyBY"
       }
      ],
      "rows": [],
@@ -2069,60 +1989,21 @@
       "en": "",
       "zh": ""
      },
+     "group": {
+      "en": "",
+      "zh": ""
+     },
      "id": "conference",
      "links": [
       {
-       "kind": "pdf",
-       "label": {
-        "en": "P2 parent conference 2026",
-        "zh": "2026年二年级家长会"
-       },
-       "url": "https://drive.google.com/file/d/1cmCH4YCAqhsZ3vpWbjpTX1HNg_iTGHwh/view"
-      },
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "P3 & P4 parent conference 2026",
-        "zh": "2026年三、四年级家长会"
-       },
-       "url": "https://drive.google.com/file/d/1pbQKubWYmmM1k5tZj_9f7a04UknWYK14/view"
-      },
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "P5 & P6 parent conference 2026",
-        "zh": "2026年五、六年级家长会"
-       },
-       "url": "https://drive.google.com/file/d/1YH70zXdW2t7Gv99TpC905SNOGmG3AMDW/view"
-      },
-      {
        "checked": "2026-12-02",
-       "items": [
-        {
-         "date": "2026-01-18",
-         "kind": "pdf",
-         "name": "P3 & P4 Parent Conference 2026 PG",
-         "url": "https://drive.google.com/file/d/1pbQKubWYmmM1k5tZj_9f7a04UknWYK14/view"
-        },
-        {
-         "date": "2026-01-18",
-         "kind": "pdf",
-         "name": "P5 & P6 Parent Conference 2026 PG",
-         "url": "https://drive.google.com/file/d/1YH70zXdW2t7Gv99TpC905SNOGmG3AMDW/view"
-        },
-        {
-         "date": "2026-01-17",
-         "kind": "pdf",
-         "name": "P2 Parent Conference 2026 PG",
-         "url": "https://drive.google.com/file/d/1cmCH4YCAqhsZ3vpWbjpTX1HNg_iTGHwh/view"
-        }
-       ],
+       "items": [],
        "kind": "folder",
        "label": {
         "en": "All parent conference slides",
         "zh": "所有家长会简报"
        },
-       "url": "https://docs.google.com/folderview?id=1b8O4aCSSQiTxf6U9Q70_ospMuRonSWiR"
+       "url": "https://drive.google.com/drive/u/1/folders/1OYmxXijI9Ybett8pxnVJoKx0sFFHZ-Fc"
       }
      ],
      "rows": [],
@@ -2140,72 +2021,46 @@
       "en": "",
       "zh": ""
      },
+     "group": {
+      "en": "",
+      "zh": ""
+     },
      "id": "rss-link",
      "links": [
       {
-       "kind": "web",
-       "label": {
-        "en": "2025 yearbook (read online)",
-        "zh": "2025年年刊（在线阅读）"
-       },
-       "url": "https://online.fliphtml5.com/cjnla/boly/"
-      },
-      {
-       "checked": "2026-12-02",
+       "checked": "2026-12-03",
        "items": [
         {
-         "date": "2025-12-28",
+         "date": "2026-12-02",
          "kind": "pdf",
-         "name": "Red Swastika School Yearbook 2025",
-         "url": "https://drive.google.com/file/d/15hRcO9lBt4F2bMPIwKZs7VgU0Vc1PqeQ/view"
-        }
-       ],
-       "kind": "folder",
-       "label": {
-        "en": "2025 RSS yearbook",
-        "zh": "2025年卍慈年刊"
-       },
-       "url": "https://drive.google.com/drive/folders/1FgywWPSPQJ3SUOHcpKqiwb5HUxywqNmE"
-      },
-      {
-       "checked": "2026-12-02",
-       "items": [
-        {
-         "date": "2024-11-21",
-         "kind": "pdf",
-         "name": "RSS Link 2024 Mid Year",
-         "url": "https://drive.google.com/file/d/1G9tvjLyfbTNt3O_rQjIDbZMlFV7aBt_M/view"
+         "name": "RSS 70th Anniversary Magazine-FA",
+         "url": "https://drive.google.com/file/d/1PCVza03EFvOVdV9ilzQ7S6nVdZhbsT4u/view?usp=drivesdk"
         },
         {
-         "date": "2024-11-21",
+         "date": "2026-12-02",
          "kind": "pdf",
          "name": "RSS Link 2024 Year End",
-         "url": "https://drive.google.com/file/d/1maUjNpVWN28mWIRxQu-gVygVckVREZYB/view"
-        }
-       ],
-       "kind": "folder",
-       "label": {
-        "en": "2024 RSS Link",
-        "zh": "2024年卍慈校刊"
-       },
-       "url": "https://drive.google.com/drive/folders/1i7v3p08BjJKJYXSQonIJArU38-uRqeSq"
-      },
-      {
-       "checked": "2026-12-02",
-       "items": [
+         "url": "https://drive.google.com/file/d/1hlYkGPXiyqOS1z8zT-wjQLTYLchdN1px/view?usp=drivesdk"
+        },
         {
-         "date": "2026-09-15",
+         "date": "2026-12-02",
          "kind": "pdf",
-         "name": "RSS 70th Ann Magazine-FA",
-         "url": "https://drive.google.com/file/d/1kesNyRJZs5wrgiJ4v8JpCtF8ZpSG2bym/view"
+         "name": "RSS Link 2024 Mid Year",
+         "url": "https://drive.google.com/file/d/1ipHghfnN-1Dp1Wqf_9bPvDMFatR6WWDS/view?usp=drivesdk"
+        },
+        {
+         "date": "2026-12-02",
+         "kind": "pdf",
+         "name": "Red Swastika School Yearbook 2025",
+         "url": "https://drive.google.com/file/d/12vny67rl7Wpmda5fXcLNyMo9US3iVieB/view?usp=drivesdk"
         }
        ],
        "kind": "folder",
        "label": {
-        "en": "RSS 70th anniversary coffee table book",
-        "zh": "卍慈70周年纪念册"
+        "en": "RSS Link, yearbook and Anniversary book",
+        "zh": "校刊、年刊与周年纪念册"
        },
-       "url": "https://drive.google.com/drive/folders/1XDQ3qS20ZcIEFy1H_YJQTkcBbjzrqVw9"
+       "url": "https://drive.google.com/drive/u/1/folders/1dzLWxvwg7zShFuYjNlJ1k_yIE_v8QoZI"
       }
      ],
      "rows": [],
@@ -2287,6 +2142,7 @@
         "en": "P1 booklist 2027",
         "zh": "P1 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p1"
        ],
@@ -2298,6 +2154,7 @@
         "en": "P2 booklist 2027",
         "zh": "P2 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p2"
        ],
@@ -2309,6 +2166,7 @@
         "en": "P3 booklist 2027",
         "zh": "P3 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p3"
        ],
@@ -2320,6 +2178,7 @@
         "en": "P4 booklist 2027",
         "zh": "P4 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p4"
        ],
@@ -2331,6 +2190,7 @@
         "en": "P5 (4S) booklist 2027",
         "zh": "P5 (4S) 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p5"
        ],
@@ -2342,6 +2202,7 @@
         "en": "P5 (4S1H) booklist 2027",
         "zh": "P5 (4S1H) 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p5"
        ],
@@ -2353,6 +2214,7 @@
         "en": "P6 (2S2FMAMT) booklist 2027",
         "zh": "P6 (2S2FMAMT) 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p6"
        ],
@@ -2364,6 +2226,7 @@
         "en": "P6 (3S1F) booklist 2027",
         "zh": "P6 (3S1F) 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p6"
        ],
@@ -2375,6 +2238,7 @@
         "en": "P6 (3S1FMT) booklist 2027",
         "zh": "P6 (3S1FMT) 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p5"
        ],
@@ -2386,6 +2250,7 @@
         "en": "P6 (4S) booklist 2027",
         "zh": "P6 (4S) 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p6"
        ],
@@ -2397,6 +2262,7 @@
         "en": "P6 (4S1H) booklist 2027",
         "zh": "P6 (4S1H) 2027年书单"
        },
+       "levelSec": "resources",
        "levels": [
         "p6"
        ],
@@ -3875,6 +3741,6 @@
    }
   }
  ],
- "version": 2,
- "publishedAt": 1796252851269
+ "version": 3,
+ "publishedAt": 1796255486603
 }
