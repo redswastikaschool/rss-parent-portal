@@ -139,6 +139,16 @@
   "whatsup": [
    {
     "caption": {
+     "en": "P6 Learning Journey to SCCC 2026",
+     "zh": "2026年六年级 SCCC 学习之旅"
+    },
+    "hidden": false,
+    "id": "w2",
+    "photo": "img/upload-9535fbbc876b981eea9ac62946fbe8a7.jpg",
+    "url": "https://www.instagram.com/p/Deq16MpGROb/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+   },
+   {
+    "caption": {
      "en": "75 Years Together, Shining as One RSS: Children's Day cum Mid-Autumn Festival 2026",
      "zh": "圆月耀75 童心满卍慈：2026年儿童节暨中秋节庆祝会"
     },
@@ -146,16 +156,6 @@
     "id": "w1",
     "photo": "img/poster-75.jpg",
     "url": "https://www.instagram.com/p/DcxC6LvmX7b/"
-   },
-   {
-    "caption": {
-     "en": "P6 Learning Journey to SCCC 2026",
-     "zh": "2026年六年级 SCCC 学习之旅"
-    },
-    "hidden": false,
-    "id": "w2",
-    "photo": "",
-    "url": ""
    }
   ]
  },
@@ -485,6 +485,10 @@
       "en": "Your child's form teacher and subject teachers for 2026.",
       "zh": "2026年一年级班主任及科任老师名单。"
      },
+     "group": {
+      "en": "",
+      "zh": ""
+     },
      "id": "teachers",
      "links": [
       {
@@ -496,6 +500,7 @@
        "url": "https://drive.google.com/file/d/1HT6ADADShYzT6NwTWJUl7W4ld-29GyWy/view"
       },
       {
+       "items": [],
        "kind": "folder",
        "label": {
         "en": "Parent conference slides 2026",
@@ -505,6 +510,10 @@
       }
      ],
      "rows": [],
+     "sub": {
+      "en": "",
+      "zh": ""
+     },
      "title": {
       "en": "Teachers and parent conference",
       "zh": "老师与家长会"
@@ -3893,5 +3902,5 @@
   }
  ],
  "version": 2,
- "publishedAt": 1796201255382
+ "publishedAt": 1796221359218
 }
