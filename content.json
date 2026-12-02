@@ -1812,7 +1812,7 @@
      "id": "handbook",
      "links": [
       {
-       "kind": "pdf",
+       "kind": "web",
        "label": {
         "en": "Student Handbook 2026",
         "zh": "2026年学生手册"
@@ -1820,7 +1820,7 @@
        "levels": [
         "all"
        ],
-       "url": "https://drive.google.com/file/d/1CTy1mCLPprOya2RldY5qCkLjtMXKsVbT/view?usp=drive_link"
+       "url": "https://drive.google.com/drive/u/1/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW"
       }
      ],
      "rows": [],
@@ -1837,6 +1837,10 @@
      "body": {
       "en": "Letters the school sent through Parents Gateway, newest first.",
       "zh": "学校通过家长通发出的通讯，最新的在前。"
+     },
+     "group": {
+      "en": "",
+      "zh": ""
      },
      "id": "term-letters",
      "links": [
@@ -1873,40 +1877,7 @@
        "url": "https://drive.google.com/file/d/1nU3VHEJpSlP-cQnA7uE_UNqAVNwEtAYv/view"
       },
       {
-       "checked": "2026-12-02",
-       "items": [
-        {
-         "date": "2026-08-11",
-         "kind": "pdf",
-         "name": "Term 3 Welcome Letter 2026",
-         "url": "https://drive.google.com/file/d/1oxMube88tbBaCqU4Yofm2hVXUI4KJmiT/view"
-        },
-        {
-         "date": "2026-05-18",
-         "kind": "pdf",
-         "name": "2026 End of Term 2 Letter",
-         "url": "https://drive.google.com/file/d/1NqN3JUEEVeeROfIFxI1zJPaB2uznecby/view"
-        },
-        {
-         "date": "2026-03-02",
-         "kind": "pdf",
-         "name": "2026 End of Term 1 Letter",
-         "url": "https://drive.google.com/file/d/1xFdnY8eGirFbAYn2BNzdWadyHQe7eG91/view"
-        },
-        {
-         "date": "2026-01-05",
-         "kind": "pdf",
-         "name": "Term 1 School Welcome Letter 2026",
-         "url": "https://drive.google.com/file/d/1nU3VHEJpSlP-cQnA7uE_UNqAVNwEtAYv/view"
-        },
-        {
-         "date": "2025-12-23",
-         "kind": "pdf",
-         "name": "RSS Canteen Stall Menus 2026 updated 2 Jan 2026",
-         "url": "https://drive.google.com/file/d/13GNF1OjkXWY6oTXcaSVsLiGEUlAJXvn2/view"
-        }
-       ],
-       "kind": "folder",
+       "kind": "web",
        "label": {
         "en": "All term letters",
         "zh": "所有学期通讯"
@@ -1914,7 +1885,7 @@
        "levels": [
         "all"
        ],
-       "url": "https://docs.google.com/folderview?id=1MM6a9yhf9PVvh07Brhk1OUdGH7UPff3S"
+       "url": "https://drive.google.com/drive/u/1/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW"
       }
      ],
      "rows": [],
@@ -2317,7 +2288,7 @@
         "zh": "P1 2027年书单"
        },
        "levels": [
-        "p1-2027"
+        "p1"
        ],
        "url": "https://drive.google.com/file/d/1j__R6r5ykaD2ubcwqFlfImo7gpsnyQeu/view?usp=sharing"
       },
@@ -2328,7 +2299,7 @@
         "zh": "P2 2027年书单"
        },
        "levels": [
-        "p1"
+        "p2"
        ],
        "url": "https://drive.google.com/file/d/1IxcnkqJX19EPFUcxROnUaUsT81prt6_r/view?usp=sharing"
       },
@@ -2339,7 +2310,7 @@
         "zh": "P3 2027年书单"
        },
        "levels": [
-        "p2"
+        "p3"
        ],
        "url": "https://drive.google.com/file/d/1JEJ4glNM7uCvDPuH2sZz6q8Gaflt6KGY/view?usp=sharing"
       },
@@ -2350,7 +2321,7 @@
         "zh": "P4 2027年书单"
        },
        "levels": [
-        "p3"
+        "p4"
        ],
        "url": "https://drive.google.com/file/d/1mu7803xRS1Pj30BLeASW-XGn9CsqNPHp/view?usp=sharing"
       },
@@ -2361,7 +2332,7 @@
         "zh": "P5 (4S) 2027年书单"
        },
        "levels": [
-        "p4"
+        "p5"
        ],
        "url": "https://drive.google.com/file/d/1SrBOYUylLIU2RblWlfVmPKoA7Dg2iRiO/view?usp=sharing"
       },
@@ -2372,7 +2343,7 @@
         "zh": "P5 (4S1H) 2027年书单"
        },
        "levels": [
-        "p4"
+        "p5"
        ],
        "url": "https://drive.google.com/file/d/1pi1bukzj6szlh8aVGt1nYuoxO6BHJei0/view?usp=sharing"
       },
@@ -2383,7 +2354,7 @@
         "zh": "P6 (2S2FMAMT) 2027年书单"
        },
        "levels": [
-        "p5"
+        "p6"
        ],
        "url": "https://drive.google.com/file/d/1_wGQTU-bS8YcTiHtLpWx24ELqTukIKVJ/view?usp=sharing"
       },
@@ -2394,7 +2365,7 @@
         "zh": "P6 (3S1F) 2027年书单"
        },
        "levels": [
-        "p5"
+        "p6"
        ],
        "url": "https://drive.google.com/file/d/1n_n-uoDh9MJZyqors_tdBOyMAspGX_7N/view?usp=sharing"
       },
@@ -2416,7 +2387,7 @@
         "zh": "P6 (4S) 2027年书单"
        },
        "levels": [
-        "p5"
+        "p6"
        ],
        "url": "https://drive.google.com/file/d/1-xyLHaGtc3xk_pQepI38MRKnny4jI1NA/view?usp=sharing"
       },
@@ -2427,7 +2398,7 @@
         "zh": "P6 (4S1H) 2027年书单"
        },
        "levels": [
-        "p5"
+        "p6"
        ],
        "url": "https://drive.google.com/file/d/1fhSc_PFatUQuGUI7lggVlzni9TOuQt1b/view?usp=sharing"
       },
@@ -3432,7 +3403,7 @@
         },
         {
          "date": "2026-08-03",
-         "kind": "video",
+         "kind": "pdf",
          "name": "Parenting in the Digital Age Raising Safe & Confident Children-20260728-1080p",
          "url": "https://drive.google.com/file/d/1ykFuVq54Dis8CVjfRJcow_g2Mzfa1fXb/view"
         }
@@ -3442,7 +3413,7 @@
         "en": "Webinar materials",
         "zh": "研讨会资料"
        },
-       "url": "https://docs.google.com/folderview?id=1jB9plw1PYOqdAOikAUyXwxo6pTcTufBt"
+       "url": "https://drive.google.com/drive/u/1/folders/107R6QBVo24iqQfSOfSbJrlQrnYml2IfM"
       }
      ],
      "rows": [],
@@ -3473,7 +3444,7 @@
         },
         {
          "date": "2026-02-03",
-         "kind": "video",
+         "kind": "pdf",
          "name": "Video Recording for Parent Engagement Forum 30 Jan 2026",
          "url": "https://drive.google.com/file/d/1pTUFCyzJoQ3o6wdBMayKEtRRXc52z2md/view"
         }
@@ -3483,7 +3454,7 @@
         "en": "Forum materials",
         "zh": "交流会资料"
        },
-       "url": "https://docs.google.com/folderview?id=1grn2ufuh9BhsyN23bblcRxut2cQCITtV"
+       "url": "https://drive.google.com/drive/u/1/folders/1Ih-thiMcs0tH3j9Ikfyc8ECXZLGV98P9"
       }
      ],
      "rows": [],
@@ -3508,19 +3479,19 @@
        "items": [
         {
          "date": "2026-04-26",
-         "kind": "doc",
+         "kind": "pdf",
          "name": "01 AI Infographic for Parents",
          "url": "https://drive.google.com/file/d/13KNrY4fVwmO8MysportNY0ubWj1TI3Y9/view"
         },
         {
          "date": "2026-04-26",
-         "kind": "doc",
+         "kind": "pdf",
          "name": "02 A Parent's Guide to Generative AI Tools for Learning",
          "url": "https://drive.google.com/file/d/18dFhJkwDZfV0Nw2YGnWdrvnK7kJwDZSN/view"
         },
         {
          "date": "2026-04-26",
-         "kind": "doc",
+         "kind": "pdf",
          "name": "03 Useful Links for Parents",
          "url": "https://docs.google.com/document/d/1vioJ7ilsO0pmb6n7Rg7oEHQbUhnOHuGqthgSDags3OI/edit"
         }
@@ -3530,7 +3501,7 @@
         "en": "AI in primary schools",
         "zh": "人工智能在小学"
        },
-       "url": "https://docs.google.com/folderview?id=16uB_VbFSvRuEvKbNQ87wSGVK3OPaaW7E"
+       "url": "https://drive.google.com/drive/u/1/folders/1PwLFc91LDY-RsrjdoWzhZaUTj_bDuVCp"
       }
      ],
      "rows": [],
@@ -3561,48 +3532,48 @@
         },
         {
          "date": "2026-05-14",
-         "kind": "doc",
+         "kind": "pdf",
          "name": "09 Useful Links for Parents on Addressing Bullying",
          "url": "https://drive.google.com/file/d/1ic8AFQ4zrnoeJrV4CqEov5PjXLLYZmKo/view"
         },
         {
-         "date": "2026-05-13",
+         "date": "2026-05-14",
          "kind": "pdf",
          "name": "01 Playing, teasing or bullying Here’s why investigating intention matters",
          "url": "https://drive.google.com/file/d/1-Wt-owsZG8BrqxRRYzIl-F4C6HHx4iPo/view"
         },
         {
-         "date": "2026-05-13",
+         "date": "2026-05-14",
          "kind": "pdf",
          "name": "02 4 strategies to help your child navigate bullying situations",
          "url": "https://drive.google.com/file/d/11RO4MiHjWcSVFvcFN5tYF8ztcrkQngLC/view"
         },
         {
-         "date": "2026-05-13",
+         "date": "2026-05-14",
          "kind": "pdf",
          "name": "03 What can I do if my child is a victim of hurtful behaviours and bullying",
          "url": "https://drive.google.com/file/d/1lSS5MMxLPcucV05D8v_t7pI689FxOAjR/view"
         },
         {
-         "date": "2026-05-13",
+         "date": "2026-05-14",
          "kind": "pdf",
          "name": "04 How to help your child come to terms with bullying",
          "url": "https://drive.google.com/file/d/16Shn_ZdXT4eAxrBrV9QpXwI5cxWS--yw/view"
         },
         {
-         "date": "2026-05-13",
+         "date": "2026-05-14",
          "kind": "pdf",
          "name": "05 Helping your child navigate the online world",
          "url": "https://drive.google.com/file/d/11In-Be-RUu9fCGbdR7iIPUJf50re37yw/view"
         },
         {
-         "date": "2026-05-13",
+         "date": "2026-05-14",
          "kind": "pdf",
          "name": "06 Cyber bullying What parents need to know",
          "url": "https://drive.google.com/file/d/1VyYxM0k6JQGFRf28Lh5eMM9l0_zoYj3o/view"
         },
         {
-         "date": "2026-05-13",
+         "date": "2026-05-14",
          "kind": "pdf",
          "name": "07 Fight a cyber bully or… Why managing students’ cyber well-being matters",
          "url": "https://drive.google.com/file/d/1a4dw9ka2P7d0Lvzje2YBNUDEhXbbICpU/view"
@@ -3613,7 +3584,7 @@
         "en": "Parent resources on bullying",
         "zh": "反霸凌家长资源包"
        },
-       "url": "https://docs.google.com/folderview?id=1a5hTOgjSB9lbFBZ5tNODAcRNO8l2rCmp"
+       "url": "https://drive.google.com/drive/u/1/folders/1KwxN0uUGsCo-fdHUvk2HaLWL1shN9h_X"
       }
      ],
      "rows": [],
@@ -3656,7 +3627,7 @@
         },
         {
          "date": "2026-05-16",
-         "kind": "image",
+         "kind": "pdf",
          "name": "Supporting our student's growth through Weighted Assessment",
          "url": "https://drive.google.com/file/d/1CdPp9KEt1EFVkvlarnEsWJn7yb-PZtdu/view"
         }
@@ -3666,7 +3637,7 @@
         "en": "Well-being resources for parents",
         "zh": "身心健康家长资源"
        },
-       "url": "https://docs.google.com/folderview?id=1bwMK4mSopVBf1B_tile6onrCVBrfw7iG"
+       "url": "https://drive.google.com/drive/u/1/folders/1tdvjye7HuM3uLsbEzrM4ycNV-98bugda"
       }
      ],
      "rows": [],
@@ -3746,6 +3717,7 @@
      "id": "who",
      "links": [
       {
+       "hidden": true,
        "kind": "page",
        "label": {
         "en": "Teachers list",
@@ -3904,5 +3876,5 @@
   }
  ],
  "version": 2,
- "publishedAt": 1796229590346
+ "publishedAt": 1796252851269
 }
