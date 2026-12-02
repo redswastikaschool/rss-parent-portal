@@ -204,7 +204,7 @@ footer.foot{background:var(--navy2);color:#d6daf3;padding:44px 0 30px;margin-top
 @media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 .fbrand{display:flex;gap:14px;align-items:center}
 .fbrand .cw{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.fbrand img{height:48px}
-.fbrand b{display:block;color:#fff;font-size:17px}.fbrand .cn{font:900 18px "Noto Serif SC",serif;color:#ff9da1;letter-spacing:.06em}
+.fbrand .ftx{display:grid;gap:4px;line-height:1.25}.fbrand b{display:block;color:#fff;font-size:16px;font-weight:700}.fbrand .cn{display:block;font:900 18px/1.2 "Noto Serif SC",serif;color:#ff9da1;letter-spacing:.08em}.fbrand .vals{display:block;font-size:13px;color:#c3c8e8;letter-spacing:.02em}:lang(zh) .fbrand .vals,.zh .fbrand .vals{letter-spacing:.12em}
 footer h4{margin:0 0 10px;color:#fff;font-size:14px}
 footer p{margin:0 0 6px;font-size:14.5px}footer a{color:#fff;font-weight:600}
 .fbot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:18px;font-size:13.5px}
@@ -393,8 +393,7 @@ const T={
 };
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 let C=null,route='',staffUrl='',lang='en',kidsL=[],mode='live',previewing=false,q='',menuOpen=false,searchOpen=false;
-try{lang=localStorage.getItem('rss-lang')||'en';kidsL=JSON.parse(localStorage.getItem('rss-kids')||'[]');if(!Array.isArray(kidsL))kidsL=[];const old=localStorage.getItem('rss-level');if(old&&!kidsL.length)kidsL=[old]}catch(e){kidsL=[]}
-const saveKids=()=>{try{localStorage.setItem('rss-kids',JSON.stringify(kidsL))}catch(e){}};
+try{lang=localStorage.getItem('rss-lang')||'en';localStorage.removeItem('rss-kids');localStorage.removeItem('rss-level')}catch(e){kidsL=[]}
 const zh=()=>lang==='zh';
 const here=()=>mode==='export'?route:location.hash.slice(1);
 const t=k=>(T[k]||[k,k])[zh()?1:0];
@@ -440,16 +439,16 @@ function header(){
  +'<button class="ib menubtn" id="menuBtn" aria-expanded="'+menuOpen+'" aria-label="'+esc(t('menu'))+'">'+icon(menuOpen?'close':'menu')+'</button></div></div>'
  +'<div class="searchbox'+(searchOpen?' open':'')+'"><div class="wrap"><label class="sr" for="q">'+esc(t('search'))+'</label><input id="q" type="search" autocomplete="off" placeholder="'+esc(t('searchPh'))+'" value="'+esc(q)+'"><div id="res"></div></div></div></header>'}
 function footer(){
- return'<footer class="foot"><div class="wrap"><div class="fgrid"><div class="fbrand"><span class="cw"><img src="'+esc(asset('img/crest.png'))+'" alt=""></span><span><span class="cn">卍慈学校</span><b>Red Swastika School</b><span>'+'Respect · Care · Integrity · Agility · Gratitude · Innovation'+'</span></span></div>'
+ return'<footer class="foot"><div class="wrap"><div class="fgrid"><div class="fbrand"><span class="cw"><img src="'+esc(asset('img/crest.png'))+'" alt=""></span><span class="ftx"><span class="cn">卍慈学校</span><b>Red Swastika School</b><span class="vals">'+(zh()?'恭 · 宽 · 信 · 敏 · 惠':'Respect · Care · Integrity · Agility · Gratitude')+'</span></span></div>'
  +'<div><h4>'+esc(t('visit'))+'</h4><p>350 Bedok North Avenue 3<br>Singapore 469719</p></div>'
  +'<div><h4>'+esc(t('call'))+'</h4><p>6443 0380 · '+esc(t('hours'))+'</p><p>redswastika@moe.edu.sg</p><p><a href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.redswastika.moe.edu.sg/" target="_blank" rel="noopener">'+esc(t('website'))+'</a></p></div></div>'
  +'<div class="fbot"><span>® Red Swastika School '+new Date().getFullYear()+'</span>'+(mode==='live'?'<a class="staff" href="#staff">'+esc(t('staff'))+'</a>':staffUrl?'<a class="staff" href="'+esc(staffUrl)+'" target="_blank" rel="noopener">'+esc(t('staff'))+'</a>':'')+'</div></div></footer>'}
 
 function homeView(){
- const h=C.home||{};const lv=levelPages();const mine=kidsL.map(page).filter(p=>p&&p.parent==='level');const on=id=>mine.some(m=>m.id===id);
+ const h=C.home||{};const lv=levelPages();
  let s='<section class="hero"><div class="pano"'+ps(h.hero||'img/pano-school.jpg')+' role="img" aria-label="Aerial view of Red Swastika School"></div><div class="wrap hbody"><div><h1>'+esc(t('hello'))+'<span class="zh">'+esc(t('helloZh'))+'</span></h1><p class="lead">'+esc(tx(h.welcome))+'</p></div>'
- +'<div class="lcard"><h2>'+esc(t('pick'))+'</h2><div class="lvls">'+lv.map(p=>'<a class="lv'+(on(p.id)?' on':'')+(p.id==='p1-2027'?' new':'')+'" href="#'+esc(p.id)+'" data-level="'+esc(p.id)+'"'+(on(p.id)?' aria-current="true"':'')+'>'+esc(lvShort(p))+(p.id==='p1-2027'?'<small>'+esc(t('newP1'))+'</small>':'')+'</a>').join('')+'</div>'
- +(mine.length?'<div class="mine"><span class="ml">'+esc(zh()?'我的孩子':'My children')+'</span><span class="kids">'+mine.map(m=>'<span class="kc"><a href="#'+esc(m.id)+'">'+esc(lvShort(m))+(m.id==='p1-2027'?' \u201927':'')+icon('arrow')+'</a><button data-rm="'+esc(m.id)+'" aria-label="'+esc((zh()?'移除 ':'Remove ')+tx(m.title))+'">'+icon('close')+'</button></span>').join('')+'</span><small>'+esc(zh()?'有其他孩子？点选他们的年级即可加入。':'Another child? Tap their level to add them.')+'</small></div>':'<p class="mhint">'+esc(zh()?'有几个孩子？逐一点选他们的年级，下次就会记住。':'More than one child? Tap each of their levels and we\u2019ll remember them.')+'</p>')+'</div></div></section><main class="wrap">';
+ +'<div class="lcard"><h2>'+esc(t('pick'))+'</h2><div class="lvls">'+lv.map(p=>'<a class="lv'+(p.id==='p1-2027'?' new':'')+'" href="#'+esc(p.id)+'">'+esc(lvShort(p))+(p.id==='p1-2027'?'<small>'+esc(t('newP1'))+'</small>':'')+'</a>').join('')+'</div>'
+ +'</div></div></section><main class="wrap">';
  const acts=live(h.actions,'due');
  if(acts.length)s+='<section class="blk"><div class="hd"><h2>'+esc(t('action'))+'<span class="zh">'+esc(t2('action'))+'</span></h2></div><div class="acts">'+acts.map(a=>{const d=fmtDue(a.due);return A(a.link,'<span class="dt">'+(d?'<small>'+esc(t('due'))+'</small><b>'+d.day+'</b><small>'+esc(d.mon)+'</small>':'<b>!</b>')+'</span><span><h3>'+esc(tx(a.title))+'</h3><p>'+esc(tx(a.detail))+'</p></span>','act')}).join('')+'</div></section>';
  const sc=visible(h.shortcuts);
@@ -474,7 +473,7 @@ function links(l,compact){return l.length?'<div class="links">'+l.map(x=>link(x,
 function pageView(p){
  const par=p.parent?page(p.parent):null;const ph=p.photo||(par&&par.photo)||'';const isLv=p.parent==='level'||p.id==='level';
  let s='<section class="phead'+(photoUrl(ph)?' ph':'')+'"'+ps(ph)+'>'+(photoUrl(ph)?'':'<svg class="bgic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1">'+(ICONS[p.icon]||ICONS.doc)+'</svg>')+'<div class="wrap"><div class="crumb"><a href="#">'+esc(t('home'))+'</a>'+(par?' › <a href="#'+esc(par.id)+'">'+esc(tx(par.title))+'</a>':'')+'</div><h1>'+bi(p.title)+'</h1>'+(tx(p.summary)?'<p>'+esc(tx(p.summary))+'</p>':'')
- +(isLv?'<nav class="lvbar" aria-label="'+esc(t('levels'))+'">'+levelPages().map(l=>'<a href="#'+esc(l.id)+'" data-level="'+esc(l.id)+'"'+(l.id===p.id?' aria-current="true"':'')+(kidsL.includes(l.id)?' class="mk" title="'+esc(zh()?'我的孩子':'My child')+'"':'')+'>'+esc(lvShort(l))+(l.id==='p1-2027'?' ’27':'')+'</a>').join('')+'</nav>':'')+'</div></section><main class="wrap">';
+ +(isLv?'<nav class="lvbar" aria-label="'+esc(t('levels'))+'">'+levelPages().map(l=>'<a href="#'+esc(l.id)+'" data-level="'+esc(l.id)+'"'+(l.id===p.id?' aria-current="true"':'')+'>'+esc(lvShort(l))+(l.id==='p1-2027'?' ’27':'')+'</a>').join('')+'</nav>':'')+'</div></section><main class="wrap">';
  let secs=visible(p.sections).map(x=>({id:x.id,ic:secIcon(p,x),sub:x.sub,group:x.group,title:x.title,html:body(x.body)+rows(x.rows)+table(x.table)+links(visible(x.links))}));
  if(p.parent==='level'){const tg=tagged(p.id),ev=every();if(tg.length)secs.push({id:'next',ic:'book',title:{en:T.also[0],zh:T.also[1]},html:links(tg,true)});if(ev.length)secs.push({id:'every',ic:'star',title:{en:T.every[0],zh:T.every[1]},html:links(ev,true)})}
  const ch=kids(p.id);const groups=[];for(const x of secs){const g=tx(x.group);const last=groups[groups.length-1];if(last&&last.g===g)last.items.push(x);else groups.push({g,items:[x]})}
@@ -495,7 +494,7 @@ function idx(){const o=[];for(const p of pages()){const pt=tx(p.title);const pid
 const SYN={s1:['s1','secondary 1','sec 1','secondary one'],sec:['sec ','secondary'],exam:['exam','assessment','wa1','wa2','psle','prelim','test','examination'],exams:['exam','assessment','wa1','wa2','psle','prelim','test'],test:['test','assessment','wa1','wa2','exam'],tests:['test','assessment','wa1','wa2','exam'],timetable:['timetable','schedule'],schedule:['schedule','timetable'],dates:['schedule','timetable','date'],fees:['fee','edusave','financial','fare','cost'],fee:['fee','edusave','financial','fare','cost'],pay:['pay','fee','edusave','fare'],money:['edusave','financial','fee','fare'],holiday:['holiday','term'],holidays:['holiday','term'],calendar:['calendar','schedule','term','timetable'],pg:['pg','parents gateway'],letters:['letter'],password:['password','sspr','reset'],login:['log in','login','password','sign in'],book:['book'],books:['book'],teacher:['teacher','ft'],teachers:['teacher','ft'],'考试':['考试','exam','assessment','wa1','wa2','评估','psle'],'时间表':['时间表','schedule','timetable'],'费用':['费','edusave','fare'],'学费':['费','edusave'],'校服':['校服','uniform'],'老师':['老师','teacher','教师'],'中一':['中一','secondary 1','s1']};
 function doSearch(){const box=$('#res');if(!box)return;const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length){box.innerHTML='';return}
  const alts=w.map(x=>(SYN[x]||[x]).map(s=>/^[a-z0-9 ]+$/.test(s)?new RegExp('(^|[^a-z0-9])'+s.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')):{test:h=>h.includes(s)}));const seen=new Set();
- const hits=idx().map(it=>{const h=it.hay.map(flat).join(' ').toLowerCase();const tt=flat(it.title).toLowerCase();let sc=0;for(const al of alts){if(!al.some(a=>a.test(h)))return null;sc+=al.some(a=>a.test(tt))?2:1}if(kidsL.includes(it.pid))sc+=1.5;if(it.ext)sc+=.2;return[sc,it]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter(it=>{const k=flat(it.title).toLowerCase().replace(/\s+/g,' ');if(seen.has(k))return false;seen.add(k);return true}).slice(0,25);
+ const hits=idx().map(it=>{const h=it.hay.map(flat).join(' ').toLowerCase();const tt=flat(it.title).toLowerCase();let sc=0;for(const al of alts){if(!al.some(a=>a.test(h)))return null;sc+=al.some(a=>a.test(tt))?2:1}if(it.ext)sc+=.2;return[sc,it]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter(it=>{const k=flat(it.title).toLowerCase().replace(/\s+/g,' ');if(seen.has(k))return false;seen.add(k);return true}).slice(0,25);
  box.innerHTML='<div class="results">'+(hits.length?hits.map(h=>'<a href="'+esc(h.href)+'"'+(h.ext?' target="_blank" rel="noopener"':'')+'><span class="lnk" style="border:0;padding:0;min-height:0;background:none"><span class="k '+esc(h.ic||'')+'">'+icon(h.ic||'page')+'</span></span><span>'+esc(tx(h.title))+'<small>'+esc(h.where)+'</small></span></a>').join(''):'<p>'+esc(t('noRes'))+'</p><a href="#contact--who"><span>'+esc(zh()?'找不到？联系学校：6443 0380 或 redswastika@moe.edu.sg':'Can\u2019t find it? Ask the school: 6443 0380 or redswastika@moe.edu.sg')+'<small>'+esc(zh()?'有事该找谁？':'Who do I contact?')+'</small></span></a>')+'</div>'}
 
 function render(){
@@ -511,8 +510,6 @@ document.addEventListener('click',e=>{
  if(a.dataset.lang){lang=a.dataset.lang;try{localStorage.setItem('rss-lang',lang)}catch(x){}const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(a.id==='menuBtn'){menuOpen=!menuOpen;searchOpen=false;render();return}
  if(a.id==='searchBtn'){searchOpen=!searchOpen;menuOpen=false;render();if(searchOpen){const i=$('#q');i&&i.focus()}return}
- if(a.dataset.rm){kidsL=kidsL.filter(k=>k!==a.dataset.rm);saveKids();render();return}
- if(a.dataset.level&&!a.closest('.lvbar')){const id=a.dataset.level;kidsL=[id,...kidsL.filter(k=>k!==id)].slice(0,4);saveKids()}
  const href=a.getAttribute('href');
  if(a.tagName==='A'&&href&&href[0]==='#'){menuOpen=false;if(a.closest('.results')){searchOpen=false;q=''}
   if(mode==='export'){e.preventDefault();route=href.slice(1);searchOpen=false;q='';render();return}
