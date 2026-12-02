@@ -1,0 +1,3896 @@
+{
+ "version": 2,
+ "home": {
+  "welcome": {
+   "en": "Everything for Red Swastika School parents, in one place.",
+   "zh": "卍慈学校家长所需的一切，尽在这里。"
+  },
+  "actions": [
+   {
+    "id": "a-bus",
+    "title": {
+     "en": "Apply for the 2027 school bus",
+     "zh": "申请2027年校车"
+    },
+    "detail": {
+     "en": "Submit the application form to Liberty Resources.",
+     "zh": "把申请表格交给 Liberty Resources。"
+    },
+    "due": "2026-11-25",
+    "link": "#services--bus",
+    "hidden": false
+   }
+  ],
+  "shortcuts": [
+   {
+    "id": "s1",
+    "label": {
+     "en": "Find my child's booklist",
+     "zh": "找孩子的书单"
+    },
+    "link": "#services--books",
+    "icon": "book"
+   },
+   {
+    "id": "s2",
+    "label": {
+     "en": "Buy uniforms",
+     "zh": "购买校服"
+    },
+    "link": "#services--uniform",
+    "icon": "shirt"
+   },
+   {
+    "id": "s3",
+    "label": {
+     "en": "Arrange the school bus",
+     "zh": "安排校车"
+    },
+    "link": "#services--bus",
+    "icon": "bus"
+   },
+   {
+    "id": "s4",
+    "label": {
+     "en": "Reset my child's password",
+     "zh": "重设孩子的密码"
+    },
+    "link": "#mims--reset",
+    "icon": "key"
+   },
+   {
+    "id": "s5",
+    "label": {
+     "en": "Find my child's teachers",
+     "zh": "找孩子的老师"
+    },
+    "link": "#school-life--teachers",
+    "icon": "people"
+   },
+   {
+    "id": "s6",
+    "label": {
+     "en": "Who do I contact?",
+     "zh": "有事该找谁？"
+    },
+    "link": "#contact--who",
+    "icon": "phone"
+   }
+  ],
+  "updates": [
+   {
+    "id": "u1",
+    "title": {
+     "en": "New school bus operator from 2027",
+     "zh": "2027年起的新校车业者"
+    },
+    "detail": {
+     "en": "Liberty Resources runs the school bus from 1 January 2027. See contacts and fares.",
+     "zh": "从2027年1月1日起由 Liberty Resources 负责校车。查看联络方式和车费。"
+    },
+    "link": "#services--bus",
+    "expires": "",
+    "hidden": false
+   },
+   {
+    "id": "u1b",
+    "title": {
+     "en": "2027 booklists are ready",
+     "zh": "2027年书单已上载"
+    },
+    "detail": {
+     "en": "Find the list for the level your child will be in next year.",
+     "zh": "按孩子明年的年级查找书单。"
+    },
+    "link": "#services--books",
+    "expires": "",
+    "hidden": false
+   },
+   {
+    "id": "u2",
+    "title": {
+     "en": "Resources for Primary 1 (2027) parents",
+     "zh": "2027年一年级家长资料"
+    },
+    "detail": {
+     "en": "Guides to help your child settle into Primary 1.",
+     "zh": "帮助孩子适应一年级的指南。"
+    },
+    "link": "#p1-2027",
+    "expires": "",
+    "hidden": false
+   },
+   {
+    "id": "u3",
+    "title": {
+     "en": "Free Microsoft Office 365 for students",
+     "zh": "学生免费使用 Office 365"
+    },
+    "detail": {
+     "en": "How to install it on your child's PC or Mac.",
+     "zh": "如何在孩子的电脑上安装。"
+    },
+    "link": "#office365",
+    "expires": "",
+    "hidden": false
+   }
+  ],
+  "announcements": [],
+  "whatsup": [
+   {
+    "id": "w1",
+    "caption": {
+     "en": "75 Years Together, Shining as One RSS: Children's Day cum Mid-Autumn Festival 2026",
+     "zh": "圆月耀75 童心满卍慈：2026年儿童节暨中秋节庆祝会"
+    },
+    "url": "https://www.instagram.com/p/DcxC6LvmX7b/",
+    "photo": "img/poster-75.jpg",
+    "hidden": false
+   },
+   {
+    "id": "w2",
+    "caption": {
+     "en": "P6 Learning Journey to SCCC 2026",
+     "zh": "2026年六年级 SCCC 学习之旅"
+    },
+    "url": "",
+    "photo": "",
+    "hidden": false
+   }
+  ],
+  "hero": "img/pano-school.jpg"
+ },
+ "pages": [
+  {
+   "id": "level",
+   "parent": null,
+   "title": {
+    "en": "My Child's Level",
+    "zh": "孩子的年级"
+   },
+   "summary": {
+    "en": "Teachers, booklists, letters and exam information for each level.",
+    "zh": "各年级的老师名单、书单、信函和考试资讯。"
+   },
+   "icon": "level",
+   "photo": "img/pano-hbl.jpg",
+   "sections": [
+    {
+     "id": "about",
+     "title": {
+      "en": "Which page should I open?",
+      "zh": "我该看哪一页？"
+     },
+     "body": {
+      "en": "Open the page for the level your child is in now. Each page also shows next year's booklist, so you can buy books for 2027 from the page you already use.\n\nIf your child starts Primary 1 in 2027, open Joining Primary 1 in 2027.",
+      "zh": "请打开孩子目前所在年级的页面。每一页也列出明年的书单，方便您在同一页面购买2027年的书。\n\n如果孩子将于2027年升上一年级，请打开“2027年一年级新生”。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "MOE Primary 1 registration",
+        "zh": "教育部小一报名"
+       },
+       "url": "https://www.moe.gov.sg/primary/p1-registration",
+       "kind": "web"
+      }
+     ]
+    }
+   ],
+   "thumb": "img/tile-level.jpg"
+  },
+  {
+   "id": "p1-2027",
+   "parent": "level",
+   "title": {
+    "en": "Joining Primary 1 in 2027",
+    "zh": "2027年一年级新生"
+   },
+   "summary": {
+    "en": "Orientation pack, routines and settling-in guides.",
+    "zh": "迎新资料、日常作息和适应指南。"
+   },
+   "icon": "p1",
+   "photo": "",
+   "sections": [
+    {
+     "id": "welcome",
+     "title": {
+      "en": "Welcome to Red Swastika School",
+      "zh": "欢迎加入卍慈大家庭"
+     },
+     "body": {
+      "en": "Everything for your child's first year is gathered here, starting with the orientation pack from 14 October 2026. On a phone, turn it sideways to read the documents more easily.",
+      "zh": "孩子入学第一年所需的资料都在这里，包括2026年10月14日新生迎新会的资料。用手机阅读文件时，可把手机横放。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Watch the P1 orientation video",
+        "zh": "观看一年级迎新会视频"
+       },
+       "url": "https://drive.google.com/file/d/1IqlC4XpfQxm6LOEhNQgBia9t11nzqcbq/view",
+       "kind": "video"
+      },
+      {
+       "label": {
+        "en": "P1 orientation slides",
+        "zh": "一年级迎新会简报"
+       },
+       "url": "https://drive.google.com/file/d/1gQ2myNhXHQ1LxEE68VhWUFm2fxT-cMw1/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "P1 orientation (14 October 2026)",
+        "zh": "一年级迎新会（2026年10月14日）"
+       },
+       "url": "https://drive.google.com/drive/folders/1oFcliMnMiU-UJvytoGLlEElJtHq7Gqxj",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "P1 Orientation 20206 Slides on RSS Parent Portal",
+         "url": "https://drive.google.com/file/d/1gQ2myNhXHQ1LxEE68VhWUFm2fxT-cMw1/view",
+         "kind": "pdf",
+         "date": "2026-10-20"
+        },
+        {
+         "name": "P1 Orientation 2027 Photo Gallery",
+         "url": "https://drive.google.com/file/d/1YLOPyZ2sOHEG4wo-47rgUwEhdzCCvn7I/view",
+         "kind": "pdf",
+         "date": "2026-10-20"
+        },
+        {
+         "name": "RSS P1 Orientation for 2027 Cohort",
+         "url": "https://drive.google.com/file/d/1IqlC4XpfQxm6LOEhNQgBia9t11nzqcbq/view",
+         "kind": "video",
+         "date": "2026-10-20"
+        }
+       ],
+       "checked": "2026-12-02"
+      },
+      {
+       "label": {
+        "en": "Administration matters for the P1 2027 cohort",
+        "zh": "2027年一年级行政事项"
+       },
+       "url": "https://drive.google.com/file/d/1h73FD_W4FT4f7YvuKNlURQPStqDt57rl/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "prepare",
+     "title": {
+      "en": "Getting ready for Primary 1",
+      "zh": "为升上一年级做准备"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Preparing your child for Primary 1",
+        "zh": "帮助孩子准备上一年级"
+       },
+       "url": "https://drive.google.com/file/d/12weoSUaVvu5vkLa7y-v2BQvl0e6lDVkE/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Preparation for P1 (infographic)",
+        "zh": "一年级准备事项（图表）"
+       },
+       "url": "https://drive.google.com/file/d/1XIzInutfRuRkZ3cmlEYvIv6KoxCxuHTq/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Parent-child activity book",
+        "zh": "亲子活动册"
+       },
+       "url": "https://drive.google.com/file/d/1v7IkamgL8GxqF4blO-cQtjubitgHoD-O/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Building a positive learner",
+        "zh": "培养积极的学习者"
+       },
+       "url": "https://drive.google.com/file/d/1bX0uHw96q9eKXWwTvVfxo13yu0cURDd6/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Five love languages",
+        "zh": "五种爱的语言"
+       },
+       "url": "https://drive.google.com/file/d/1Px4llCRfedeV9QyMDdd7qQTVtoKsj82w/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "routines",
+     "title": {
+      "en": "School life and routines",
+      "zh": "校园生活与作息"
+     },
+     "body": {
+      "en": "What a school day looks like, with answers to common questions.",
+      "zh": "介绍学校一天的安排，并解答常见问题。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "School life, routines and FAQs",
+        "zh": "校园生活、作息与常见问题"
+       },
+       "url": "https://drive.google.com/file/d/1z1HEhSyYVwMX3gi18V527PpuodJ8Pqoq/view?usp=drive_link",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "settling",
+     "title": {
+      "en": "Settling into Primary 1",
+      "zh": "适应一年级生活"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "A Bright New Beginning",
+        "zh": "美好的新开始"
+       },
+       "url": "https://drive.google.com/file/d/1g4QXuhkrIBbpQxfDGhlXj0qc2rL20hxp/view?usp=drive_link",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Building Bright Foundations Together",
+        "zh": "携手打好基础"
+       },
+       "url": "https://drive.google.com/file/d/10r3tSZAe44_F7vpW9OI8j3_Uv33uxRBb/view?usp=drive_link",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Supporting your child's Primary 1 journey",
+        "zh": "陪伴孩子走过一年级"
+       },
+       "url": "https://drive.google.com/file/d/1yyAI9HTBHbKaWtaJjUkqc6L5_YwmI4pw/view?usp=drive_link",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "all",
+     "title": {
+      "en": "All P1 (2027) files",
+      "zh": "所有一年级（2027）文件"
+     },
+     "body": {
+      "en": "The full folders, including the Year Head's welcome message and letters sent through Parents Gateway.",
+      "zh": "完整资料夹，包括级主任的欢迎词和家长通发出的信函。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Resources and information for P1 (2027)",
+        "zh": "一年级（2027）资料与资讯"
+       },
+       "url": "https://docs.google.com/folderview?id=1TJY5bWW5acnC524o949T-jqKwJRnQ12e",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "Parent-child-activity-book-PCAB-2026",
+         "url": "https://drive.google.com/file/d/1v7IkamgL8GxqF4blO-cQtjubitgHoD-O/view",
+         "kind": "pdf",
+         "date": "2026-11-29"
+        },
+        {
+         "name": "P1 Orientation_14 October 2026",
+         "url": "https://drive.google.com/drive/folders/1oFcliMnMiU-UJvytoGLlEElJtHq7Gqxj",
+         "kind": "folder",
+         "date": "2026-10-20"
+        },
+        {
+         "name": "Building a positive learner",
+         "url": "https://drive.google.com/file/d/1bX0uHw96q9eKXWwTvVfxo13yu0cURDd6/view",
+         "kind": "pdf",
+         "date": "2026-10-12"
+        },
+        {
+         "name": "Five love languages",
+         "url": "https://drive.google.com/file/d/1Px4llCRfedeV9QyMDdd7qQTVtoKsj82w/view",
+         "kind": "pdf",
+         "date": "2026-10-12"
+        },
+        {
+         "name": "Preparation for P1 ( Inforgraphics)",
+         "url": "https://drive.google.com/file/d/1XIzInutfRuRkZ3cmlEYvIv6KoxCxuHTq/view",
+         "kind": "pdf",
+         "date": "2026-10-12"
+        },
+        {
+         "name": "Preparing your child for Primary 1",
+         "url": "https://drive.google.com/file/d/12weoSUaVvu5vkLa7y-v2BQvl0e6lDVkE/view",
+         "kind": "pdf",
+         "date": "2026-10-12"
+        },
+        {
+         "name": "Administration Matters for P1 2027 Cohort",
+         "url": "https://drive.google.com/file/d/1h73FD_W4FT4f7YvuKNlURQPStqDt57rl/view",
+         "kind": "pdf",
+         "date": "2026-09-09"
+        }
+       ],
+       "checked": "2026-12-02"
+      },
+      {
+       "label": {
+        "en": "Letters sent through Parents Gateway",
+        "zh": "家长通发出的信函"
+       },
+       "url": "https://docs.google.com/folderview?id=1295pODAZ2XBjwU9vHuWP6PiDMrFClgq9",
+       "kind": "folder",
+       "items": [],
+       "checked": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "p1",
+   "parent": "level",
+   "title": {
+    "en": "Primary 1",
+    "zh": "一年级"
+   },
+   "summary": {
+    "en": "Teachers, booklists, letters and guides for P1.",
+    "zh": "一年级的老师名单、书单、信函和指南。"
+   },
+   "icon": "p1",
+   "photo": "",
+   "sections": [
+    {
+     "id": "teachers",
+     "title": {
+      "en": "Teachers and parent conference",
+      "zh": "老师与家长会"
+     },
+     "body": {
+      "en": "Your child's form teacher and subject teachers for 2026.",
+      "zh": "2026年一年级班主任及科任老师名单。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P1 form and subject teachers",
+        "zh": "2026年一年级班主任及科任老师"
+       },
+       "url": "https://drive.google.com/file/d/1HT6ADADShYzT6NwTWJUl7W4ld-29GyWy/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Parent conference slides 2026",
+        "zh": "2026年家长会简报"
+       },
+       "url": "https://drive.google.com/drive/folders/1XOxFV94oxOWYHO6y6KL4GdLy-ftHjlxo",
+       "kind": "folder"
+      }
+     ]
+    },
+    {
+     "id": "resources",
+     "title": {
+      "en": "Booklist and level guides",
+      "zh": "书单与年级指南"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 Primary 1 booklist",
+        "zh": "2026年一年级书单"
+       },
+       "url": "https://drive.google.com/file/d/1OYWn__aS-5RvORaMcj1RDNLs8_A5Yzai/view?usp=sharing",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      },
+      {
+       "label": {
+        "en": "Primary 1 Ready for School booklet",
+        "zh": "一年级入学准备手册"
+       },
+       "url": "https://drive.google.com/file/d/14kRenUaawU49YZxYrSYFwJoLwcD3Kii6/view?usp=sharing",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Preschool to primary school transition",
+        "zh": "从学前到小学的过渡"
+       },
+       "url": "https://drive.google.com/file/d/1S7cmuSmOx1wM06NWdXDHthgWbMfcl2o2/view?usp=drive_link",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Parents' guide: children who need early intervention",
+        "zh": "家长指南：需要早期干预的孩子"
+       },
+       "url": "https://drive.google.com/file/d/1thWT5HLQZrFWIAE-bY2BEqlzfYvU4ajT/view?usp=drive_link",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "pg",
+     "title": {
+      "en": "Letters sent through Parents Gateway",
+      "zh": "家长通（PG）发出的信函"
+     },
+     "body": {
+      "en": "Copies of the P1 letters sent to you through Parents Gateway.",
+      "zh": "通过家长通发给您的一年级信函副本。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "P1 Parents Gateway letters",
+        "zh": "一年级家长通信函"
+       },
+       "url": "https://docs.google.com/folderview?id=1IM8SLKbEc0eG1ujbvJlNyJ-bqrEWtzmc",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "2026 Letter to Parents (P1 to P5) on PSLE Oral",
+         "url": "https://drive.google.com/file/d/1V4zytYJJNw1pBxhJtZVfLr_pZR-8DOSh/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Student Leadership Badge Replacement",
+         "url": "https://drive.google.com/file/d/1H8QXYrw5BAI6waKbl7xevq9xlXmzaDTF/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "SLS Onboarding",
+         "url": "https://drive.google.com/drive/folders/1Dv1aYGtaB4xFkLEER3e_8CgRY7WmdWpI",
+         "kind": "folder",
+         "date": "2026-02-03"
+        },
+        {
+         "name": "Homework Guidelines",
+         "url": "https://drive.google.com/file/d/1LVUVGNWJvy9eP-Tp29dCCiZGgCjJ0ANj/view",
+         "kind": "pdf",
+         "date": "2026-01-08"
+        },
+        {
+         "name": "Parent Kit - Developing a positive learner",
+         "url": "https://drive.google.com/file/d/1jk4MmjXgvaPZ5Es7PyQLSUdWI8wQGTCa/view",
+         "kind": "pdf",
+         "date": "2026-01-02"
+        },
+        {
+         "name": "Parent Kit - Guiding Our Children Through Their P1 Transition",
+         "url": "https://drive.google.com/file/d/1OS5JB5-XZuPFjhPhuLwFPNHnyOfikH-M/view",
+         "kind": "pdf",
+         "date": "2026-01-02"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "p2",
+   "parent": "level",
+   "title": {
+    "en": "Primary 2",
+    "zh": "二年级"
+   },
+   "summary": {
+    "en": "Teachers, booklists, letters and guides for P2.",
+    "zh": "二年级的老师名单、书单、信函和指南。"
+   },
+   "icon": "p2",
+   "photo": "",
+   "sections": [
+    {
+     "id": "exams",
+     "title": {
+      "en": "Exams and assessments",
+      "zh": "考试与评估"
+     },
+     "body": {
+      "en": "This year's assessment plan and test dates for P2.",
+      "zh": "二年级今年的评估计划和考试日期。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P2 Assessment Plan",
+        "zh": "2026年 P2 评估计划"
+       },
+       "url": "https://drive.google.com/file/d/10MPSv3FJ_-0kfPpsd06jsaVYeilcXI6r/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "teachers",
+     "title": {
+      "en": "Teachers and parent conference",
+      "zh": "老师与家长会"
+     },
+     "body": {
+      "en": "Your child's form teacher and subject teachers for 2026, and the slides shared at this year's parent conference.",
+      "zh": "2026年二年级班主任及科任老师名单，以及今年家长会的简报。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P2 form and subject teachers",
+        "zh": "2026年二年级班主任及科任老师"
+       },
+       "url": "https://drive.google.com/file/d/1zHmAhSsDsrIHxf_Bc28R01NyVirD7CUS/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "P2 parent conference slides 2026",
+        "zh": "2026年P2家长会简报"
+       },
+       "url": "https://drive.google.com/file/d/1cmCH4YCAqhsZ3vpWbjpTX1HNg_iTGHwh/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "resources",
+     "title": {
+      "en": "Booklist and level guides",
+      "zh": "书单与年级指南"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 Primary 2 booklist",
+        "zh": "2026年二年级书单"
+       },
+       "url": "https://drive.google.com/file/d/108KekxAn5Ay7v75nAUiPbzUlH8XfqJLG/view?usp=sharing",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      },
+      {
+       "label": {
+        "en": "Building social and emotional support for your child",
+        "zh": "培养孩子的社交与情绪能力"
+       },
+       "url": "https://drive.google.com/file/d/1saSUqsGFkRKFqjku8A7ckiL7vBamc0bz/view?usp=drive_link",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Parent Kit: developing a positive learner",
+        "zh": "家长锦囊：培养积极的学习者"
+       },
+       "url": "https://drive.google.com/file/d/1CygjfM60ZHDk6By6iV017l-t6elNhCFf/view?usp=drive_link",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "pg",
+     "title": {
+      "en": "Letters sent through Parents Gateway",
+      "zh": "家长通（PG）发出的信函"
+     },
+     "body": {
+      "en": "Copies of the P2 letters sent to you through Parents Gateway.",
+      "zh": "通过家长通发给您的二年级信函副本。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "P2 Parents Gateway letters",
+        "zh": "二年级家长通信函"
+       },
+       "url": "https://docs.google.com/folderview?id=1_qPJI5Ay-aAoFwRb99FYsGFp2vdmBqBm",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "2026 Letter to Parents (P1 to P5) on PSLE Oral",
+         "url": "https://drive.google.com/file/d/1SQXYFj7ItzTrtRSHl2e_GODBh6W9WB3G/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Student Leadership Badge Replacement",
+         "url": "https://drive.google.com/file/d/1sO-iRfhWgjZLdBm-D9yhGsmniSeE5J13/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "P2 Classroom Engagment Session ( 30 January 2026)",
+         "url": "https://drive.google.com/file/d/18hKeOxm8KarnFXZFfzfwUo1tpsonFCCE/view",
+         "kind": "pdf",
+         "date": "2026-02-08"
+        },
+        {
+         "name": "Homework Guidelines",
+         "url": "https://drive.google.com/file/d/1QrctVDC04VIIcWHxqyxkn0dpyhcGYbD4/view",
+         "kind": "pdf",
+         "date": "2026-01-08"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "p3",
+   "parent": "level",
+   "title": {
+    "en": "Primary 3",
+    "zh": "三年级"
+   },
+   "summary": {
+    "en": "Teachers, booklists, letters and guides for P3.",
+    "zh": "三年级的老师名单、书单、信函和指南。"
+   },
+   "icon": "p3",
+   "photo": "",
+   "sections": [
+    {
+     "id": "exams",
+     "title": {
+      "en": "Exams and assessments",
+      "zh": "考试与评估"
+     },
+     "body": {
+      "en": "This year's assessment plan and test dates for P3.",
+      "zh": "三年级今年的评估计划和考试日期。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P3 Assessment Plan",
+        "zh": "2026年 P3 评估计划"
+       },
+       "url": "https://drive.google.com/file/d/1gcg4w-jGascBZtDgxLaMpkEtifQyuc5Q/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P3 WA1 Schedule Term 2",
+        "zh": "2026年 P3 第2学期 WA1 时间表"
+       },
+       "url": "https://drive.google.com/file/d/1A2t6RllXXvTvXtTWPLWCzlQHHW4ysvKi/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P3–P5 End-of-Year Examinations Schedule",
+        "zh": "2026年 P3–P5 年终考试时间表"
+       },
+       "url": "https://drive.google.com/file/d/1svytoqkv-6PDZ0CjRyjjuO5fonc4VeZA/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "teachers",
+     "title": {
+      "en": "Teachers and parent conference",
+      "zh": "老师与家长会"
+     },
+     "body": {
+      "en": "Your child's form teacher and subject teachers for 2026, and the slides shared at this year's parent conference.",
+      "zh": "2026年三年级班主任及科任老师名单，以及今年家长会的简报。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P3 form and subject teachers",
+        "zh": "2026年三年级班主任及科任老师"
+       },
+       "url": "https://drive.google.com/file/d/1WC9UUlg6Mn_RxALej94hD90VI8IRLHym/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "P3 & P4 parent conference slides 2026",
+        "zh": "2026年P3 & P4家长会简报"
+       },
+       "url": "https://drive.google.com/file/d/1pbQKubWYmmM1k5tZj_9f7a04UknWYK14/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "resources",
+     "title": {
+      "en": "Booklist and level guides",
+      "zh": "书单与年级指南"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 Primary 3 booklist",
+        "zh": "2026年三年级书单"
+       },
+       "url": "https://drive.google.com/file/d/1vvGJKp91xhh_3gX5OA1Y6nzRMIbu7fJ8/view?usp=sharing",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      }
+     ]
+    },
+    {
+     "id": "pg",
+     "title": {
+      "en": "Letters sent through Parents Gateway",
+      "zh": "家长通（PG）发出的信函"
+     },
+     "body": {
+      "en": "Copies of the P3 letters sent to you through Parents Gateway.",
+      "zh": "通过家长通发给您的三年级信函副本。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "P3 Parents Gateway letters",
+        "zh": "三年级家长通信函"
+       },
+       "url": "https://docs.google.com/folderview?id=1_e2Ky_vz3jF2W0QY1G3cldChxC2v5PCL",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "2026 Letter to Parents (P1 to P5) on PSLE Oral",
+         "url": "https://drive.google.com/file/d/18UsUzD3KseSNv78Gz4gnu7hG3cG1RqwG/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Student Leadership Badge Replacement",
+         "url": "https://drive.google.com/file/d/17SHwLNdJckj5dNplQvdNAPmyvmxBpcSA/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Homework Guidelines",
+         "url": "https://drive.google.com/file/d/1CthDatJethpgXsK6lpW_GOwlatdrgEEE/view",
+         "kind": "pdf",
+         "date": "2026-01-08"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "p4",
+   "parent": "level",
+   "title": {
+    "en": "Primary 4",
+    "zh": "四年级"
+   },
+   "summary": {
+    "en": "Teachers, booklists, letters and guides for P4.",
+    "zh": "四年级的老师名单、书单、信函和指南。"
+   },
+   "icon": "p4",
+   "photo": "",
+   "sections": [
+    {
+     "id": "exams",
+     "title": {
+      "en": "Exams and assessments",
+      "zh": "考试与评估"
+     },
+     "body": {
+      "en": "This year's assessment plan and test dates for P4.",
+      "zh": "四年级今年的评估计划和考试日期。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P4 Assessment Plan",
+        "zh": "2026年 P4 评估计划"
+       },
+       "url": "https://drive.google.com/file/d/1KE6CITml2zJReA3P72UOWZ81p_o2Vi10/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P4 WA1 Schedule Term 2",
+        "zh": "2026年 P4 第2学期 WA1 时间表"
+       },
+       "url": "https://drive.google.com/file/d/1eIaoSbWQs8JO9-uSUe9RToEGW_PpvHdc/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P4 WA2 Schedule Term 3",
+        "zh": "2026年 P4 第3学期 WA2 时间表"
+       },
+       "url": "https://drive.google.com/file/d/1nz4mSZqR6tRkwzIn53UVTCQol4CAhEGJ/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P3–P5 End-of-Year Examinations Schedule",
+        "zh": "2026年 P3–P5 年终考试时间表"
+       },
+       "url": "https://drive.google.com/file/d/1svytoqkv-6PDZ0CjRyjjuO5fonc4VeZA/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "teachers",
+     "title": {
+      "en": "Teachers and parent conference",
+      "zh": "老师与家长会"
+     },
+     "body": {
+      "en": "Your child's form teacher and subject teachers for 2026, and the slides shared at this year's parent conference.",
+      "zh": "2026年四年级班主任及科任老师名单，以及今年家长会的简报。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P4 form and subject teachers",
+        "zh": "2026年四年级班主任及科任老师"
+       },
+       "url": "https://drive.google.com/file/d/1rc1dnhWuO6cv1EYyIzsHPjJRx7ldhnZf/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "P3 & P4 parent conference slides 2026",
+        "zh": "2026年P3 & P4家长会简报"
+       },
+       "url": "https://drive.google.com/file/d/1pbQKubWYmmM1k5tZj_9f7a04UknWYK14/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "resources",
+     "title": {
+      "en": "Booklist and level guides",
+      "zh": "书单与年级指南"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 Primary 4 booklist",
+        "zh": "2026年四年级书单"
+       },
+       "url": "https://drive.google.com/file/d/10_SiFaqpj5KOkSsr90c8YBY6q83rtvht/view?usp=sharing",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      }
+     ]
+    },
+    {
+     "id": "pg",
+     "title": {
+      "en": "Letters sent through Parents Gateway",
+      "zh": "家长通（PG）发出的信函"
+     },
+     "body": {
+      "en": "Copies of the P4 letters sent to you through Parents Gateway.",
+      "zh": "通过家长通发给您的四年级信函副本。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "P4 Parents Gateway letters",
+        "zh": "四年级家长通信函"
+       },
+       "url": "https://docs.google.com/folderview?id=1B_tBCDqk0pz0PpAdFtsMWQZMkhyacnjr",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "2026 Letter to Parents (P1 to P5) on PSLE Oral",
+         "url": "https://drive.google.com/file/d/1ALoVtlXa-_pK_6pNrjSClcYODNhDIeey/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Student Leadership Badge Replacement",
+         "url": "https://drive.google.com/file/d/1i19SawSXNQSiS3PBg97xM0vkCY2equMY/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Homework Guidelines",
+         "url": "https://drive.google.com/file/d/14X_WoV_G7N0c1r1_NOxW29UAtLljhfER/view",
+         "kind": "pdf",
+         "date": "2026-01-08"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ]
+    },
+    {
+     "id": "moe",
+     "title": {
+      "en": "MOE and SEAB information",
+      "zh": "教育部与考评局资讯"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Subject-Based Banding (MOE)",
+        "zh": "科目编班（教育部）"
+       },
+       "url": "https://www.moe.gov.sg/primary/curriculum/subject-based-banding",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "PSLE information (SEAB)",
+        "zh": "小六会考资讯（考评局）"
+       },
+       "url": "https://www.seab.gov.sg/home/examinations/psle",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Approved dictionaries for exams",
+        "zh": "考试可用字典名单"
+       },
+       "url": "https://www.seab.gov.sg/docs/default-source/documents/list_of_dictionaries_for_examination.pdf?sfvrsn=7f047200_10",
+       "kind": "pdf"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "p5",
+   "parent": "level",
+   "title": {
+    "en": "Primary 5",
+    "zh": "五年级"
+   },
+   "summary": {
+    "en": "Teachers, booklists, letters and guides for P5.",
+    "zh": "五年级的老师名单、书单、信函和指南。"
+   },
+   "icon": "p5",
+   "photo": "",
+   "sections": [
+    {
+     "id": "exams",
+     "title": {
+      "en": "Exams and assessments",
+      "zh": "考试与评估"
+     },
+     "body": {
+      "en": "This year's assessment plan and test dates for P5.",
+      "zh": "五年级今年的评估计划和考试日期。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P5 Assessment Plan",
+        "zh": "2026年 P5 评估计划"
+       },
+       "url": "https://drive.google.com/file/d/1AANTlJodemjar-orFDCb1GTfQ7vcwN_z/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P5 WA1 Schedule Term 2",
+        "zh": "2026年 P5 第2学期 WA1 时间表"
+       },
+       "url": "https://drive.google.com/file/d/1tIBWlQjKBXnKGjTuNjJpxcXKmveVFg1w/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P5 WA2 Schedule Term 3",
+        "zh": "2026年 P5 第3学期 WA2 时间表"
+       },
+       "url": "https://drive.google.com/file/d/1aV9MCNf9uCnnFShQ_VzJeT0MJbHSJQ7U/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P3–P5 End-of-Year Examinations Schedule",
+        "zh": "2026年 P3–P5 年终考试时间表"
+       },
+       "url": "https://drive.google.com/file/d/1-uVT_OTxZcy1hkkDUcQ8Sa1ka5shOMf_/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "teachers",
+     "title": {
+      "en": "Teachers and parent conference",
+      "zh": "老师与家长会"
+     },
+     "body": {
+      "en": "Your child's form teacher and subject teachers for 2026, and the slides shared at this year's parent conference.",
+      "zh": "2026年五年级班主任及科任老师名单，以及今年家长会的简报。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P5 form and subject teachers",
+        "zh": "2026年五年级班主任及科任老师"
+       },
+       "url": "https://drive.google.com/file/d/1My6ER1YnN__5MG5GJqyOWzhsMHxyUSrO/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "P5 & P6 parent conference slides 2026",
+        "zh": "2026年P5 & P6家长会简报"
+       },
+       "url": "https://drive.google.com/file/d/1YH70zXdW2t7Gv99TpC905SNOGmG3AMDW/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "resources",
+     "title": {
+      "en": "Booklist and level guides",
+      "zh": "书单与年级指南"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 Primary 5 booklist",
+        "zh": "2026年五年级书单"
+       },
+       "url": "https://drive.google.com/file/d/1tOIHn6kYiyZJyrlelW0ZaEdx3k-iTPRP/view?usp=sharing",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      }
+     ]
+    },
+    {
+     "id": "pg",
+     "title": {
+      "en": "Letters sent through Parents Gateway",
+      "zh": "家长通（PG）发出的信函"
+     },
+     "body": {
+      "en": "Copies of the P5 letters sent to you through Parents Gateway.",
+      "zh": "通过家长通发给您的五年级信函副本。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "P5 Parents Gateway letters",
+        "zh": "五年级家长通信函"
+       },
+       "url": "https://docs.google.com/folderview?id=1FwXmZB8c6FwOIiWCS8_fTd1DLPzyjBte",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "2026 Letter to Parents (P1 to P5) on PSLE Oral",
+         "url": "https://drive.google.com/file/d/1HsMMkw9vak8iF3Yzoe5ThIpl3XBnyxXU/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Student Leadership Badge Replacement",
+         "url": "https://drive.google.com/file/d/1sVwIDhDplYeqnB0shXSbsztzOnXpGvUy/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Homework Guidelines",
+         "url": "https://drive.google.com/file/d/1hNzYCsY2aoCLKIErRTAlSNcl-oeAT6Tc/view",
+         "kind": "pdf",
+         "date": "2026-01-08"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ]
+    },
+    {
+     "id": "moe",
+     "title": {
+      "en": "MOE and SEAB information",
+      "zh": "教育部与考评局资讯"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Subject-Based Banding (MOE)",
+        "zh": "科目编班（教育部）"
+       },
+       "url": "https://www.moe.gov.sg/primary/curriculum/subject-based-banding",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Direct School Admission (DSA)",
+        "zh": "直接收生计划（DSA）"
+       },
+       "url": "https://www.moe.gov.sg/secondary/dsa",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "PSLE information (SEAB)",
+        "zh": "小六会考资讯（考评局）"
+       },
+       "url": "https://www.seab.gov.sg/home/examinations/psle",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Approved dictionaries for exams",
+        "zh": "考试可用字典名单"
+       },
+       "url": "https://www.seab.gov.sg/docs/default-source/documents/list_of_dictionaries_for_examination.pdf?sfvrsn=7f047200_10",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Approved calculators for exams",
+        "zh": "考试可用计算机名单"
+       },
+       "url": "https://www.seab.gov.sg/docs/default-source/documents/guidelines_calculators.pdf?sfvrsn=49cff411_6",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "How PSLE is scored",
+        "zh": "小六会考计分方式"
+       },
+       "url": "https://www.moe.gov.sg/microsites/psle-fsbb/psle/main.html",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "School Finder (MOE)",
+        "zh": "学校搜寻器（教育部）"
+       },
+       "url": "https://www.moe.gov.sg/schoolfinder",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "MOE Sexuality Education",
+        "zh": "教育部性教育"
+       },
+       "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/sexuality-education/scope-and-teaching-approach",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Full Subject-Based Banding in secondary school",
+        "zh": "中学全面科目编班"
+       },
+       "url": "https://www.moe.gov.sg/microsites/psle-fsbb/index.html",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Where will your path lead? (interactive)",
+        "zh": "你的路通往何处？（互动）"
+       },
+       "url": "https://www.moe.gov.sg/microsites/psle-fsbb/full-subject-based-banding/interactive.html",
+       "kind": "web"
+      }
+     ]
+    },
+    {
+     "id": "openhouse",
+     "title": {
+      "en": "Secondary school talks and open houses",
+      "zh": "中学讲座与开放日"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Secondary school talks and open houses",
+        "zh": "中学讲座与开放日"
+       },
+       "url": "https://docs.google.com/folderview?id=1l0EyrOlLVv6X4mAz3Fl6zLQeCh-9OsyI",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "2026 Secondary School Talk / Open House",
+         "url": "https://drive.google.com/drive/folders/1RjfQ-NQXP5RdTNwd88havxVS4uylmX9Z",
+         "kind": "folder",
+         "date": "2026-03-30"
+        },
+        {
+         "name": "2025 Secondary School Talk / Open House",
+         "url": "https://drive.google.com/drive/folders/1OLDpHnFjFXZETNIJSYgh0gAENQz8vyVP",
+         "kind": "folder",
+         "date": "2025-04-18"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "p6",
+   "parent": "level",
+   "title": {
+    "en": "Primary 6",
+    "zh": "六年级"
+   },
+   "summary": {
+    "en": "Teachers, booklists, letters and guides for P6.",
+    "zh": "六年级的老师名单、书单、信函和指南。"
+   },
+   "icon": "p6",
+   "photo": "",
+   "sections": [
+    {
+     "id": "exams",
+     "title": {
+      "en": "Exams and assessments",
+      "zh": "考试与评估"
+     },
+     "body": {
+      "en": "This year's assessment plan and test dates for P6.",
+      "zh": "六年级今年的评估计划和考试日期。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P6 Assessment Plan",
+        "zh": "2026年 P6 评估计划"
+       },
+       "url": "https://drive.google.com/file/d/1LdhBKV-bEPzx3fnQFvbKsqeLiYmK8PvT/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P6 WA2 Schedule Term 2",
+        "zh": "2026年 P6 第2学期 WA2 时间表"
+       },
+       "url": "https://drive.google.com/file/d/1LYnxpt1Lrt9EkHso-20j8x9CaeMMjFjB/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2026 P6 Preliminary Examinations and PSLE Timetable",
+        "zh": "2026年 P6 预考及小六会考时间表"
+       },
+       "url": "https://drive.google.com/file/d/15UqsQJoC6eTzN1A7RZV_kmyBGqDiZv2Y/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "teachers",
+     "title": {
+      "en": "Teachers and parent conference",
+      "zh": "老师与家长会"
+     },
+     "body": {
+      "en": "Your child's form teacher and subject teachers for 2026, and the slides shared at this year's parent conference.",
+      "zh": "2026年六年级班主任及科任老师名单，以及今年家长会的简报。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 P6 form and subject teachers",
+        "zh": "2026年六年级班主任及科任老师"
+       },
+       "url": "https://drive.google.com/file/d/17Jj0zCHkqiYnFlFU7aJml0OKNZGX-QQ6/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "P5 & P6 parent conference slides 2026",
+        "zh": "2026年P5 & P6家长会简报"
+       },
+       "url": "https://drive.google.com/file/d/1YH70zXdW2t7Gv99TpC905SNOGmG3AMDW/view",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "resources",
+     "title": {
+      "en": "Booklist and level guides",
+      "zh": "书单与年级指南"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 Primary 6 booklist",
+        "zh": "2026年六年级书单"
+       },
+       "url": "https://drive.google.com/file/d/1KDD_v5uE8Svsd0YrKLbVcZfi28eRSHJA/view?usp=sharing",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      },
+      {
+       "label": {
+        "en": "Information sheet on Direct School Admission (DSA)",
+        "zh": "直接收生计划（DSA）说明"
+       },
+       "url": "https://drive.google.com/file/d/1v3RiSM0tO08mnsHGgr7kZ2TcvOSlvuNO/view?usp=drive_link",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2025 Secondary 1 posting",
+        "zh": "2025年中一派位"
+       },
+       "url": "https://drive.google.com/file/d/1tJPA4irVb5S2tAhzZf9u6jOwgsTx7zDA/view?usp=drive_link",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "2025 Secondary 1 proxy form",
+        "zh": "2025年中一派位委托表格"
+       },
+       "url": "https://drive.google.com/file/d/1CfBd6ypUEq5gdQ_BXAEjhYYsEtQ-ydE9/view?usp=drive_link",
+       "kind": "pdf"
+      }
+     ]
+    },
+    {
+     "id": "pg",
+     "title": {
+      "en": "Letters sent through Parents Gateway",
+      "zh": "家长通（PG）发出的信函"
+     },
+     "body": {
+      "en": "Copies of the P6 letters sent to you through Parents Gateway.",
+      "zh": "通过家长通发给您的六年级信函副本。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "P6 Parents Gateway letters",
+        "zh": "六年级家长通信函"
+       },
+       "url": "https://docs.google.com/folderview?id=1CwfIQmlh9WVTxdxbkYO906fvxzBGe9tF",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "Support for P6 students 2026",
+         "url": "https://drive.google.com/file/d/1WIEM5oDph9D5za-NqWeoPF3T75_T6WvV/view",
+         "kind": "pdf",
+         "date": "2026-08-25"
+        },
+        {
+         "name": "2026 Letter to Parents (P1 to P5) on PSLE Oral",
+         "url": "https://drive.google.com/file/d/1El-NtfqtfsE-tUom1FP2NsXv-_kBbU1T/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Student Leadership Badge Replacement",
+         "url": "https://drive.google.com/file/d/18otxaTrB4OlcuBRJNOHjNatGB1w62kFY/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "Homework Guidelines",
+         "url": "https://drive.google.com/file/d/1_qbaJmPAdVs7IwxHanX4tNviGZlk7UzK/view",
+         "kind": "pdf",
+         "date": "2026-01-08"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ]
+    },
+    {
+     "id": "moe",
+     "title": {
+      "en": "MOE and SEAB information",
+      "zh": "教育部与考评局资讯"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Direct School Admission (DSA)",
+        "zh": "直接收生计划（DSA）"
+       },
+       "url": "https://www.moe.gov.sg/secondary/dsa",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "PSLE information (SEAB)",
+        "zh": "小六会考资讯（考评局）"
+       },
+       "url": "https://www.seab.gov.sg/home/examinations/psle",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Approved dictionaries for exams",
+        "zh": "考试可用字典名单"
+       },
+       "url": "https://www.seab.gov.sg/docs/default-source/documents/list_of_dictionaries_for_examination.pdf?sfvrsn=7f047200_10",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Approved calculators for exams",
+        "zh": "考试可用计算机名单"
+       },
+       "url": "https://www.seab.gov.sg/docs/default-source/documents/guidelines_calculators.pdf?sfvrsn=49cff411_6",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Secondary school open houses (Schoolbag)",
+        "zh": "中学开放日（Schoolbag）"
+       },
+       "url": "https://www.schoolbag.edu.sg/story/open-house-for-secondary-schools/",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "How PSLE is scored",
+        "zh": "小六会考计分方式"
+       },
+       "url": "https://www.moe.gov.sg/microsites/psle-fsbb/psle/main.html",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "MOE Sexuality Education",
+        "zh": "教育部性教育"
+       },
+       "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/sexuality-education/scope-and-teaching-approach",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "School Finder (MOE)",
+        "zh": "学校搜寻器（教育部）"
+       },
+       "url": "https://www.moe.gov.sg/schoolfinder",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Full Subject-Based Banding in secondary school",
+        "zh": "中学全面科目编班"
+       },
+       "url": "https://www.moe.gov.sg/microsites/psle-fsbb/index.html",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Where will your path lead? (interactive)",
+        "zh": "你的路通往何处？（互动）"
+       },
+       "url": "https://www.moe.gov.sg/microsites/psle-fsbb/full-subject-based-banding/interactive.html",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Secondary 1 posting (MOE)",
+        "zh": "中一派位（教育部）"
+       },
+       "url": "https://www.moe.gov.sg/secondary/s1-posting",
+       "kind": "web"
+      }
+     ]
+    },
+    {
+     "id": "openhouse",
+     "title": {
+      "en": "Secondary school talks and open houses",
+      "zh": "中学讲座与开放日"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Secondary school talks and open houses",
+        "zh": "中学讲座与开放日"
+       },
+       "url": "https://docs.google.com/folderview?id=1l0EyrOlLVv6X4mAz3Fl6zLQeCh-9OsyI",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "2026 Secondary School Talk / Open House",
+         "url": "https://drive.google.com/drive/folders/1RjfQ-NQXP5RdTNwd88havxVS4uylmX9Z",
+         "kind": "folder",
+         "date": "2026-03-30"
+        },
+        {
+         "name": "2025 Secondary School Talk / Open House",
+         "url": "https://drive.google.com/drive/folders/1OLDpHnFjFXZETNIJSYgh0gAENQz8vyVP",
+         "kind": "folder",
+         "date": "2025-04-18"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "school-life",
+   "parent": null,
+   "title": {
+    "en": "School Life",
+    "zh": "校园生活"
+   },
+   "summary": {
+    "en": "Handbook, term letters, home-based learning, homework and canteen menus.",
+    "zh": "学生手册、学期通讯、居家学习、功课和食堂菜单。"
+   },
+   "icon": "school",
+   "photo": "img/pano-classroom.jpg",
+   "sections": [
+    {
+     "id": "handbook",
+     "title": {
+      "en": "Student Handbook",
+      "zh": "学生手册"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Student Handbook 2026",
+        "zh": "2026年学生手册"
+       },
+       "url": "https://drive.google.com/file/d/1CTy1mCLPprOya2RldY5qCkLjtMXKsVbT/view?usp=drive_link",
+       "kind": "pdf",
+       "levels": [
+        "all"
+       ]
+      }
+     ],
+     "sub": {
+      "en": "The 2026 Student Handbook",
+      "zh": "2026年学生手册"
+     }
+    },
+    {
+     "id": "term-letters",
+     "title": {
+      "en": "Term letters",
+      "zh": "学校通讯"
+     },
+     "body": {
+      "en": "Letters the school sent through Parents Gateway, newest first.",
+      "zh": "学校通过家长通发出的通讯，最新的在前。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Term 3 welcome letter 2026",
+        "zh": "2026年第三学期欢迎信"
+       },
+       "url": "https://drive.google.com/file/d/1oxMube88tbBaCqU4Yofm2hVXUI4KJmiT/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "End of Term 2 letter 2026",
+        "zh": "2026年第二学期结束信"
+       },
+       "url": "https://drive.google.com/file/d/1NqN3JUEEVeeROfIFxI1zJPaB2uznecby/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "End of Term 1 letter 2026",
+        "zh": "2026年第一学期结束信"
+       },
+       "url": "https://drive.google.com/file/d/1xFdnY8eGirFbAYn2BNzdWadyHQe7eG91/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "Term 1 welcome letter 2026",
+        "zh": "2026年第一学期欢迎信"
+       },
+       "url": "https://drive.google.com/file/d/1nU3VHEJpSlP-cQnA7uE_UNqAVNwEtAYv/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "All term letters",
+        "zh": "所有学期通讯"
+       },
+       "url": "https://docs.google.com/folderview?id=1MM6a9yhf9PVvh07Brhk1OUdGH7UPff3S",
+       "kind": "folder",
+       "levels": [
+        "all"
+       ],
+       "items": [
+        {
+         "name": "Term 3 Welcome Letter 2026",
+         "url": "https://drive.google.com/file/d/1oxMube88tbBaCqU4Yofm2hVXUI4KJmiT/view",
+         "kind": "pdf",
+         "date": "2026-08-11"
+        },
+        {
+         "name": "2026 End of Term 2 Letter",
+         "url": "https://drive.google.com/file/d/1NqN3JUEEVeeROfIFxI1zJPaB2uznecby/view",
+         "kind": "pdf",
+         "date": "2026-05-18"
+        },
+        {
+         "name": "2026 End of Term 1 Letter",
+         "url": "https://drive.google.com/file/d/1xFdnY8eGirFbAYn2BNzdWadyHQe7eG91/view",
+         "kind": "pdf",
+         "date": "2026-03-02"
+        },
+        {
+         "name": "Term 1 School Welcome Letter 2026",
+         "url": "https://drive.google.com/file/d/1nU3VHEJpSlP-cQnA7uE_UNqAVNwEtAYv/view",
+         "kind": "pdf",
+         "date": "2026-01-05"
+        },
+        {
+         "name": "RSS Canteen Stall Menus 2026 updated 2 Jan 2026",
+         "url": "https://drive.google.com/file/d/13GNF1OjkXWY6oTXcaSVsLiGEUlAJXvn2/view",
+         "kind": "pdf",
+         "date": "2025-12-23"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Letters sent each term",
+      "zh": "每学期发出的通讯"
+     }
+    },
+    {
+     "id": "hbl",
+     "title": {
+      "en": "Home-based learning (HBL)",
+      "zh": "居家学习"
+     },
+     "body": {
+      "en": "On HBL days your child learns from home, mostly on the Student Learning Space (SLS). The overview lists the activities for each level.\n\nIf your child can't log in, see Accounts & Tech Help.",
+      "zh": "居家学习日，孩子在家学习，主要使用学生学习平台（SLS）。概览列出各年级的学习活动。\n\n如果孩子无法登录，请查看“账户与技术支持”。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "May 2026 HBL overview",
+        "zh": "2026年5月居家学习概览"
+       },
+       "url": "https://drive.google.com/open?id=1eCyVO8_DIIyL5jtzBhEextSgEo_zOatumsw2YJWOKUk",
+       "kind": "doc"
+      },
+      {
+       "label": {
+        "en": "Accounts & Tech Help",
+        "zh": "账户与技术支持"
+       },
+       "url": "#tech",
+       "kind": "page"
+      }
+     ],
+     "sub": {
+      "en": "What happens on home-based learning days",
+      "zh": "居家学习日的安排"
+     }
+    },
+    {
+     "id": "homework",
+     "title": {
+      "en": "Homework guidelines",
+      "zh": "功课时长与指导原则"
+     },
+     "body": {
+      "en": "How much homework to expect and how the school sets it.",
+      "zh": "孩子每天的功课量和学校布置功课的原则。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Homework guidelines",
+        "zh": "功课指导原则"
+       },
+       "url": "https://docs.google.com/folderview?id=1uRdjYce8X_H40hJt3iZBfPMhcilHc3sl",
+       "kind": "folder",
+       "levels": [
+        "all"
+       ],
+       "items": [
+        {
+         "name": "Homework Guidelines",
+         "url": "https://drive.google.com/file/d/1tmFV3a5D21hA4_4JE4z3v1_avjsru_L1/view",
+         "kind": "image",
+         "date": "2026-10-27"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "How much homework to expect",
+      "zh": "功课量与原则"
+     }
+    },
+    {
+     "id": "canteen",
+     "title": {
+      "en": "Canteen menus",
+      "zh": "食堂菜单"
+     },
+     "body": {
+      "en": "What each canteen stall sells in 2026 (updated 2 January 2026).",
+      "zh": "2026年各食堂摊位的菜单（2026年1月2日更新）。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Canteen stall menus 2026",
+        "zh": "2026年食堂摊位菜单"
+       },
+       "url": "https://drive.google.com/file/d/13GNF1OjkXWY6oTXcaSVsLiGEUlAJXvn2/view",
+       "kind": "pdf"
+      }
+     ],
+     "sub": {
+      "en": "What each stall sells",
+      "zh": "各摊位的菜单"
+     }
+    },
+    {
+     "id": "teachers",
+     "title": {
+      "en": "Form teachers and subject teachers",
+      "zh": "班主任及科任教师"
+     },
+     "body": {
+      "en": "Each level's page also links its own list.",
+      "zh": "各年级页面也有该年级的名单。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Form and subject teachers list",
+        "zh": "班主任及科任教师名单"
+       },
+       "url": "https://docs.google.com/folderview?id=18W-V6mQh9nMCY-V0QymX5MRbvLMRGENn",
+       "kind": "folder",
+       "levels": [
+        "all"
+       ],
+       "items": [
+        {
+         "name": "2026 P3 FTs & Subject Teachers",
+         "url": "https://drive.google.com/file/d/1WC9UUlg6Mn_RxALej94hD90VI8IRLHym/view",
+         "kind": "pdf",
+         "date": "2026-04-12"
+        },
+        {
+         "name": "2026 P1 FTs & Subject Teachers",
+         "url": "https://drive.google.com/file/d/1HT6ADADShYzT6NwTWJUl7W4ld-29GyWy/view",
+         "kind": "pdf",
+         "date": "2026-01-04"
+        },
+        {
+         "name": "2026 P2 FTs & Subject Teachers",
+         "url": "https://drive.google.com/file/d/1zHmAhSsDsrIHxf_Bc28R01NyVirD7CUS/view",
+         "kind": "pdf",
+         "date": "2026-01-04"
+        },
+        {
+         "name": "2026 P4 FTs & Subject Teachers",
+         "url": "https://drive.google.com/file/d/1rc1dnhWuO6cv1EYyIzsHPjJRx7ldhnZf/view",
+         "kind": "pdf",
+         "date": "2026-01-04"
+        },
+        {
+         "name": "2026 P5 FTs & Subject Teachers",
+         "url": "https://drive.google.com/file/d/1My6ER1YnN__5MG5GJqyOWzhsMHxyUSrO/view",
+         "kind": "pdf",
+         "date": "2026-01-04"
+        },
+        {
+         "name": "2026 P6 FTs & Subject Teachers",
+         "url": "https://drive.google.com/file/d/17Jj0zCHkqiYnFlFU7aJml0OKNZGX-QQ6/view",
+         "kind": "pdf",
+         "date": "2026-01-04"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Form and subject teachers for every level",
+      "zh": "各年级班主任及科任老师"
+     }
+    },
+    {
+     "id": "conference",
+     "title": {
+      "en": "Parent conference slides",
+      "zh": "家长会简报"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "P2 parent conference 2026",
+        "zh": "2026年二年级家长会"
+       },
+       "url": "https://drive.google.com/file/d/1cmCH4YCAqhsZ3vpWbjpTX1HNg_iTGHwh/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "P3 & P4 parent conference 2026",
+        "zh": "2026年三、四年级家长会"
+       },
+       "url": "https://drive.google.com/file/d/1pbQKubWYmmM1k5tZj_9f7a04UknWYK14/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "P5 & P6 parent conference 2026",
+        "zh": "2026年五、六年级家长会"
+       },
+       "url": "https://drive.google.com/file/d/1YH70zXdW2t7Gv99TpC905SNOGmG3AMDW/view",
+       "kind": "pdf"
+      },
+      {
+       "label": {
+        "en": "All parent conference slides",
+        "zh": "所有家长会简报"
+       },
+       "url": "https://docs.google.com/folderview?id=1b8O4aCSSQiTxf6U9Q70_ospMuRonSWiR",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "P3 & P4 Parent Conference 2026 PG",
+         "url": "https://drive.google.com/file/d/1pbQKubWYmmM1k5tZj_9f7a04UknWYK14/view",
+         "kind": "pdf",
+         "date": "2026-01-18"
+        },
+        {
+         "name": "P5 & P6 Parent Conference 2026 PG",
+         "url": "https://drive.google.com/file/d/1YH70zXdW2t7Gv99TpC905SNOGmG3AMDW/view",
+         "kind": "pdf",
+         "date": "2026-01-18"
+        },
+        {
+         "name": "P2 Parent Conference 2026 PG",
+         "url": "https://drive.google.com/file/d/1cmCH4YCAqhsZ3vpWbjpTX1HNg_iTGHwh/view",
+         "kind": "pdf",
+         "date": "2026-01-17"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Slides from the 2026 parent conferences",
+      "zh": "2026年家长会简报"
+     }
+    },
+    {
+     "id": "rss-link",
+     "title": {
+      "en": "RSS Link, yearbook and 70th anniversary book",
+      "zh": "校刊、年刊与70周年纪念册"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2025 yearbook (read online)",
+        "zh": "2025年年刊（在线阅读）"
+       },
+       "url": "https://online.fliphtml5.com/cjnla/boly/",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "2025 RSS yearbook",
+        "zh": "2025年卍慈年刊"
+       },
+       "url": "https://drive.google.com/drive/folders/1FgywWPSPQJ3SUOHcpKqiwb5HUxywqNmE",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "Red Swastika School Yearbook 2025",
+         "url": "https://drive.google.com/file/d/15hRcO9lBt4F2bMPIwKZs7VgU0Vc1PqeQ/view",
+         "kind": "pdf",
+         "date": "2025-12-28"
+        }
+       ],
+       "checked": "2026-12-02"
+      },
+      {
+       "label": {
+        "en": "2024 RSS Link",
+        "zh": "2024年卍慈校刊"
+       },
+       "url": "https://drive.google.com/drive/folders/1i7v3p08BjJKJYXSQonIJArU38-uRqeSq",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "RSS Link 2024 Mid Year",
+         "url": "https://drive.google.com/file/d/1G9tvjLyfbTNt3O_rQjIDbZMlFV7aBt_M/view",
+         "kind": "pdf",
+         "date": "2024-11-21"
+        },
+        {
+         "name": "RSS Link 2024 Year End",
+         "url": "https://drive.google.com/file/d/1maUjNpVWN28mWIRxQu-gVygVckVREZYB/view",
+         "kind": "pdf",
+         "date": "2024-11-21"
+        }
+       ],
+       "checked": "2026-12-02"
+      },
+      {
+       "label": {
+        "en": "RSS 70th anniversary coffee table book",
+        "zh": "卍慈70周年纪念册"
+       },
+       "url": "https://drive.google.com/drive/folders/1XDQ3qS20ZcIEFy1H_YJQTkcBbjzrqVw9",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "RSS 70th Ann Magazine-FA",
+         "url": "https://drive.google.com/file/d/1kesNyRJZs5wrgiJ4v8JpCtF8ZpSG2bym/view",
+         "kind": "pdf",
+         "date": "2026-09-15"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Yearbooks and school magazines",
+      "zh": "年刊与校刊"
+     }
+    },
+    {
+     "id": "library",
+     "title": {
+      "en": "Library",
+      "zh": "图书馆"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "School library catalogue",
+        "zh": "学校图书馆目录"
+       },
+       "url": "http://schoolibrary.moe.edu.sg/redswastika",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Koobits",
+        "zh": "Koobits"
+       },
+       "url": "https://www.koobits.com/",
+       "kind": "web"
+      }
+     ],
+     "sub": {
+      "en": "Library catalogue and Koobits",
+      "zh": "图书馆目录与 Koobits"
+     }
+    }
+   ],
+   "thumb": "img/tile-school.jpg",
+   "collapse": true
+  },
+  {
+   "id": "services",
+   "parent": null,
+   "title": {
+    "en": "Services & Fees",
+    "zh": "服务与费用"
+   },
+   "summary": {
+    "en": "Books, uniforms, school bus, student care, dental, insurance and financial help.",
+    "zh": "课本、校服、校车、学生托管、牙科、保险和经济援助。"
+   },
+   "icon": "bag",
+   "photo": "",
+   "thumb": "",
+   "sections": [
+    {
+     "id": "books",
+     "title": {
+      "en": "Booklists and bookshop",
+      "zh": "书单与书局"
+     },
+     "body": {
+      "en": "Booklists are named by the level your child will be in during 2027. A child in P3 now needs the P4 list.\n\nP5 and P6 lists depend on subject combination: S = Standard, F = Foundation, H = Higher Mother Tongue. Not sure which applies? Ask your child's form teacher.",
+      "zh": "书单按孩子2027年所在的年级命名。现在读三年级的孩子需要四年级书单。\n\n五、六年级书单按科目组合区分：S = 普通，F = 基础，H = 高级母语。不确定该用哪份？请询问班主任。"
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "Bookshop",
+        "zh": "书局"
+       },
+       "value": "Pacific Bookstores Pte Ltd"
+      },
+      {
+       "label": {
+        "en": "Hours",
+        "zh": "营业时间"
+       },
+       "value": "Mon, Tue, Thu, Fri 8.00am–3.00pm · Wed 8.00am–2.30pm"
+      },
+      {
+       "label": {
+        "en": "Phone",
+        "zh": "联络电话"
+       },
+       "value": "9047 9455"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "en": "P1 booklist 2027",
+        "zh": "P1 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1j__R6r5ykaD2ubcwqFlfImo7gpsnyQeu/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p1-2027"
+       ]
+      },
+      {
+       "label": {
+        "en": "P2 booklist 2027",
+        "zh": "P2 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1IxcnkqJX19EPFUcxROnUaUsT81prt6_r/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p1"
+       ]
+      },
+      {
+       "label": {
+        "en": "P3 booklist 2027",
+        "zh": "P3 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1JEJ4glNM7uCvDPuH2sZz6q8Gaflt6KGY/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p2"
+       ]
+      },
+      {
+       "label": {
+        "en": "P4 booklist 2027",
+        "zh": "P4 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1mu7803xRS1Pj30BLeASW-XGn9CsqNPHp/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p3"
+       ]
+      },
+      {
+       "label": {
+        "en": "P5 (4S) booklist 2027",
+        "zh": "P5 (4S) 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1SrBOYUylLIU2RblWlfVmPKoA7Dg2iRiO/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p4"
+       ]
+      },
+      {
+       "label": {
+        "en": "P5 (4S1H) booklist 2027",
+        "zh": "P5 (4S1H) 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1pi1bukzj6szlh8aVGt1nYuoxO6BHJei0/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p4"
+       ]
+      },
+      {
+       "label": {
+        "en": "P6 (2S2FMAMT) booklist 2027",
+        "zh": "P6 (2S2FMAMT) 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1_wGQTU-bS8YcTiHtLpWx24ELqTukIKVJ/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p5"
+       ]
+      },
+      {
+       "label": {
+        "en": "P6 (3S1F) booklist 2027",
+        "zh": "P6 (3S1F) 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1n_n-uoDh9MJZyqors_tdBOyMAspGX_7N/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p5"
+       ]
+      },
+      {
+       "label": {
+        "en": "P6 (3S1FMT) booklist 2027",
+        "zh": "P6 (3S1FMT) 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1mXpNAh1Lzo0trfJKXLTlc5YxMm29kk20/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p5"
+       ]
+      },
+      {
+       "label": {
+        "en": "P6 (4S) booklist 2027",
+        "zh": "P6 (4S) 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1-xyLHaGtc3xk_pQepI38MRKnny4jI1NA/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p5"
+       ]
+      },
+      {
+       "label": {
+        "en": "P6 (4S1H) booklist 2027",
+        "zh": "P6 (4S1H) 2027年书单"
+       },
+       "url": "https://drive.google.com/file/d/1fhSc_PFatUQuGUI7lggVlzni9TOuQt1b/view?usp=sharing",
+       "kind": "pdf",
+       "levels": [
+        "p5"
+       ]
+      },
+      {
+       "label": {
+        "en": "Pacific Bookstores website",
+        "zh": "Pacific 书局网站"
+       },
+       "url": "http://www.pacificbookstores.com/",
+       "kind": "web"
+      }
+     ],
+     "sub": {
+      "en": "2027 booklists for every level, bookshop hours",
+      "zh": "各年级2027年书单、书局营业时间"
+     },
+     "group": {
+      "en": "Books & uniforms",
+      "zh": "课本与校服"
+     }
+    },
+    {
+     "id": "uniform",
+     "title": {
+      "en": "Uniforms and name tags",
+      "zh": "校服及名牌"
+     },
+     "body": {
+      "en": "Buy at the shop or online. Home delivery costs $10.00.",
+      "zh": "可到店购买或网上订购。送货上门收费 $10.00。"
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "Supplier",
+        "zh": "供应商"
+       },
+       "value": "Shanghai School Uniforms Pte Ltd"
+      },
+      {
+       "label": {
+        "en": "Address",
+        "zh": "地址"
+       },
+       "value": "63 Ubi Ave 1, #04-09, Singapore 408937"
+      },
+      {
+       "label": {
+        "en": "Hours",
+        "zh": "营业时间"
+       },
+       "value": "Mon–Sat 10am–6pm (lunch 1pm–2pm) · Closed Sun and public holidays"
+      },
+      {
+       "label": {
+        "en": "Phone",
+        "zh": "联络电话"
+       },
+       "value": "6747 8037"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "en": "Order uniforms online",
+        "zh": "网上订购校服"
+       },
+       "url": "https://shanghai-uniforms.sg/",
+       "kind": "web"
+      }
+     ],
+     "sub": {
+      "en": "Shop hours, address and online ordering",
+      "zh": "营业时间、地址和网上订购"
+     },
+     "group": {
+      "en": "Books & uniforms",
+      "zh": "课本与校服"
+     }
+    },
+    {
+     "id": "bus",
+     "title": {
+      "en": "School bus",
+      "zh": "校车服务"
+     },
+     "body": {
+      "en": "- From 1 January 2027, Liberty Resources Pte Ltd runs the school bus (until 31 December 2028).\n- Applications for 2027 closed on 25 November 2026. To ask about a place, contact Liberty Resources.\n- Fares are \"Not to Exceed\" (NTE) prices. You can agree the actual fare with the operator.\n- If you live beyond the maximum distance, contact the operator directly.\n- Goh Transport Services runs the bus until 31 December 2026.",
+      "zh": "- 从2027年1月1日起，校车由 Liberty Resources Pte Ltd 负责（至2028年12月31日）。\n- 2027年校车申请已于2026年11月25日截止。如需询问名额，请联系 Liberty Resources。\n- 车费为“最高价格”（NTE），实际车费可与业者商定。\n- 住址超出最远距离的，请直接联系业者。\n- 2026年12月31日前，校车仍由 Goh Transport Services 负责。"
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "Liberty Resources (2027–2028)",
+        "zh": "Liberty Resources（2027–2028）"
+       },
+       "value": "Ms Lilly 9634 2199 · Mr Chua 9178 9889 · Ms Priya 8656 9889 · Lrplbs2002@gmail.com"
+      },
+      {
+       "label": {
+        "en": "Liberty Resources address",
+        "zh": "Liberty Resources 地址"
+       },
+       "value": "1 Kaki Bukit Avenue 6, #01-88 Autobay @ Kaki Bukit, Singapore 417883"
+      },
+      {
+       "label": {
+        "en": "Goh Transport (until 31 Dec 2026)",
+        "zh": "Goh Transport（至2026年12月31日）"
+       },
+       "value": "6775 5115 · 8444 5115 · redswastika@gohtpt.com.sg"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "en": "Bus application form and terms",
+        "zh": "校车申请表格与条款"
+       },
+       "url": "https://isomer-user-content.by.gov.sg/786/79555d2b-4fc8-40fb-8851-79ed23ea55a8/Request%20for%20School%20Bus%20Service%20and%20TCs.pdf",
+       "kind": "pdf"
+      }
+     ],
+     "table": {
+      "caption": {
+       "en": "Highest fares (\"Not to Exceed\" prices)",
+       "zh": "最高车费（NTE 价格）"
+      },
+      "head": [
+       "Distance",
+       "≤15-seater 1-way",
+       "≤15-seater 2-way",
+       ">15-seater 1-way",
+       ">15-seater 2-way"
+      ],
+      "rows": [
+       [
+        "Daily bus: up to 2 km",
+        "$235",
+        "$245",
+        "$235",
+        "$245"
+       ],
+       [
+        "Daily bus: 2–4 km",
+        "$245",
+        "$255",
+        "$245",
+        "$250"
+       ],
+       [
+        "After-school: up to 2 km",
+        "$8.00",
+        "$8.00",
+        "$8.00",
+        "$8.00"
+       ],
+       [
+        "After-school: 2–4 km",
+        "$9.00",
+        "$9.00",
+        "$9.00",
+        "$9.00"
+       ]
+      ]
+     },
+     "sub": {
+      "en": "Operator from 2027, fares and contacts",
+      "zh": "2027年起的业者、车费和联络方式"
+     },
+     "group": {
+      "en": "Getting to school & after-school care",
+      "zh": "校车与课后托管"
+     }
+    },
+    {
+     "id": "student-care",
+     "title": {
+      "en": "Student care",
+      "zh": "学生托管中心"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "Centre",
+        "zh": "中心"
+       },
+       "value": "NASCANS PHI @ Red Swastika School"
+      },
+      {
+       "label": {
+        "en": "School term",
+        "zh": "学期段"
+       },
+       "value": "Mon–Fri 1.30pm–7.00pm"
+      },
+      {
+       "label": {
+        "en": "School holidays",
+        "zh": "学校假期"
+       },
+       "value": "Mon–Fri 7.30am–7.00pm"
+      },
+      {
+       "label": {
+        "en": "Closed",
+        "zh": "休息"
+       },
+       "value": "Sat, Sun and public holidays"
+      },
+      {
+       "label": {
+        "en": "Email",
+        "zh": "电邮"
+       },
+       "value": "rsscc@nascans.com"
+      }
+     ],
+     "links": [],
+     "sub": {
+      "en": "Opening hours in term and holidays",
+      "zh": "学期与假期营业时间"
+     },
+     "group": {
+      "en": "Getting to school & after-school care",
+      "zh": "校车与课后托管"
+     }
+    },
+    {
+     "id": "dental",
+     "title": {
+      "en": "School dental service",
+      "zh": "学校牙科服务"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "Mon–Thu",
+        "zh": "周一至周四"
+       },
+       "value": "8.00am–5.30pm"
+      },
+      {
+       "label": {
+        "en": "Fri",
+        "zh": "周五"
+       },
+       "value": "8.00am–5.00pm"
+      },
+      {
+       "label": {
+        "en": "Lunch",
+        "zh": "午餐时段"
+       },
+       "value": "12.30pm–1.30pm"
+      },
+      {
+       "label": {
+        "en": "School holidays",
+        "zh": "学校假期"
+       },
+       "value": "Same hours, subject to change"
+      },
+      {
+       "label": {
+        "en": "Phone",
+        "zh": "联络电话"
+       },
+       "value": "8940 9587"
+      }
+     ],
+     "links": [],
+     "sub": {
+      "en": "Opening hours and phone number",
+      "zh": "开放时间和电话"
+     },
+     "group": {
+      "en": "Health & safety",
+      "zh": "健康与安全"
+     }
+    },
+    {
+     "id": "insurance",
+     "title": {
+      "en": "Accident insurance",
+      "zh": "意外保险"
+     },
+     "body": {
+      "en": "Every student is covered by group personal accident insurance. The fact sheet explains what it covers.",
+      "zh": "所有学生都受团体个人意外保险保障。说明书列出保障范围。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "2026 Group Personal Accident Insurance fact sheet",
+        "zh": "2026年团体个人意外保险说明书"
+       },
+       "url": "https://drive.google.com/file/d/1LVrJ3PPg4NARSfjGe9Sk4iQXb2dXyCHe/view?usp=drive_link",
+       "kind": "pdf"
+      }
+     ],
+     "sub": {
+      "en": "What the accident insurance covers",
+      "zh": "意外保险的保障范围"
+     },
+     "group": {
+      "en": "Health & safety",
+      "zh": "健康与安全"
+     }
+    },
+    {
+     "id": "edusave",
+     "title": {
+      "en": "Edusave",
+      "zh": "教育储蓄"
+     },
+     "body": {
+      "en": "MOE puts money into your child's Edusave account each year. It can pay for school programmes and some fees.",
+      "zh": "教育部每年把款项存入孩子的教育储蓄户头，可用于支付学校活动和部分费用。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Edusave account (MOE)",
+        "zh": "教育储蓄户头（教育部）"
+       },
+       "url": "https://www.moe.gov.sg/financial-matters/edusave-account",
+       "kind": "web"
+      }
+     ],
+     "sub": {
+      "en": "Yearly MOE top-up for school costs",
+      "zh": "教育部每年存款，用于学校费用"
+     },
+     "group": {
+      "en": "Financial help",
+      "zh": "经济援助"
+     }
+    },
+    {
+     "id": "fas",
+     "title": {
+      "en": "MOE Financial Assistance Scheme",
+      "zh": "教育部经济援助计划"
+     },
+     "body": {
+      "en": "Families who need help with school costs can apply. Speak to the General Office if you'd like help with the application.",
+      "zh": "需要帮助支付学费等费用的家庭可以申请。如需协助申请，请联系学校办事处。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "MOE Financial Assistance Scheme",
+        "zh": "教育部经济援助计划"
+       },
+       "url": "https://www.moe.gov.sg/financial-matters/financial-assistance",
+       "kind": "web"
+      }
+     ],
+     "sub": {
+      "en": "Help with school fees and costs",
+      "zh": "学费和其他费用的援助"
+     },
+     "group": {
+      "en": "Financial help",
+      "zh": "经济援助"
+     }
+    },
+    {
+     "id": "digital",
+     "title": {
+      "en": "DigitalAccess@Home",
+      "zh": "DigitalAccess@Home 计划"
+     },
+     "body": {
+      "en": "IMDA scheme that helps lower-income households get a computer and internet at home.",
+      "zh": "资讯通信媒体发展局的计划，帮助低收入家庭在家拥有电脑和上网服务。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "IMDA DigitalAccess@Home",
+        "zh": "资媒局 DigitalAccess@Home"
+       },
+       "url": "http://www.digitalaccess.gov.sg",
+       "kind": "web"
+      }
+     ],
+     "sub": {
+      "en": "Computer and internet for lower-income homes",
+      "zh": "为低收入家庭提供电脑和上网"
+     },
+     "group": {
+      "en": "Financial help",
+      "zh": "经济援助"
+     }
+    }
+   ],
+   "collapse": true
+  },
+  {
+   "id": "tech",
+   "parent": null,
+   "title": {
+    "en": "Tech Help",
+    "zh": "技术支持"
+   },
+   "summary": {
+    "en": "Passwords, SLS, Student iCON, Office 365, MS Teams and the helpline.",
+    "zh": "密码、SLS、Student iCON、Office 365、MS Teams 和支援热线。"
+   },
+   "icon": "tech",
+   "photo": "",
+   "sections": [
+    {
+     "id": "helpline",
+     "title": {
+      "en": "Get help",
+      "zh": "寻求协助"
+     },
+     "body": {
+      "en": "For MIMS, Student iCON or SLS problems, fill in the school helpline form, call or email the school.",
+      "zh": "遇到 MIMS、Student iCON 或 SLS 问题，请填写学校支援表格，或致电、发电邮给学校。"
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "School phone",
+        "zh": "学校电话"
+       },
+       "value": "6443 0380 (weekdays 8am–5pm)"
+      },
+      {
+       "label": {
+        "en": "School email",
+        "zh": "学校电邮"
+       },
+       "value": "redswastika@moe.edu.sg"
+      },
+      {
+       "label": {
+        "en": "SLS Helpdesk",
+        "zh": "SLS 服务台"
+       },
+       "value": "6702 6513 · helpdesk@sls.ufinity.com"
+      },
+      {
+       "label": {
+        "en": "SLS Helpdesk hours",
+        "zh": "SLS 服务台时间"
+       },
+       "value": "School days Mon–Fri 4pm–9pm · Holidays Mon–Fri 9am–9pm · Sat 9am–3pm · Closed Sun and public holidays"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "en": "School helpline form",
+        "zh": "学校支援表格"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      },
+      {
+       "label": {
+        "en": "Reset my child's MIMS password",
+        "zh": "重设孩子的 MIMS 密码"
+       },
+       "url": "https://mims.moe.gov.sg/sspr",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "SLS self-help guides",
+        "zh": "SLS 自助指南"
+       },
+       "url": "https://www.learning.moe.edu.sg/students/",
+       "kind": "web"
+      }
+     ]
+    },
+    {
+     "id": "glossary",
+     "title": {
+      "en": "What do these terms mean?",
+      "zh": "这些名称是什么意思？"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "PG",
+        "zh": "PG"
+       },
+       "value": "Parents Gateway, MOE's app for school letters, consent forms."
+      },
+      {
+       "label": {
+        "en": "MIMS",
+        "zh": "MIMS"
+       },
+       "value": "Your child's MOE account for school devices, SLS and Student iCON."
+      },
+      {
+       "label": {
+        "en": "SLS",
+        "zh": "SLS"
+       },
+       "value": "Singapore Student Learning Space, MOE's online learning portal."
+      },
+      {
+       "label": {
+        "en": "Student iCON",
+        "zh": "Student iCON"
+       },
+       "value": "A Google account (email, Classroom, Docs) your child keeps from primary school to junior college."
+      },
+      {
+       "label": {
+        "en": "HBL",
+        "zh": "HBL"
+       },
+       "value": "Home-based learning: days when lessons happen at home."
+      },
+      {
+       "label": {
+        "en": "NTE",
+        "zh": "NTE"
+       },
+       "value": "\"Not to Exceed\": the highest school bus fare the operator may charge."
+      },
+      {
+       "label": {
+        "en": "S / F / H",
+        "zh": "S / F / H"
+       },
+       "value": "Booklist codes: Standard, Foundation, Higher Mother Tongue."
+      }
+     ],
+     "links": []
+    },
+    {
+     "id": "other",
+     "title": {
+      "en": "Other learning links",
+      "zh": "其他学习链接"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Student Learning Space (SLS) login",
+        "zh": "学生学习平台（SLS）登录"
+       },
+       "url": "https://vle.learning.moe.edu.sg/login",
+       "kind": "web",
+       "levels": [
+        "all"
+       ]
+      },
+      {
+       "label": {
+        "en": "Parents Gateway",
+        "zh": "家长通"
+       },
+       "url": "https://pg.moe.edu.sg/",
+       "kind": "web",
+       "levels": [
+        "all"
+       ]
+      },
+      {
+       "label": {
+        "en": "MIMS portal",
+        "zh": "MIMS 门户"
+       },
+       "url": "https://mims.moe.gov.sg/",
+       "kind": "web"
+      }
+     ]
+    }
+   ],
+   "thumb": "img/tile-tech.jpg"
+  },
+  {
+   "id": "mims",
+   "parent": "tech",
+   "title": {
+    "en": "MIMS",
+    "zh": "MIMS"
+   },
+   "summary": {
+    "en": "Set up the account, reset a password or security questions.",
+    "zh": "设置账户、重设密码或安全问题。"
+   },
+   "icon": "key",
+   "photo": "",
+   "sections": [
+    {
+     "id": "about",
+     "title": {
+      "en": "What MIMS is for",
+      "zh": "MIMS 的用途"
+     },
+     "body": {
+      "en": "MIMS lets your child log in to school devices, sign in to SLS with \"Login with MIMS\", and use Student iCON.",
+      "zh": "孩子用 MIMS 登录学校电脑、用“Login with MIMS”登录 SLS，以及使用 Student iCON。"
+     },
+     "rows": [],
+     "links": []
+    },
+    {
+     "id": "setup",
+     "title": {
+      "en": "Set up the account",
+      "zh": "设置账户"
+     },
+     "body": {
+      "en": "Log in to the MIMS portal, then set up security questions, answers and a password.",
+      "zh": "登录 MIMS 门户，设置安全问题、答案和密码。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "MIMS portal",
+        "zh": "MIMS 门户"
+       },
+       "url": "https://mims.moe.gov.sg",
+       "kind": "web"
+      }
+     ]
+    },
+    {
+     "id": "reset",
+     "title": {
+      "en": "Forgot the password",
+      "zh": "忘记密码"
+     },
+     "body": {
+      "en": "Use the self-service password reset. You need the security answers set up earlier.",
+      "zh": "使用自助重设密码服务，需要之前设置的安全问题答案。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Reset MIMS password",
+        "zh": "重设 MIMS 密码"
+       },
+       "url": "https://mims.moe.gov.sg/sspr",
+       "kind": "web"
+      }
+     ]
+    },
+    {
+     "id": "questions",
+     "title": {
+      "en": "Reset security questions and answers",
+      "zh": "重设安全问题与答案"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Reset security questions",
+        "zh": "重设安全问题"
+       },
+       "url": "https://portal.mims.moe.gov.sg/sspr",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Ask the school for help",
+        "zh": "请学校协助"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "sls",
+   "parent": "tech",
+   "title": {
+    "en": "Student Learning Space (SLS)",
+    "zh": "学生学习平台（SLS）"
+   },
+   "summary": {
+    "en": "Log in, use SLS features and reset the password.",
+    "zh": "登录、使用 SLS 功能和重设密码。"
+   },
+   "icon": "laptop",
+   "photo": "",
+   "sections": [
+    {
+     "id": "about",
+     "title": {
+      "en": "What SLS is",
+      "zh": "什么是 SLS"
+     },
+     "body": {
+      "en": "SLS is MOE's online portal with lessons in the main subjects, from primary school to pre-university.",
+      "zh": "SLS 是教育部的网上学习平台，提供从小学到大学先修班各主要科目的课程。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Log in to SLS",
+        "zh": "登录 SLS"
+       },
+       "url": "https://vle.learning.moe.edu.sg/login",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "How to log in (video)",
+        "zh": "如何登录（视频）"
+       },
+       "url": "https://www.youtube.com/watch?v=Yhc_Jbos7w4",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "SLS student user guide",
+        "zh": "SLS 学生使用指南"
+       },
+       "url": "https://www.learning.moe.edu.sg/student-user-guide/index/",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Reset the SLS password",
+        "zh": "重设 SLS 密码"
+       },
+       "url": "https://www.learning.moe.edu.sg/login-troubleshooting/authentication/reset-sls-password-student/",
+       "kind": "web"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "icon",
+   "parent": "tech",
+   "title": {
+    "en": "Student iCON",
+    "zh": "Student iCON"
+   },
+   "summary": {
+    "en": "Your child's Google account for email, Classroom and Docs.",
+    "zh": "孩子的 Google 账户，用于电邮、Classroom 和文件。"
+   },
+   "icon": "mail",
+   "photo": "",
+   "sections": [
+    {
+     "id": "about",
+     "title": {
+      "en": "What Student iCON is",
+      "zh": "什么是 Student iCON"
+     },
+     "body": {
+      "en": "A Google-based account (email, Google Classroom, Google Docs) that stays with your child from primary school to junior college. Primary school students use email differently, for cyber wellness reasons.\n\nYour child signs in with their MIMS account.",
+      "zh": "这是以 Google 为基础的账户（电邮、Google Classroom、Google Docs），从小学一直用到初级学院。出于网络健康考量，小学生的电邮使用方式有所不同。\n\n孩子用 MIMS 账户登录。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Ask the school for help",
+        "zh": "请学校协助"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "office365",
+   "parent": "tech",
+   "title": {
+    "en": "Microsoft Office 365",
+    "zh": "微软 Office 365"
+   },
+   "summary": {
+    "en": "Install Word, Excel and PowerPoint free on your child's PC or Mac.",
+    "zh": "在孩子的电脑上免费安装 Word、Excel 和 PowerPoint。"
+   },
+   "icon": "doc",
+   "photo": "",
+   "sections": [
+    {
+     "id": "about",
+     "title": {
+      "en": "Free Office for your child",
+      "zh": "孩子可免费使用 Office"
+     },
+     "body": {
+      "en": "Under the MOE–Microsoft Student Use Programme, your child can install the full Word, Excel and PowerPoint on their own PC or Mac, signing in with their MIMS (Student iCON) account.\n\nCheck the computer meets Microsoft's system requirements first.",
+      "zh": "通过教育部与微软的学生使用计划，孩子可以用 MIMS（Student iCON）账户登录，在自己的电脑上安装完整版 Word、Excel 和 PowerPoint。\n\n安装前请先确认电脑符合微软的系统要求。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Installer for Windows PC",
+        "zh": "Windows 电脑安装程序"
+       },
+       "url": "https://go.gov.sg/win-office-install",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Installer for Mac",
+        "zh": "Mac 电脑安装程序"
+       },
+       "url": "https://go.gov.sg/mac-office-install",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Microsoft system requirements",
+        "zh": "微软系统要求"
+       },
+       "url": "https://www.microsoft.com/en/microsoft-365/microsoft-365-and-office-resources",
+       "kind": "web"
+      }
+     ]
+    },
+    {
+     "id": "faq",
+     "title": {
+      "en": "Common questions",
+      "zh": "常见问题"
+     },
+     "body": {
+      "en": "- Apps include Word, PowerPoint and Excel.\n- Your child can install them on up to 5 computers (PC or Mac).\n- You can't use your own email account. The licence belongs to your child's MIMS (Student iCON) account.\n- Office already installed? Sign out of the old account and sign in with your child's account.\n- Install only on devices your child uses, and don't share their login.",
+      "zh": "- 包括 Word、PowerPoint 和 Excel。\n- 最多可安装在5台电脑（PC 或 Mac）上。\n- 不能用家长的电邮账户。使用许可属于孩子的 MIMS（Student iCON）账户。\n- 电脑已装有 Office？先登出旧账户，再用孩子的账户登录。\n- 只安装在孩子使用的电脑上，不要泄露孩子的登录资料。"
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "Questions",
+        "zh": "疑问"
+       },
+       "value": "6443 0380 (weekdays 8am–5pm) · redswastika@moe.edu.sg"
+      }
+     ],
+     "links": []
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "teams",
+   "parent": "tech",
+   "title": {
+    "en": "MS Teams",
+    "zh": "MS Teams"
+   },
+   "summary": {
+    "en": "Join an online meeting from a computer, phone or tablet.",
+    "zh": "用电脑、手机或平板加入网上会议。"
+   },
+   "icon": "video",
+   "photo": "",
+   "sections": [
+    {
+     "id": "join",
+     "title": {
+      "en": "Join a meeting",
+      "zh": "加入会议"
+     },
+     "body": {
+      "en": "If you have a Meeting ID and passcode, join from Microsoft's page. To use the app, install it first.",
+      "zh": "如果您有会议编号和密码，可在微软网页加入会议。如要使用应用程序，请先安装。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Join a meeting with an ID",
+        "zh": "用会议编号加入"
+       },
+       "url": "https://www.microsoft.com/en-sg/microsoft-teams/join-a-meeting",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Download Teams for computer",
+        "zh": "下载电脑版 Teams"
+       },
+       "url": "https://www.microsoft.com/en-sg/microsoft-teams/download-app",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Teams on Google Play",
+        "zh": "Google Play 版 Teams"
+       },
+       "url": "https://play.google.com/store/apps/details?id=com.microsoft.teams&hl=en_SG",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Teams on the App Store",
+        "zh": "App Store 版 Teams"
+       },
+       "url": "https://apps.apple.com/my/app/microsoft-teams/id1113153706",
+       "kind": "web"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  },
+  {
+   "id": "support",
+   "parent": null,
+   "title": {
+    "en": "Parenting Support",
+    "zh": "家长资源"
+   },
+   "summary": {
+    "en": "Webinars, forums and guides on AI, bullying and well-being.",
+    "zh": "网络研讨会、交流会，以及关于人工智能、霸凌和身心健康的资料。"
+   },
+   "icon": "heart",
+   "photo": "",
+   "sections": [
+    {
+     "id": "webinar",
+     "title": {
+      "en": "Parent webinar: Parenting in the Digital Age",
+      "zh": "家校网络研讨会：数码时代的育儿"
+     },
+     "body": {
+      "en": "Raising safe and confident children. Held on 28 July 2026.",
+      "zh": "培养安全、自信的孩子。已于2026年7月28日举行。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Webinar materials",
+        "zh": "研讨会资料"
+       },
+       "url": "https://docs.google.com/folderview?id=1jB9plw1PYOqdAOikAUyXwxo6pTcTufBt",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "Infographic for Parents",
+         "url": "https://drive.google.com/file/d/10Q9PXqg0AfPzLuJMNQEJ-7q9O-EbgTmk/view",
+         "kind": "pdf",
+         "date": "2026-08-03"
+        },
+        {
+         "name": "Parenting in the Digital Age Raising Safe & Confident Children-20260728-1080p",
+         "url": "https://drive.google.com/file/d/1ykFuVq54Dis8CVjfRJcow_g2Mzfa1fXb/view",
+         "kind": "video",
+         "date": "2026-08-03"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Recording and infographic from 28 July 2026",
+      "zh": "2026年7月28日的录像与图表"
+     }
+    },
+    {
+     "id": "forum",
+     "title": {
+      "en": "Parent Engagement Forum",
+      "zh": "家长交流会"
+     },
+     "body": {
+      "en": "Held on 30 January 2026.",
+      "zh": "已于2026年1月30日举行。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Forum materials",
+        "zh": "交流会资料"
+       },
+       "url": "https://docs.google.com/folderview?id=1grn2ufuh9BhsyN23bblcRxut2cQCITtV",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "Key Takeaways RSS Parent Engagement Forum 30 Jan 2026",
+         "url": "https://drive.google.com/file/d/1D4KDiHvl98JBoWaqihQ3trjDK4vUYqEB/view",
+         "kind": "pdf",
+         "date": "2026-02-11"
+        },
+        {
+         "name": "Video Recording for Parent Engagement Forum 30 Jan 2026",
+         "url": "https://drive.google.com/file/d/1pTUFCyzJoQ3o6wdBMayKEtRRXc52z2md/view",
+         "kind": "video",
+         "date": "2026-02-03"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Key takeaways and recording",
+      "zh": "重点摘要与录像"
+     }
+    },
+    {
+     "id": "ai",
+     "title": {
+      "en": "AI in primary schools",
+      "zh": "人工智能在小学教学中的应用"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "AI in primary schools",
+        "zh": "人工智能在小学"
+       },
+       "url": "https://docs.google.com/folderview?id=16uB_VbFSvRuEvKbNQ87wSGVK3OPaaW7E",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "01 AI Infographic for Parents",
+         "url": "https://drive.google.com/file/d/13KNrY4fVwmO8MysportNY0ubWj1TI3Y9/view",
+         "kind": "doc",
+         "date": "2026-04-26"
+        },
+        {
+         "name": "02 A Parent's Guide to Generative AI Tools for Learning",
+         "url": "https://drive.google.com/file/d/18dFhJkwDZfV0Nw2YGnWdrvnK7kJwDZSN/view",
+         "kind": "doc",
+         "date": "2026-04-26"
+        },
+        {
+         "name": "03 Useful Links for Parents",
+         "url": "https://docs.google.com/document/d/1vioJ7ilsO0pmb6n7Rg7oEHQbUhnOHuGqthgSDags3OI/edit",
+         "kind": "doc",
+         "date": "2026-04-26"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Guides on AI tools for parents",
+      "zh": "给家长的人工智能指南"
+     }
+    },
+    {
+     "id": "bullying",
+     "title": {
+      "en": "Addressing bullying",
+      "zh": "校园反霸凌"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Parent resources on bullying",
+        "zh": "反霸凌家长资源包"
+       },
+       "url": "https://docs.google.com/folderview?id=1a5hTOgjSB9lbFBZ5tNODAcRNO8l2rCmp",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "08 Forum Discipline in schools is guided by educative and restorative approach",
+         "url": "https://drive.google.com/file/d/1MtqxbDkAkoogBUGGeENE-KNzNwCm3nTR/view",
+         "kind": "pdf",
+         "date": "2026-05-14"
+        },
+        {
+         "name": "09 Useful Links for Parents on Addressing Bullying",
+         "url": "https://drive.google.com/file/d/1ic8AFQ4zrnoeJrV4CqEov5PjXLLYZmKo/view",
+         "kind": "doc",
+         "date": "2026-05-14"
+        },
+        {
+         "name": "01 Playing, teasing or bullying Here’s why investigating intention matters",
+         "url": "https://drive.google.com/file/d/1-Wt-owsZG8BrqxRRYzIl-F4C6HHx4iPo/view",
+         "kind": "pdf",
+         "date": "2026-05-13"
+        },
+        {
+         "name": "02 4 strategies to help your child navigate bullying situations",
+         "url": "https://drive.google.com/file/d/11RO4MiHjWcSVFvcFN5tYF8ztcrkQngLC/view",
+         "kind": "pdf",
+         "date": "2026-05-13"
+        },
+        {
+         "name": "03 What can I do if my child is a victim of hurtful behaviours and bullying",
+         "url": "https://drive.google.com/file/d/1lSS5MMxLPcucV05D8v_t7pI689FxOAjR/view",
+         "kind": "pdf",
+         "date": "2026-05-13"
+        },
+        {
+         "name": "04 How to help your child come to terms with bullying",
+         "url": "https://drive.google.com/file/d/16Shn_ZdXT4eAxrBrV9QpXwI5cxWS--yw/view",
+         "kind": "pdf",
+         "date": "2026-05-13"
+        },
+        {
+         "name": "05 Helping your child navigate the online world",
+         "url": "https://drive.google.com/file/d/11In-Be-RUu9fCGbdR7iIPUJf50re37yw/view",
+         "kind": "pdf",
+         "date": "2026-05-13"
+        },
+        {
+         "name": "06 Cyber bullying What parents need to know",
+         "url": "https://drive.google.com/file/d/1VyYxM0k6JQGFRf28Lh5eMM9l0_zoYj3o/view",
+         "kind": "pdf",
+         "date": "2026-05-13"
+        },
+        {
+         "name": "07 Fight a cyber bully or… Why managing students’ cyber well-being matters",
+         "url": "https://drive.google.com/file/d/1a4dw9ka2P7d0Lvzje2YBNUDEhXbbICpU/view",
+         "kind": "pdf",
+         "date": "2026-05-13"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Nine guides on bullying and cyber-bullying",
+      "zh": "九份关于霸凌与网络霸凌的指南"
+     }
+    },
+    {
+     "id": "wellbeing",
+     "title": {
+      "en": "Student well-being",
+      "zh": "学生身心健康"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "Well-being resources for parents",
+        "zh": "身心健康家长资源"
+       },
+       "url": "https://docs.google.com/folderview?id=1bwMK4mSopVBf1B_tile6onrCVBrfw7iG",
+       "kind": "folder",
+       "items": [
+        {
+         "name": "Anxiety n emo reactivity",
+         "url": "https://drive.google.com/file/d/1ICUCFKImdQdjb_J1IbcPluGllG0gsCpG/view",
+         "kind": "pdf",
+         "date": "2026-05-25"
+        },
+        {
+         "name": "helping-children-regulate-emotions",
+         "url": "https://drive.google.com/file/d/1end_tDhe5p2cTcuNeFptSWTOm5dJ3Ggl/view",
+         "kind": "pdf",
+         "date": "2026-05-25"
+        },
+        {
+         "name": "Infographic - Functions of Behaviors",
+         "url": "https://drive.google.com/file/d/1CIF7YJ9sUGKMDxHCbJL1dvWaxixg0egn/view",
+         "kind": "pdf",
+         "date": "2026-05-25"
+        },
+        {
+         "name": "Supporting our student's growth through Weighted Assessment",
+         "url": "https://drive.google.com/file/d/1CdPp9KEt1EFVkvlarnEsWJn7yb-PZtdu/view",
+         "kind": "image",
+         "date": "2026-05-16"
+        }
+       ],
+       "checked": "2026-12-02"
+      }
+     ],
+     "sub": {
+      "en": "Guides on emotions and behaviour",
+      "zh": "情绪与行为指南"
+     }
+    },
+    {
+     "id": "moe",
+     "title": {
+      "en": "From MOE and partners",
+      "zh": "教育部及其他机构"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "label": {
+        "en": "MOE Parent Kit",
+        "zh": "教育部家长锦囊"
+       },
+       "url": "https://www.moe.gov.sg/parentkit",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Schoolbag (MOE news for parents)",
+        "zh": "Schoolbag（教育部家长资讯）"
+       },
+       "url": "https://www.schoolbag.edu.sg/",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Ministry of Health",
+        "zh": "卫生部"
+       },
+       "url": "https://www.moh.gov.sg/",
+       "kind": "web"
+      }
+     ],
+     "sub": {
+      "en": "MOE Parent Kit, Schoolbag and MOH",
+      "zh": "教育部家长锦囊、Schoolbag 和卫生部"
+     }
+    }
+   ],
+   "thumb": "",
+   "collapse": true
+  },
+  {
+   "id": "contact",
+   "parent": null,
+   "title": {
+    "en": "Contact Us",
+    "zh": "联系我们"
+   },
+   "summary": {
+    "en": "Who to call for what, and the school's address.",
+    "zh": "有事该找谁，以及学校地址。"
+   },
+   "icon": "phone",
+   "photo": "",
+   "sections": [
+    {
+     "id": "who",
+     "title": {
+      "en": "Who do I contact?",
+      "zh": "有事该找谁？"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "My child's teacher",
+        "zh": "孩子的老师"
+       },
+       "value": "Message through Parents Gateway, or see the teachers list in School Life"
+      },
+      {
+       "label": {
+        "en": "General questions, Edusave, financial help",
+        "zh": "一般问题、教育储蓄、经济援助"
+       },
+       "value": "General Office · 6443 0380 · redswastika@moe.edu.sg"
+      },
+      {
+       "label": {
+        "en": "MIMS, SLS, Student iCON",
+        "zh": "MIMS、SLS、Student iCON"
+       },
+       "value": "School helpline form, or 6443 0380 (weekdays 8am–5pm)"
+      },
+      {
+       "label": {
+        "en": "Books",
+        "zh": "课本"
+       },
+       "value": "Pacific Bookstores · 9047 9455"
+      },
+      {
+       "label": {
+        "en": "Uniforms",
+        "zh": "校服"
+       },
+       "value": "Shanghai School Uniforms · 6747 8037"
+      },
+      {
+       "label": {
+        "en": "School bus from 2027",
+        "zh": "2027年起的校车"
+       },
+       "value": "Liberty Resources · Ms Lilly 9634 2199"
+      },
+      {
+       "label": {
+        "en": "School bus until 31 Dec 2026",
+        "zh": "2026年12月31日前的校车"
+       },
+       "value": "Goh Transport · 6775 5115"
+      },
+      {
+       "label": {
+        "en": "Student care",
+        "zh": "学生托管"
+       },
+       "value": "rsscc@nascans.com"
+      },
+      {
+       "label": {
+        "en": "Dental",
+        "zh": "牙科"
+       },
+       "value": "8940 9587"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "en": "Teachers list",
+        "zh": "教师名单"
+       },
+       "url": "#school-life--teachers",
+       "kind": "page"
+      },
+      {
+       "label": {
+        "en": "School helpline form",
+        "zh": "学校支援表格"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline",
+       "kind": "form"
+      }
+     ]
+    },
+    {
+     "id": "school",
+     "title": {
+      "en": "Red Swastika School",
+      "zh": "卍慈学校"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [
+      {
+       "label": {
+        "en": "Address",
+        "zh": "地址"
+       },
+       "value": "350 Bedok North Avenue 3, Singapore 469719"
+      },
+      {
+       "label": {
+        "en": "Phone",
+        "zh": "电话"
+       },
+       "value": "6443 0380"
+      },
+      {
+       "label": {
+        "en": "Fax",
+        "zh": "传真"
+       },
+       "value": "6244 8391"
+      },
+      {
+       "label": {
+        "en": "Email",
+        "zh": "电邮"
+       },
+       "value": "redswastika@moe.edu.sg"
+      }
+     ],
+     "links": [
+      {
+       "label": {
+        "en": "School website",
+        "zh": "学校网站"
+       },
+       "url": "https://www.redswastika.moe.edu.sg/",
+       "kind": "web"
+      },
+      {
+       "label": {
+        "en": "Staff email directory",
+        "zh": "教职员电邮名录"
+       },
+       "url": "https://drive.google.com/open?id=1Ms79Tg3Fd0t-24a2YfYgsNBK6DjQOGuPlg1KjAMWrqU",
+       "kind": "doc"
+      }
+     ]
+    }
+   ],
+   "thumb": ""
+  }
+ ]
+}
