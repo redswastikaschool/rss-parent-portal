@@ -204,7 +204,7 @@ footer.foot{background:var(--navy2);color:#d6daf3;padding:44px 0 30px;margin-top
 @media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 .fbrand{display:flex;gap:14px;align-items:center}
 .fbrand .cw{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.fbrand img{height:48px}
-.fbrand .ftx{display:grid;gap:4px;line-height:1.25}.fbrand b{display:block;color:#fff;font-size:16px;font-weight:700}.fbrand .cn{display:block;font:900 18px/1.2 "Noto Serif SC",serif;color:#ff9da1;letter-spacing:.08em}.fbrand .vals{display:block;font-size:13px;color:#c3c8e8;letter-spacing:.02em}:lang(zh) .fbrand .vals,.zh .fbrand .vals{letter-spacing:.12em}
+a.ml{color:var(--navy,#1b2463);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}a.ml:hover{color:#d6252c}footer a.ml{color:inherit;font-weight:inherit}.fbrand .ftx{display:grid;gap:4px;line-height:1.25}.fbrand b{display:block;color:#fff;font-size:16px;font-weight:700}.fbrand .cn{display:block;font:900 18px/1.2 "Noto Serif SC",serif;color:#ff9da1;letter-spacing:.08em}.fbrand .vals{display:block;font-size:13px;color:#c3c8e8;letter-spacing:.02em}:lang(zh) .fbrand .vals,.zh .fbrand .vals{letter-spacing:.12em}
 footer h4{margin:0 0 10px;color:#fff;font-size:14px}
 footer p{margin:0 0 6px;font-size:14.5px}footer a{color:#fff;font-weight:600}
 .fbot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:18px;font-size:13.5px}
@@ -414,7 +414,9 @@ const visible=a=>(a||[]).filter(x=>!x.hidden);
 const live=(a,f)=>visible(a).filter(x=>!x[f]||x[f]>=today());
 const bi=(v,tag)=>esc(tx(v))+(tx2(v)?'<span class="zh">'+esc(tx2(v))+'</span>':'');
 function fmtDue(d){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?{day:+m[3],mon:zh()?(+m[2])+'月':MON[+m[2]-1]}:null}
-function body(v){const s=tx(v).trim();if(!s)return'';return s.split(/\n\s*\n/).map(b=>{const ls=b.split('\n');if(ls.every(l=>/^\s*-\s+/.test(l)))return'<ul>'+ls.map(l=>'<li>'+esc(l.replace(/^\s*-\s+/,''))+'</li>').join('')+'</ul>';return'<p>'+ls.map(esc).join('<br>')+'</p>'}).join('')}
+const EMAIL=/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
+function escL(s){return esc(s).replace(EMAIL,m=>'<a class="ml" href="mailto:'+m+'">'+m+'</a>')}
+function body(v){const s=tx(v).trim();if(!s)return'';return s.split(/\n\s*\n/).map(b=>{const ls=b.split('\n');if(ls.every(l=>/^\s*-\s+/.test(l)))return'<ul>'+ls.map(l=>'<li>'+escL(l.replace(/^\s*-\s+/,''))+'</li>').join('')+'</ul>';return'<p>'+ls.map(escL).join('<br>')+'</p>'}).join('')}
 function A(url,inner,cls,extra){if(!safeUrl(url))return'<div class="'+cls+' it">'+inner+'</div>';return'<a class="'+cls+'" href="'+esc(url)+'"'+(url[0]==='#'?'':' target="_blank" rel="noopener"')+(extra||'')+'>'+inner+'</a>'}
 function fdate(d){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return'';return zh()?m[1]+'年'+(+m[2])+'月'+(+m[3])+'日':(+m[3])+' '+MON[+m[2]-1]+' '+m[1]}
 const FT={pdf:['PDF','PDF'],video:['Video','视频'],image:['Image','图片'],doc:['Document','文件'],folder:['Folder','资料夹']};
@@ -441,7 +443,7 @@ function header(){
 function footer(){
  return'<footer class="foot"><div class="wrap"><div class="fgrid"><div class="fbrand"><span class="cw"><img src="'+esc(asset('img/crest.png'))+'" alt=""></span><span class="ftx"><span class="cn">卍慈学校</span><b>Red Swastika School</b><span class="vals">'+(zh()?'恭 · 宽 · 信 · 敏 · 惠':'Respect · Care · Integrity · Agility · Gratitude')+'</span></span></div>'
  +'<div><h4>'+esc(t('visit'))+'</h4><p>350 Bedok North Avenue 3<br>Singapore 469719</p></div>'
- +'<div><h4>'+esc(t('call'))+'</h4><p>6443 0380 · '+esc(t('hours'))+'</p><p>redswastika@moe.edu.sg</p><p><a href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.redswastika.moe.edu.sg/" target="_blank" rel="noopener">'+esc(t('website'))+'</a></p></div></div>'
+ +'<div><h4>'+esc(t('call'))+'</h4><p>6443 0380 · '+esc(t('hours'))+'</p><p><a class="ml" href="mailto:redswastika@moe.edu.sg">redswastika@moe.edu.sg</a></p><p><a href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.redswastika.moe.edu.sg/" target="_blank" rel="noopener">'+esc(t('website'))+'</a></p></div></div>'
  +'<div class="fbot"><span>® Red Swastika School '+new Date().getFullYear()+'</span>'+(mode==='live'?'<a class="staff" href="#staff">'+esc(t('staff'))+'</a>':staffUrl?'<a class="staff" href="'+esc(staffUrl)+'" target="_blank" rel="noopener">'+esc(t('staff'))+'</a>':'')+'</div></div></footer>'}
 
 function homeView(){
@@ -467,8 +469,8 @@ function tile(p,i){const im=p.thumb||p.photo;const ph=photoUrl(im);
 function tagged(id){const o=[];for(const p of pages())if(p.id!==id)for(const s of visible(p.sections))for(const l of visible(s.links))if((l.levels||[]).includes(id))o.push(l);return o}
 function every(){const o=[];for(const p of pages())for(const s of visible(p.sections))for(const l of visible(s.links))if((l.levels||[]).includes('all'))o.push(l);return o}
 function table(tb){if(!tb||!Array.isArray(tb.rows)||!tb.rows.length)return'';const hd=Array.isArray(tb.head)?tb.head:[];
- return'<div class="tbl" tabindex="0"><table>'+(tx(tb.caption)?'<caption>'+esc(tx(tb.caption))+'</caption>':'')+(hd.length?'<thead><tr>'+hd.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+tb.rows.map(r=>'<tr>'+(r||[]).map((c,i)=>i?'<td>'+esc(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-function rows(r){const v=(r||[]).filter(x=>tx(x.label)||x.value);return v.length?'<dl class="rows">'+v.map(x=>'<div><dt>'+esc(tx(x.label))+'</dt><dd>'+esc(x.value)+'</dd></div>').join('')+'</dl>':''}
+ return'<div class="tbl" tabindex="0"><table>'+(tx(tb.caption)?'<caption>'+esc(tx(tb.caption))+'</caption>':'')+(hd.length?'<thead><tr>'+hd.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+tb.rows.map(r=>'<tr>'+(r||[]).map((c,i)=>i?'<td>'+escL(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function rows(r){const v=(r||[]).filter(x=>tx(x.label)||x.value);return v.length?'<dl class="rows">'+v.map(x=>'<div><dt>'+esc(tx(x.label))+'</dt><dd>'+escL(x.value)+'</dd></div>').join('')+'</dl>':''}
 function links(l,compact){return l.length?'<div class="links">'+l.map(x=>link(x,compact)).join('')+'</div>':''}
 function pageView(p){
  const par=p.parent?page(p.parent):null;const ph=p.photo||(par&&par.photo)||'';const isLv=p.parent==='level'||p.id==='level';
