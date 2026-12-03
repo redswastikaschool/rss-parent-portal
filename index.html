@@ -289,6 +289,90 @@ footer p{margin:0 0 6px;font-size:14.5px}footer a{color:#fff;font-weight:600}
 .fm>summary{list-style:none;cursor:pointer;padding:11px 14px;border-top:1px solid var(--line);font-weight:700;font-size:14px;color:var(--red)}
 .fm>summary::-webkit-details-marker{display:none}.fm[open]>summary{display:none}.fm>.fl{border-top:1px solid var(--line)}
 .fe{margin:0;padding:14px;color:var(--mute);font-size:14.5px}
+/* vivid dark mode */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]) body{background:radial-gradient(1100px 620px at -5% -8%,rgba(84,100,255,.28),transparent 62%),radial-gradient(900px 640px at 108% 28%,rgba(255,64,96,.14),transparent 62%),radial-gradient(1100px 760px at 45% 115%,rgba(132,80,255,.22),transparent 62%),#070a1f;background-attachment:fixed}
+:root:not([data-theme=light]) .top{background:rgba(8,11,36,.8);border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#ff4f59,#5464ff 50%,#a46bff) 1}
+:root:not([data-theme=light]) .sec,:root:not([data-theme=light]) .list,:root:not([data-theme=light]) .feat,:root:not([data-theme=light]) .post,:root:not([data-theme=light]) .toc,:root:not([data-theme=light]) .jump,:root:not([data-theme=light]) .task,:root:not([data-theme=light]) .lcard{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),#0f1440;border:1px solid rgba(132,146,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 44px -24px rgba(0,0,0,.85)}
+:root:not([data-theme=light]) .act{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),#0f1440;border-top:1px solid rgba(132,146,255,.2);border-right:1px solid rgba(132,146,255,.2);border-bottom:1px solid rgba(132,146,255,.2)}
+:root:not([data-theme=light]) .lcard{background:rgba(12,16,60,.6);backdrop-filter:blur(10px)}
+:root:not([data-theme=light]) .task:hover,:root:not([data-theme=light]) .lnk:hover,:root:not([data-theme=light]) .jb:hover,:root:not([data-theme=light]) .sub:hover,:root:not([data-theme=light]) .fo:hover{border-color:#7b88ff;box-shadow:0 0 0 1px #7b88ff,0 12px 32px -14px rgba(111,125,255,.7)}
+:root:not([data-theme=light]) .lnk{background:rgba(255,255,255,.035);border-color:rgba(132,146,255,.24)}
+:root:not([data-theme=light]) .jb{background:rgba(255,255,255,.05)}
+:root:not([data-theme=light]) .sec h2,:root:not([data-theme=light]) .feat h3,:root:not([data-theme=light]) .task,:root:not([data-theme=light]) .act h3{color:#fff}
+:root:not([data-theme=light]) h2 .zh,:root:not([data-theme=light]) .zh.red,:root:not([data-theme=light]) .hero .zh{color:#ff7a84}
+:root:not([data-theme=light]) .hero{background:radial-gradient(ellipse 55% 110% at 100% 0%,rgba(255,64,96,.5),transparent 70%),radial-gradient(ellipse 60% 130% at 0% 100%,rgba(130,84,255,.5),transparent 70%),linear-gradient(120deg,#1b259a,#3142dc 55%,#5b3ce2)}
+:root:not([data-theme=light]) .pano:after{background:linear-gradient(180deg,rgba(36,48,180,0) 40%,#2635b8 100%)}
+:root:not([data-theme=light]) .phead{background:radial-gradient(ellipse 45% 120% at 100% 0%,rgba(255,64,96,.5),transparent 70%),radial-gradient(ellipse 55% 140% at 0% 100%,rgba(130,84,255,.45),transparent 70%),linear-gradient(120deg,#1b259a,#3142dc 55%,#5b3ce2)}
+:root:not([data-theme=light]) .phead.ph:before{background:linear-gradient(90deg,rgba(27,37,154,.93) 0%,rgba(60,52,214,.62) 50%,rgba(91,60,226,.12) 100%)}
+:root:not([data-theme=light]) .lv{background:linear-gradient(160deg,#3243e0,#1d2894);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 18px -10px rgba(70,90,255,.95)}
+:root:not([data-theme=light]) .lv small{color:rgba(255,255,255,.78)}
+:root:not([data-theme=light]) .lv.new{background:linear-gradient(160deg,#ff5560,#c0142f);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -10px rgba(255,70,90,.95)}
+:root:not([data-theme=light]) .lv:hover{border-color:#c3caff}
+:root:not([data-theme=light]) .lvbar a{background:rgba(255,255,255,.12);color:#fff}
+:root:not([data-theme=light]) .tile{box-shadow:0 22px 44px -22px rgba(0,0,0,.9)}
+:root:not([data-theme=light]) .tile.c0{background:linear-gradient(150deg,#3f52ff,#5d30d8)}
+:root:not([data-theme=light]) .tile.c1{background:linear-gradient(150deg,#2179ff,#0fb3c8)}
+:root:not([data-theme=light]) .tile.c2{background:linear-gradient(150deg,#ff4a55,#c2185b)}
+:root:not([data-theme=light]) .tile.c3{background:linear-gradient(150deg,#8b4dff,#d6338a)}
+:root:not([data-theme=light]) .tile.ph:before{background:linear-gradient(180deg,rgba(40,44,190,0) 22%,rgba(36,40,170,.92) 100%)}
+:root:not([data-theme=light]) .tile .go{color:#2a37c4}
+:root:not([data-theme=light]) .sub .n{background:linear-gradient(150deg,#3f52ff,#6a3df0)}
+:root:not([data-theme=light]) nav.main a[aria-current=page],:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:linear-gradient(135deg,#4356ff,#6d3ff2);box-shadow:0 6px 16px -8px rgba(90,90,255,.9)}
+:root:not([data-theme=light]) .lnk .k,:root:not([data-theme=light]) .fi,:root:not([data-theme=light]) .chev,:root:not([data-theme=light]) .task .ic{background:rgba(120,134,255,.2);color:#c3caff}
+:root:not([data-theme=light]) .lnk .k.pdf,:root:not([data-theme=light]) .fi.pdf{background:rgba(255,79,89,.2);color:#ff7a84}
+:root:not([data-theme=light]) .lnk .k.folder,:root:not([data-theme=light]) .fi.folder{background:rgba(255,197,63,.18);color:#ffcf5c}
+:root:not([data-theme=light]) .fi.video{background:rgba(82,212,127,.18);color:#6ee59a}
+:root:not([data-theme=light]) .fh{background:rgba(255,197,63,.09)}
+:root:not([data-theme=light]) dl.rows div:nth-child(even){background:rgba(255,255,255,.035)}
+:root:not([data-theme=light]) .act .dt{background:linear-gradient(160deg,#ff5560,#c0142f);color:#fff}
+:root:not([data-theme=light]) a.ml{color:#b3bcff}a.ml:hover{color:#ff7a84}
+:root:not([data-theme=light]) .duo{background:linear-gradient(150deg,color-mix(in srgb,var(--ad,#8e9bff) 46%,#0f1440) 0%,color-mix(in srgb,var(--ad,#8e9bff) 18%,#0f1440) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px -10px var(--ad,#8e9bff)}
+:root:not([data-theme=light]) .tile .duo.tl{background:#fff}
+:root:not([data-theme=light]) footer.foot{background:radial-gradient(ellipse 50% 120% at 100% 0%,rgba(255,64,96,.28),transparent 70%),linear-gradient(160deg,#0b0f35,#1c2596 60%,#3b2bab);border-top:2px solid transparent;border-image:linear-gradient(90deg,#ff4f59,#5464ff 50%,#a46bff) 1}
+:root:not([data-theme=light]) .phead.ph{background:#1b259a var(--photo) center 40%/cover}:root:not([data-theme=light]) .lvbar a[aria-current=true]{background:#fff;color:#1b259a;box-shadow:0 6px 16px -8px rgba(255,255,255,.6)}
+}
+:root[data-theme=dark] body{background:radial-gradient(1100px 620px at -5% -8%,rgba(84,100,255,.28),transparent 62%),radial-gradient(900px 640px at 108% 28%,rgba(255,64,96,.14),transparent 62%),radial-gradient(1100px 760px at 45% 115%,rgba(132,80,255,.22),transparent 62%),#070a1f;background-attachment:fixed}
+:root[data-theme=dark] .top{background:rgba(8,11,36,.8);border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#ff4f59,#5464ff 50%,#a46bff) 1}
+:root[data-theme=dark] .sec,:root[data-theme=dark] .list,:root[data-theme=dark] .feat,:root[data-theme=dark] .post,:root[data-theme=dark] .toc,:root[data-theme=dark] .jump,:root[data-theme=dark] .task,:root[data-theme=dark] .lcard{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),#0f1440;border:1px solid rgba(132,146,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 44px -24px rgba(0,0,0,.85)}
+:root[data-theme=dark] .act{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),#0f1440;border-top:1px solid rgba(132,146,255,.2);border-right:1px solid rgba(132,146,255,.2);border-bottom:1px solid rgba(132,146,255,.2)}
+:root[data-theme=dark] .lcard{background:rgba(12,16,60,.6);backdrop-filter:blur(10px)}
+:root[data-theme=dark] .task:hover,:root[data-theme=dark] .lnk:hover,:root[data-theme=dark] .jb:hover,:root[data-theme=dark] .sub:hover,:root[data-theme=dark] .fo:hover{border-color:#7b88ff;box-shadow:0 0 0 1px #7b88ff,0 12px 32px -14px rgba(111,125,255,.7)}
+:root[data-theme=dark] .lnk{background:rgba(255,255,255,.035);border-color:rgba(132,146,255,.24)}
+:root[data-theme=dark] .jb{background:rgba(255,255,255,.05)}
+:root[data-theme=dark] .sec h2,:root[data-theme=dark] .feat h3,:root[data-theme=dark] .task,:root[data-theme=dark] .act h3{color:#fff}
+:root[data-theme=dark] h2 .zh,:root[data-theme=dark] .zh.red,:root[data-theme=dark] .hero .zh{color:#ff7a84}
+:root[data-theme=dark] .hero{background:radial-gradient(ellipse 55% 110% at 100% 0%,rgba(255,64,96,.5),transparent 70%),radial-gradient(ellipse 60% 130% at 0% 100%,rgba(130,84,255,.5),transparent 70%),linear-gradient(120deg,#1b259a,#3142dc 55%,#5b3ce2)}
+:root[data-theme=dark] .pano:after{background:linear-gradient(180deg,rgba(36,48,180,0) 40%,#2635b8 100%)}
+:root[data-theme=dark] .phead{background:radial-gradient(ellipse 45% 120% at 100% 0%,rgba(255,64,96,.5),transparent 70%),radial-gradient(ellipse 55% 140% at 0% 100%,rgba(130,84,255,.45),transparent 70%),linear-gradient(120deg,#1b259a,#3142dc 55%,#5b3ce2)}
+:root[data-theme=dark] .phead.ph:before{background:linear-gradient(90deg,rgba(27,37,154,.93) 0%,rgba(60,52,214,.62) 50%,rgba(91,60,226,.12) 100%)}
+:root[data-theme=dark] .lv{background:linear-gradient(160deg,#3243e0,#1d2894);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 18px -10px rgba(70,90,255,.95)}
+:root[data-theme=dark] .lv small{color:rgba(255,255,255,.78)}
+:root[data-theme=dark] .lv.new{background:linear-gradient(160deg,#ff5560,#c0142f);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -10px rgba(255,70,90,.95)}
+:root[data-theme=dark] .lv:hover{border-color:#c3caff}
+:root[data-theme=dark] .lvbar a{background:rgba(255,255,255,.12);color:#fff}
+:root[data-theme=dark] .tile{box-shadow:0 22px 44px -22px rgba(0,0,0,.9)}
+:root[data-theme=dark] .tile.c0{background:linear-gradient(150deg,#3f52ff,#5d30d8)}
+:root[data-theme=dark] .tile.c1{background:linear-gradient(150deg,#2179ff,#0fb3c8)}
+:root[data-theme=dark] .tile.c2{background:linear-gradient(150deg,#ff4a55,#c2185b)}
+:root[data-theme=dark] .tile.c3{background:linear-gradient(150deg,#8b4dff,#d6338a)}
+:root[data-theme=dark] .tile.ph:before{background:linear-gradient(180deg,rgba(40,44,190,0) 22%,rgba(36,40,170,.92) 100%)}
+:root[data-theme=dark] .tile .go{color:#2a37c4}
+:root[data-theme=dark] .sub .n{background:linear-gradient(150deg,#3f52ff,#6a3df0)}
+:root[data-theme=dark] nav.main a[aria-current=page],:root[data-theme=dark] .seg button[aria-pressed=true]{background:linear-gradient(135deg,#4356ff,#6d3ff2);box-shadow:0 6px 16px -8px rgba(90,90,255,.9)}
+:root[data-theme=dark] .lnk .k,:root[data-theme=dark] .fi,:root[data-theme=dark] .chev,:root[data-theme=dark] .task .ic{background:rgba(120,134,255,.2);color:#c3caff}
+:root[data-theme=dark] .lnk .k.pdf,:root[data-theme=dark] .fi.pdf{background:rgba(255,79,89,.2);color:#ff7a84}
+:root[data-theme=dark] .lnk .k.folder,:root[data-theme=dark] .fi.folder{background:rgba(255,197,63,.18);color:#ffcf5c}
+:root[data-theme=dark] .fi.video{background:rgba(82,212,127,.18);color:#6ee59a}
+:root[data-theme=dark] .fh{background:rgba(255,197,63,.09)}
+:root[data-theme=dark] dl.rows div:nth-child(even){background:rgba(255,255,255,.035)}
+:root[data-theme=dark] .act .dt{background:linear-gradient(160deg,#ff5560,#c0142f);color:#fff}
+:root[data-theme=dark] a.ml{color:#b3bcff}a.ml:hover{color:#ff7a84}
+:root[data-theme=dark] .duo{background:linear-gradient(150deg,color-mix(in srgb,var(--ad,#8e9bff) 46%,#0f1440) 0%,color-mix(in srgb,var(--ad,#8e9bff) 18%,#0f1440) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px -10px var(--ad,#8e9bff)}
+:root[data-theme=dark] .tile .duo.tl{background:#fff}
+:root[data-theme=dark] footer.foot{background:radial-gradient(ellipse 50% 120% at 100% 0%,rgba(255,64,96,.28),transparent 70%),linear-gradient(160deg,#0b0f35,#1c2596 60%,#3b2bab);border-top:2px solid transparent;border-image:linear-gradient(90deg,#ff4f59,#5464ff 50%,#a46bff) 1}
+:root[data-theme=dark] .phead.ph{background:#1b259a var(--photo) center 40%/cover}:root[data-theme=dark] .lvbar a[aria-current=true]{background:#fff;color:#1b259a;box-shadow:0 6px 16px -8px rgba(255,255,255,.6)}
+
 </style>
 </head>
 <body>
