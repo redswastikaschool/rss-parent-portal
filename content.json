@@ -2792,6 +2792,10 @@
       "en": "",
       "zh": ""
      },
+     "group": {
+      "en": "",
+      "zh": ""
+     },
      "id": "glossary",
      "links": [],
      "rows": [
@@ -2829,20 +2833,6 @@
         "zh": "HBL"
        },
        "value": "Home-based learning: days when lessons happen at home."
-      },
-      {
-       "label": {
-        "en": "NTE",
-        "zh": "NTE"
-       },
-       "value": "\"Not to Exceed\": the highest school bus fare the operator may charge."
-      },
-      {
-       "label": {
-        "en": "S / F / H",
-        "zh": "S / F / H"
-       },
-       "value": "Booklist codes: Standard, Foundation, Higher Mother Tongue."
       }
      ],
      "title": {
@@ -3748,5 +3738,5 @@
   }
  ],
  "version": 3,
- "publishedAt": 1796257037558
+ "publishedAt": 1796259469663
 }
