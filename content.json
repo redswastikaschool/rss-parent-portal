@@ -1440,7 +1440,7 @@
    "icon": "p6",
    "id": "p6",
    "parent": "level",
-   "photo": "",
+   "photo": "img/upload-4c6264a01df63cd16d54bdf956fc79cf.jpg",
    "sections": [
     {
      "body": {
@@ -3738,5 +3738,5 @@
   }
  ],
  "version": 3,
- "publishedAt": 1796259469663
+ "publishedAt": 1796261557882
 }
