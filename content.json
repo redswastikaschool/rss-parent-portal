@@ -168,7 +168,7 @@
    "icon": "level",
    "id": "level",
    "parent": null,
-   "photo": "img/pano-hbl.jpg",
+   "photo": "img/banner-level.jpg",
    "sections": [
     {
      "body": {
@@ -1941,7 +1941,7 @@
    "icon": "school",
    "id": "school-life",
    "parent": null,
-   "photo": "img/pano-classroom.jpg",
+   "photo": "img/banner-school.jpg",
    "sections": [
     {
      "body": {
@@ -2521,7 +2521,7 @@
    "icon": "bag",
    "id": "services",
    "parent": null,
-   "photo": "",
+   "photo": "img/banner-school.jpg",
    "sections": [
     {
      "body": {
@@ -3110,7 +3110,7 @@
    "icon": "tech",
    "id": "tech",
    "parent": null,
-   "photo": "img/pano-hbl.jpg",
+   "photo": "img/banner-help.jpg",
    "sections": [
     {
      "body": {
@@ -3607,7 +3607,7 @@
    "icon": "heart",
    "id": "support",
    "parent": null,
-   "photo": "img/pano-school.jpg",
+   "photo": "img/banner-support.jpg",
    "sections": [
     {
      "body": {
@@ -3931,7 +3931,7 @@
    "icon": "phone",
    "id": "contact",
    "parent": null,
-   "photo": "img/pano-classroom.jpg",
+   "photo": "img/banner-help.jpg",
    "sections": [
     {
      "body": {
