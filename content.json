@@ -2194,7 +2194,10 @@
         "en": "Log in to SLS",
         "zh": "登录 SLS"
        },
-       "url": "https://vle.learning.moe.edu.sg/login"
+       "url": "https://vle.learning.moe.edu.sg/login",
+       "levels": [
+        "all"
+       ]
       },
       {
        "kind": "web",
@@ -2219,12 +2222,20 @@
         "zh": "重设 SLS 密码"
        },
        "url": "https://www.learning.moe.edu.sg/login-troubleshooting/authentication/reset-sls-password-student/"
+      },
+      {
+       "kind": "web",
+       "label": {
+        "en": "SLS self-help guides",
+        "zh": "SLS 自助指南"
+       },
+       "url": "https://www.learning.moe.edu.sg/students/"
       }
      ],
      "rows": [],
      "sub": {
-      "en": "MOE’s online learning portal",
-      "zh": "教育部网上学习平台"
+      "en": "MOE’s online learning portal: log in, guides and password reset",
+      "zh": "教育部网上学习平台：登录、指南与重设密码"
      },
      "title": {
       "en": "Student Learning Space",
@@ -2938,22 +2949,6 @@
         "zh": "学校支援表格"
        },
        "url": "https://go.gov.sg/rss-schoolhelpline"
-      },
-      {
-       "kind": "web",
-       "label": {
-        "en": "Reset my child's MIMS password",
-        "zh": "重设孩子的 MIMS 密码"
-       },
-       "url": "https://mims.moe.gov.sg/sspr"
-      },
-      {
-       "kind": "web",
-       "label": {
-        "en": "SLS self-help guides",
-        "zh": "SLS 自助指南"
-       },
-       "url": "https://www.learning.moe.edu.sg/students/"
       }
      ],
      "rows": [
@@ -3054,17 +3049,6 @@
       {
        "kind": "web",
        "label": {
-        "en": "Student Learning Space (SLS) login",
-        "zh": "学生学习平台（SLS）登录"
-       },
-       "levels": [
-        "all"
-       ],
-       "url": "https://vle.learning.moe.edu.sg/login"
-      },
-      {
-       "kind": "web",
-       "label": {
         "en": "Parents Gateway",
         "zh": "家长通"
        },
@@ -3072,26 +3056,22 @@
         "all"
        ],
        "url": "https://pg.moe.edu.sg/"
-      },
-      {
-       "kind": "web",
-       "label": {
-        "en": "MIMS portal",
-        "zh": "MIMS 门户"
-       },
-       "url": "https://mims.moe.gov.sg/"
       }
      ],
      "rows": [],
      "title": {
-      "en": "Other learning links",
-      "zh": "其他学习链接"
+      "en": "Parents Gateway",
+      "zh": "家长通"
+     },
+     "sub": {
+      "en": "MOE’s app for school letters and consent forms",
+      "zh": "教育部发送学校信函与同意书的应用程序"
      }
     }
    ],
    "summary": {
-    "en": "Passwords, SLS, Student iCON, Office 365, MS Teams and the helpline.",
-    "zh": "密码、SLS、Student iCON、Office 365、MS Teams 和支援热线。"
+    "en": "Passwords and accounts (MIMS, Student iCON), Office 365, MS Teams and the school helpline.",
+    "zh": "密码与账户（MIMS、Student iCON）、Office 365、MS Teams 和学校支援热线。"
    },
    "thumb": "img/tile-tech.jpg",
    "title": {
@@ -3264,7 +3244,8 @@
    "title": {
     "en": "Student Learning Space (SLS)",
     "zh": "学生学习平台（SLS）"
-   }
+   },
+   "hidden": true
   },
   {
    "icon": "mail",
@@ -3941,6 +3922,6 @@
    }
   }
  ],
- "version": 7,
- "publishedAt": 1797913994221
+ "version": 8,
+ "publishedAt": 1797914236772
 }
