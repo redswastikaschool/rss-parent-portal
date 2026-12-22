@@ -570,6 +570,13 @@ nav.main li.dd>a[aria-current=page]{background:transparent}
 .lvfull p{display:none}
 .lvfull .lvbar{margin-top:0!important}
 @media(max-width:700px){.lvfull .pbox{flex-direction:column;gap:10px}.lvfull .lvbar{justify-content:flex-start;max-width:100%}}
+
+/* step 9: level banner + title band as one card */
+.phead.lvfull{background:transparent;padding:18px 0 0;color:var(--pk,#fff)}
+.lvfull .lvimg{background:transparent;width:min(calc(100% - 32px),1060px);margin:0 auto;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 18px 40px -26px rgba(0,0,0,.45)}
+.lvfull .lvimg img{width:100%!important;border-radius:0}
+.lvfull .wrap{width:min(calc(100% - 32px),1060px);max-width:none;margin:0 auto;background:var(--pc);border-radius:0 0 20px 20px;box-shadow:0 18px 40px -26px rgba(0,0,0,.45);padding-left:20px!important;padding-right:20px!important}
+@media(max-width:700px){.phead.lvfull{padding-top:10px}.lvfull .lvimg,.lvfull .wrap{width:calc(100% - 20px)}.lvfull .lvimg{border-radius:14px 14px 0 0}.lvfull .wrap{border-radius:0 0 14px 14px}}
 </style>
 </head>
 <body>
