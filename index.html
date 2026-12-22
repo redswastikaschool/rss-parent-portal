@@ -425,7 +425,7 @@ nav.main .ddc a:hover{filter:brightness(1.1);background:var(--pc)}
 .lvg .col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
 .lvg .col h3{margin:0 0 12px;font-size:16px;color:var(--gc)}
 .lvg .col h3 span{display:inline;margin-left:8px;font-size:14px;font-weight:700;opacity:.9}
-.lvg .lower{--gc:light-dark(#15803d,#52d47f)}.lvg .middle{--gc:light-dark(#0369a1,#4eb0ff)}.lvg .upper{--gc:light-dark(#c2410c,#ff8a3d)}
+.lvg .lower{--gc:#16a34a}.lvg .middle{--gc:#2563eb}.lvg .upper{--gc:#ea580c}
 .lvg .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lvg a.lvb{display:grid;place-items:center;min-height:58px;padding:10px;border-radius:14px;background:var(--pc);color:#fff;font-weight:800;font-size:17px;text-decoration:none;text-align:center;box-shadow:0 10px 22px -14px var(--pc)}
 .lvg a.lvb:hover{filter:brightness(1.1)}
@@ -627,6 +627,9 @@ nav.main a[aria-current=page],nav.main li.dd:has(>a[aria-current=page]){backgrou
 .phead.ph .pbox{padding:12px 16px!important;border-radius:14px;margin:0 auto;max-width:100%}
 .phead.ph .pbox h1{font-size:24px}
 .phead.ph .pbox p{font-size:13px;line-height:1.45;margin-top:4px}}
+/* step 13: level colours */
+.lvg .col{border-top:4px solid var(--gc)}
+.ddc.lower b{color:#16a34a!important}.ddc.middle b{color:#2563eb!important}.ddc.upper b{color:#ea580c!important}
 </style>
 </head>
 <body>
@@ -743,7 +746,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const safeUrl=u=>typeof u==='string'&&(/^https?:\/\/[^\s"'<>]+$/i.test(u)||/^#[a-z0-9-]+$/i.test(u));
 const asset=p=>(window.PORTAL_ASSETS&&window.PORTAL_ASSETS[p])||p;
 const photoUrl=p=>{if(typeof p!=='string'||!p)return'';if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p))return p;if(/^img\/[a-z0-9-]+\.(jpg|png|webp)$/.test(p))return asset(p);if(/^[A-Za-z0-9_-]+$/.test(p))return'/_blob/'+p;return''};
-const PCOL={level:['#1d4ed8','#fff'],'p1-2027':['#dc2626','#fff'],p1:['#15803d','#fff'],p2:['#0f766e','#fff'],p3:['#0369a1','#fff'],p4:['#6d28d9','#fff'],p5:['#c2410c','#fff'],p6:['#be185d','#fff'],'school-life':['#15803d','#fff'],learning:['#c2410c','#fff'],services:['#f5b700','#1b2463'],tech:['#0e7490','#fff'],support:['#db2777','#fff'],contact:['#7c3aed','#fff']};
+const PCOL={level:['#1d4ed8','#fff'],'p1-2027':['#dc2626','#fff'],p1:['#16a34a','#fff'],p2:['#0d9488','#fff'],p3:['#2563eb','#fff'],p4:['#9333ea','#fff'],p5:['#ea580c','#fff'],p6:['#db2777','#fff'],'school-life':['#15803d','#fff'],learning:['#c2410c','#fff'],services:['#f5b700','#1b2463'],tech:['#0e7490','#fff'],support:['#db2777','#fff'],contact:['#7c3aed','#fff']};
 const TXTC={green:['#15803d','#52d47f'],gold:['#b45309','#ffc53f'],sky:['#0369a1','#4eb0ff'],purple:['#6d28d9','#ab90ff'],pink:['#be185d','#ff6d9d'],teal:['#0f766e','#2fd6c1'],orange:['#c2410c','#ff8a3d'],red:['#d6252c','#ff505a']};
 const hcol=k=>{const c=TXTC[k]||TXTC.red;return'light-dark('+c[0]+','+c[1]+')'};
 const BRT={green:['#16a34a','#fff'],gold:['#fbbf24','#1b2463'],sky:['#0284c7','#fff'],purple:['#7c3aed','#fff'],pink:['#db2777','#fff'],teal:['#0d9488','#fff'],orange:['#ea580c','#fff'],red:['#dc2626','#fff']};
@@ -788,7 +791,7 @@ function header(){
  return'<header class="top"><div class="wrap bar"><a class="brand" href="#" aria-label="'+esc(t('home'))+'"><img src="'+esc(asset('img/crest.png'))+'" alt="Red Swastika School crest"><span class="nm"><span class="cn"><span class="sw">卍</span>慈学校</span><span class="en">Red Swastika School</span><span class="pp">'+esc(t('portal'))+'</span></span></a>'
  +'<nav class="main'+(menuOpen?' open':'')+'" aria-label="Main"><ul>'+NAV.filter(n=>n.anchor||page(n.id)).map(n=>{const cur=(n.anchor?here()===n.id:(top===n.id||(n.also||[]).includes(top)))?' aria-current="page"':'';const lab=esc(n.t[zh()?1:0]);
    if(!n.drop)return'<li><a href="#'+esc(n.id)+'"'+cur+'>'+lab+'</a></li>';
-   return'<li class="dd'+(ddOpen?' open':'')+'"><a href="#'+esc(n.id)+'"'+cur+' aria-haspopup="true">'+lab+'</a><button class="ddb" type="button" data-dd aria-expanded="'+ddOpen+'" aria-label="'+esc(zh()?'显示年级':'Show levels')+'">'+icon('chev')+'</button><div class="ddm">'+lvGroups().map(g=>'<div class="ddc"><b>'+esc(t(g.k))+'</b>'+g.items.map(p=>'<a href="#'+esc(p.id)+'" style="'+pcs(p)+'">'+esc(tx(p.title))+'</a>').join('')+'</div>').join('')+'</div></li>'}).join('')+'</ul></nav>'
+   return'<li class="dd'+(ddOpen?' open':'')+'"><a href="#'+esc(n.id)+'"'+cur+' aria-haspopup="true">'+lab+'</a><button class="ddb" type="button" data-dd aria-expanded="'+ddOpen+'" aria-label="'+esc(zh()?'显示年级':'Show levels')+'">'+icon('chev')+'</button><div class="ddm">'+lvGroups().map(g=>'<div class="ddc '+g.k+'"><b>'+esc(t(g.k))+'</b>'+g.items.map(p=>'<a href="#'+esc(p.id)+'" style="'+pcs(p)+'">'+esc(tx(p.title))+'</a>').join('')+'</div>').join('')+'</div></li>'}).join('')+'</ul></nav>'
  +'<div class="tools"><div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="'+(!zh())+'">EN</button><button data-lang="zh" aria-pressed="'+zh()+'" lang="zh-Hans">中文</button></div>'
  +'<button class="ib" id="searchBtn" aria-expanded="'+searchOpen+'" aria-label="'+esc(t('search'))+'">'+icon(searchOpen?'close':'search')+'</button>'
  +'<button class="ib menubtn" id="menuBtn" aria-expanded="'+menuOpen+'" aria-label="'+esc(t('menu'))+'">'+icon(menuOpen?'close':'menu')+'</button></div></div>'
