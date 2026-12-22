@@ -3614,6 +3614,10 @@
       "en": "Raising safe and confident children. Held on 28 July 2026.",
       "zh": "培养安全、自信的孩子。已于2026年7月28日举行。"
      },
+     "group": {
+      "en": "",
+      "zh": ""
+     },
      "id": "webinar",
      "links": [
       {
@@ -3646,8 +3650,8 @@
       "zh": "2026年7月28日的录像与图表"
      },
      "title": {
-      "en": "Parent webinar: Parenting in the Digital Age",
-      "zh": "家校网络研讨会：数码时代的育儿"
+      "en": "Parent webinar",
+      "zh": "家校网络研讨会"
      }
     },
     {
@@ -4100,5 +4104,5 @@
   }
  ],
  "version": 10,
- "publishedAt": 1797915258281
+ "publishedAt": 1797919641775
 }
