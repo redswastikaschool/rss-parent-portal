@@ -522,8 +522,8 @@
       "zh": ""
      },
      "title": {
-      "en": "Teachers and parent conference",
-      "zh": "老师与家长会"
+      "en": "Parent Conference",
+      "zh": "家长会"
      }
     },
     {
@@ -533,14 +533,6 @@
      },
      "id": "resources",
      "links": [
-      {
-       "kind": "form",
-       "label": {
-        "en": "School helpline form (MIMS and SLS)",
-        "zh": "学校技术支援表格（MIMS 与 SLS）"
-       },
-       "url": "https://go.gov.sg/rss-schoolhelpline"
-      },
       {
        "kind": "pdf",
        "label": {
@@ -568,8 +560,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Booklist and level guides",
-      "zh": "书单与年级指南"
+      "en": "Booklist and Learning Resources",
+      "zh": "书单与学习资源"
      }
     },
     {
@@ -629,9 +621,47 @@
      ],
      "rows": [],
      "title": {
-      "en": "Letters sent through Parents Gateway",
-      "zh": "家长通（PG）发出的信函"
+      "en": "Letters and Announcements",
+      "zh": "信函与通告"
      }
+    },
+    {
+     "id": "help",
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     },
+     "body": {
+      "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
+      "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "kind": "form",
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Help & Support",
+        "zh": "帮助与支援"
+       },
+       "url": "#tech"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Contact Us",
+        "zh": "联系我们"
+       },
+       "url": "#contact"
+      }
+     ]
     }
    ],
    "summary": {
@@ -669,7 +699,7 @@
      ],
      "rows": [],
      "title": {
-      "en": "Exams and assessments",
+      "en": "Exams and Assessments",
       "zh": "考试与评估"
      }
     },
@@ -699,8 +729,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Teachers and parent conference",
-      "zh": "老师与家长会"
+      "en": "Parent Conference",
+      "zh": "家长会"
      }
     },
     {
@@ -710,14 +740,6 @@
      },
      "id": "resources",
      "links": [
-      {
-       "kind": "form",
-       "label": {
-        "en": "School helpline form (MIMS and SLS)",
-        "zh": "学校技术支援表格（MIMS 与 SLS）"
-       },
-       "url": "https://go.gov.sg/rss-schoolhelpline"
-      },
       {
        "kind": "pdf",
        "label": {
@@ -737,8 +759,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Booklist and level guides",
-      "zh": "书单与年级指南"
+      "en": "Booklist and Learning Resources",
+      "zh": "书单与学习资源"
      }
     },
     {
@@ -786,9 +808,47 @@
      ],
      "rows": [],
      "title": {
-      "en": "Letters sent through Parents Gateway",
-      "zh": "家长通（PG）发出的信函"
+      "en": "Letters and Announcements",
+      "zh": "信函与通告"
      }
+    },
+    {
+     "id": "help",
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     },
+     "body": {
+      "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
+      "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "kind": "form",
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Help & Support",
+        "zh": "帮助与支援"
+       },
+       "url": "#tech"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Contact Us",
+        "zh": "联系我们"
+       },
+       "url": "#contact"
+      }
+     ]
     }
    ],
    "summary": {
@@ -842,7 +902,7 @@
      ],
      "rows": [],
      "title": {
-      "en": "Exams and assessments",
+      "en": "Exams and Assessments",
       "zh": "考试与评估"
      }
     },
@@ -872,8 +932,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Teachers and parent conference",
-      "zh": "老师与家长会"
+      "en": "Parent Conference",
+      "zh": "家长会"
      }
     },
     {
@@ -882,20 +942,11 @@
       "zh": ""
      },
      "id": "resources",
-     "links": [
-      {
-       "kind": "form",
-       "label": {
-        "en": "School helpline form (MIMS and SLS)",
-        "zh": "学校技术支援表格（MIMS 与 SLS）"
-       },
-       "url": "https://go.gov.sg/rss-schoolhelpline"
-      }
-     ],
+     "links": [],
      "rows": [],
      "title": {
-      "en": "Booklist and level guides",
-      "zh": "书单与年级指南"
+      "en": "Booklist and Learning Resources",
+      "zh": "书单与学习资源"
      }
     },
     {
@@ -937,9 +988,47 @@
      ],
      "rows": [],
      "title": {
-      "en": "Letters sent through Parents Gateway",
-      "zh": "家长通（PG）发出的信函"
+      "en": "Letters and Announcements",
+      "zh": "信函与通告"
      }
+    },
+    {
+     "id": "help",
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     },
+     "body": {
+      "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
+      "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "kind": "form",
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Help & Support",
+        "zh": "帮助与支援"
+       },
+       "url": "#tech"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Contact Us",
+        "zh": "联系我们"
+       },
+       "url": "#contact"
+      }
+     ]
     }
    ],
    "summary": {
@@ -1001,7 +1090,7 @@
      ],
      "rows": [],
      "title": {
-      "en": "Exams and assessments",
+      "en": "Exams and Assessments",
       "zh": "考试与评估"
      }
     },
@@ -1031,8 +1120,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Teachers and parent conference",
-      "zh": "老师与家长会"
+      "en": "Parent Conference",
+      "zh": "家长会"
      }
     },
     {
@@ -1041,20 +1130,11 @@
       "zh": ""
      },
      "id": "resources",
-     "links": [
-      {
-       "kind": "form",
-       "label": {
-        "en": "School helpline form (MIMS and SLS)",
-        "zh": "学校技术支援表格（MIMS 与 SLS）"
-       },
-       "url": "https://go.gov.sg/rss-schoolhelpline"
-      }
-     ],
+     "links": [],
      "rows": [],
      "title": {
-      "en": "Booklist and level guides",
-      "zh": "书单与年级指南"
+      "en": "Booklist and Learning Resources",
+      "zh": "书单与学习资源"
      }
     },
     {
@@ -1096,8 +1176,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Letters sent through Parents Gateway",
-      "zh": "家长通（PG）发出的信函"
+      "en": "Letters and Announcements",
+      "zh": "信函与通告"
      }
     },
     {
@@ -1134,9 +1214,47 @@
      ],
      "rows": [],
      "title": {
-      "en": "MOE and SEAB information",
+      "en": "Information from MOE & SEAB",
       "zh": "教育部与考评局资讯"
      }
+    },
+    {
+     "id": "help",
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     },
+     "body": {
+      "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
+      "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "kind": "form",
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Help & Support",
+        "zh": "帮助与支援"
+       },
+       "url": "#tech"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Contact Us",
+        "zh": "联系我们"
+       },
+       "url": "#contact"
+      }
+     ]
     }
    ],
    "summary": {
@@ -1198,7 +1316,7 @@
      ],
      "rows": [],
      "title": {
-      "en": "Exams and assessments",
+      "en": "Exams and Assessments",
       "zh": "考试与评估"
      }
     },
@@ -1228,8 +1346,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Teachers and parent conference",
-      "zh": "老师与家长会"
+      "en": "Parent Conference",
+      "zh": "家长会"
      }
     },
     {
@@ -1238,20 +1356,11 @@
       "zh": ""
      },
      "id": "resources",
-     "links": [
-      {
-       "kind": "form",
-       "label": {
-        "en": "School helpline form (MIMS and SLS)",
-        "zh": "学校技术支援表格（MIMS 与 SLS）"
-       },
-       "url": "https://go.gov.sg/rss-schoolhelpline"
-      }
-     ],
+     "links": [],
      "rows": [],
      "title": {
-      "en": "Booklist and level guides",
-      "zh": "书单与年级指南"
+      "en": "Booklist and Learning Resources",
+      "zh": "书单与学习资源"
      }
     },
     {
@@ -1293,8 +1402,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Letters sent through Parents Gateway",
-      "zh": "家长通（PG）发出的信函"
+      "en": "Letters and Announcements",
+      "zh": "信函与通告"
      }
     },
     {
@@ -1387,7 +1496,7 @@
      ],
      "rows": [],
      "title": {
-      "en": "MOE and SEAB information",
+      "en": "Information from MOE & SEAB",
       "zh": "教育部与考评局资讯"
      }
     },
@@ -1424,9 +1533,47 @@
      ],
      "rows": [],
      "title": {
-      "en": "Secondary school talks and open houses",
+      "en": "Secondary School Talks & Open Houses",
       "zh": "中学讲座与开放日"
      }
+    },
+    {
+     "id": "help",
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     },
+     "body": {
+      "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
+      "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "kind": "form",
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Help & Support",
+        "zh": "帮助与支援"
+       },
+       "url": "#tech"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Contact Us",
+        "zh": "联系我们"
+       },
+       "url": "#contact"
+      }
+     ]
     }
    ],
    "summary": {
@@ -1480,7 +1627,7 @@
      ],
      "rows": [],
      "title": {
-      "en": "Exams and assessments",
+      "en": "Exams and Assessments",
       "zh": "考试与评估"
      }
     },
@@ -1510,8 +1657,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Teachers and parent conference",
-      "zh": "老师与家长会"
+      "en": "Parent Conference",
+      "zh": "家长会"
      }
     },
     {
@@ -1521,14 +1668,6 @@
      },
      "id": "resources",
      "links": [
-      {
-       "kind": "form",
-       "label": {
-        "en": "School helpline form (MIMS and SLS)",
-        "zh": "学校技术支援表格（MIMS 与 SLS）"
-       },
-       "url": "https://go.gov.sg/rss-schoolhelpline"
-      },
       {
        "kind": "pdf",
        "label": {
@@ -1556,8 +1695,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Booklist and level guides",
-      "zh": "书单与年级指南"
+      "en": "Booklist and Learning Resources",
+      "zh": "书单与学习资源"
      }
     },
     {
@@ -1605,8 +1744,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Letters sent through Parents Gateway",
-      "zh": "家长通（PG）发出的信函"
+      "en": "Letters and Announcements",
+      "zh": "信函与通告"
      }
     },
     {
@@ -1707,7 +1846,7 @@
      ],
      "rows": [],
      "title": {
-      "en": "MOE and SEAB information",
+      "en": "Information from MOE & SEAB",
       "zh": "教育部与考评局资讯"
      }
     },
@@ -1744,9 +1883,47 @@
      ],
      "rows": [],
      "title": {
-      "en": "Secondary school talks and open houses",
+      "en": "Secondary School Talks & Open Houses",
       "zh": "中学讲座与开放日"
      }
+    },
+    {
+     "id": "help",
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     },
+     "body": {
+      "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
+      "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "kind": "form",
+       "label": {
+        "en": "School helpline form (MIMS and SLS)",
+        "zh": "学校技术支援表格（MIMS 与 SLS）"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Help & Support",
+        "zh": "帮助与支援"
+       },
+       "url": "#tech"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Contact Us",
+        "zh": "联系我们"
+       },
+       "url": "#contact"
+      }
+     ]
     }
    ],
    "summary": {
@@ -2194,10 +2371,10 @@
         "en": "Log in to SLS",
         "zh": "登录 SLS"
        },
-       "url": "https://vle.learning.moe.edu.sg/login",
        "levels": [
         "all"
-       ]
+       ],
+       "url": "https://vle.learning.moe.edu.sg/login"
       },
       {
        "kind": "web",
@@ -3059,13 +3236,13 @@
       }
      ],
      "rows": [],
-     "title": {
-      "en": "Parents Gateway",
-      "zh": "家长通"
-     },
      "sub": {
       "en": "MOE’s app for school letters and consent forms",
       "zh": "教育部发送学校信函与同意书的应用程序"
+     },
+     "title": {
+      "en": "Parents Gateway",
+      "zh": "家长通"
      }
     }
    ],
@@ -3184,6 +3361,7 @@
    }
   },
   {
+   "hidden": true,
    "icon": "laptop",
    "id": "sls",
    "parent": "tech",
@@ -3244,8 +3422,7 @@
    "title": {
     "en": "Student Learning Space (SLS)",
     "zh": "学生学习平台（SLS）"
-   },
-   "hidden": true
+   }
   },
   {
    "icon": "mail",
@@ -3922,6 +4099,6 @@
    }
   }
  ],
- "version": 8,
- "publishedAt": 1797914236772
+ "version": 9,
+ "publishedAt": 1797914453425
 }
