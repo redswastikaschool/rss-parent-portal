@@ -767,7 +767,7 @@ function link(l,compact){if(l.kind==='folder'&&Array.isArray(l.items)&&!compact)
 function lvShort(p){const m=/^p(\d)$/.exec(p.id);return m?'P'+m[1]:p.id==='p1-2027'?'P1':tx(p.title)}
 function lvSub(p){return p.id==='p1-2027'?t('newP1'):tx(p.title).replace(/^Primary\s*/,'')===tx(p.title)?tx(p.title):''}
 
-const NAV=[{id:'level',t:["My Child's Level",'孩子的年级'],drop:1},{id:'school-life',t:['School Information','学校信息'],also:['services']},{id:'learning',t:['Learning Resources','学习课业资源包']},{id:'support',t:['Parenting Support','家长资源']},{id:'latest',t:['Latest Updates','最新消息'],anchor:1},{id:'tech',t:['Help & Support','帮助与支援'],also:['contact']}];
+const NAV=[{id:'level',t:["My Child's Level",'孩子的年级'],drop:1},{id:'school-life',t:['School Information','学校信息'],also:['services']},{id:'learning',t:['Learning Resources','学习课业资源包']},{id:'support',t:['Parenting Support','家长资源']},{id:'tech',t:['Help & Support','帮助与支援'],also:['contact']}];
 let ddOpen=false;
 function lvGroups(){const L=levelPages(),g=ids=>ids.map(i=>L.find(p=>p.id===i)).filter(Boolean);return[{k:'lower',items:g(['p1','p2'])},{k:'middle',items:g(['p3','p4'])},{k:'upper',items:g(['p5','p6'])}].filter(x=>x.items.length)}
 function header(){

@@ -626,16 +626,11 @@
      }
     },
     {
-     "id": "help",
-     "title": {
-      "en": "Help and Support",
-      "zh": "帮助与支援"
-     },
      "body": {
       "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
       "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
      },
-     "rows": [],
+     "id": "help",
      "links": [
       {
        "kind": "form",
@@ -661,7 +656,12 @@
        },
        "url": "#contact"
       }
-     ]
+     ],
+     "rows": [],
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     }
     }
    ],
    "summary": {
@@ -813,16 +813,11 @@
      }
     },
     {
-     "id": "help",
-     "title": {
-      "en": "Help and Support",
-      "zh": "帮助与支援"
-     },
      "body": {
       "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
       "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
      },
-     "rows": [],
+     "id": "help",
      "links": [
       {
        "kind": "form",
@@ -848,7 +843,12 @@
        },
        "url": "#contact"
       }
-     ]
+     ],
+     "rows": [],
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     }
     }
    ],
    "summary": {
@@ -993,16 +993,11 @@
      }
     },
     {
-     "id": "help",
-     "title": {
-      "en": "Help and Support",
-      "zh": "帮助与支援"
-     },
      "body": {
       "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
       "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
      },
-     "rows": [],
+     "id": "help",
      "links": [
       {
        "kind": "form",
@@ -1028,7 +1023,12 @@
        },
        "url": "#contact"
       }
-     ]
+     ],
+     "rows": [],
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     }
     }
    ],
    "summary": {
@@ -1219,16 +1219,11 @@
      }
     },
     {
-     "id": "help",
-     "title": {
-      "en": "Help and Support",
-      "zh": "帮助与支援"
-     },
      "body": {
       "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
       "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
      },
-     "rows": [],
+     "id": "help",
      "links": [
       {
        "kind": "form",
@@ -1254,7 +1249,12 @@
        },
        "url": "#contact"
       }
-     ]
+     ],
+     "rows": [],
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     }
     }
    ],
    "summary": {
@@ -1538,16 +1538,11 @@
      }
     },
     {
-     "id": "help",
-     "title": {
-      "en": "Help and Support",
-      "zh": "帮助与支援"
-     },
      "body": {
       "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
       "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
      },
-     "rows": [],
+     "id": "help",
      "links": [
       {
        "kind": "form",
@@ -1573,7 +1568,12 @@
        },
        "url": "#contact"
       }
-     ]
+     ],
+     "rows": [],
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     }
     }
    ],
    "summary": {
@@ -1888,16 +1888,11 @@
      }
     },
     {
-     "id": "help",
-     "title": {
-      "en": "Help and Support",
-      "zh": "帮助与支援"
-     },
      "body": {
       "en": "For MIMS, SLS or Student iCON problems, fill in the school helpline form. For anything else, see who to contact.",
       "zh": "遇到 MIMS、SLS 或 Student iCON 问题，请填写学校支援表格。其他事项，请查看联络方式。"
      },
-     "rows": [],
+     "id": "help",
      "links": [
       {
        "kind": "form",
@@ -1923,7 +1918,12 @@
        },
        "url": "#contact"
       }
-     ]
+     ],
+     "rows": [],
+     "title": {
+      "en": "Help and Support",
+      "zh": "帮助与支援"
+     }
     }
    ],
    "summary": {
@@ -2356,7 +2356,7 @@
    "icon": "laptop",
    "id": "learning",
    "parent": null,
-   "photo": "",
+   "photo": "img/banner-learning.jpg",
    "sections": [
     {
      "body": {
@@ -3110,7 +3110,7 @@
    "icon": "tech",
    "id": "tech",
    "parent": null,
-   "photo": "",
+   "photo": "img/pano-hbl.jpg",
    "sections": [
     {
      "body": {
@@ -3607,7 +3607,7 @@
    "icon": "heart",
    "id": "support",
    "parent": null,
-   "photo": "",
+   "photo": "img/pano-school.jpg",
    "sections": [
     {
      "body": {
