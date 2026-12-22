@@ -430,6 +430,23 @@ nav.main .ddc a:hover{filter:brightness(1.1);background:var(--pc)}
 .p27b{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 16px;border-radius:14px;background:light-dark(#fdeaea,#3a1420);color:light-dark(#b4161d,#ff8a91);text-decoration:none;font-size:15px}
 .p27b svg{width:20px;height:20px;flex:none}.p27b span{flex:1}
 @media(max-width:760px){.lvg{grid-template-columns:minmax(0,1fr)}}
+
+/* step 3: home quick-link groups */
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qgrid.learn,.qgrid.help{grid-template-columns:repeat(4,minmax(0,1fr))}
+.qgrid.parent{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qc{position:relative;display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 46px 14px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--hc);border-radius:16px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateY(-2px);box-shadow:0 14px 30px -16px var(--hc);border-color:var(--hc)}
+.qc .qt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.qc .qt b{font-size:16px;line-height:1.25;color:light-dark(var(--navy),#fff)}
+.qc .qt small{font-size:13px;font-weight:600;color:var(--hc)}
+.qc .qa{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;color:var(--hc)}
+.qc .qa svg{width:20px;height:20px}
+.qc.big{grid-row:span 2;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:18px;background:var(--qb);border:0;color:#fff}
+.qc.big .qt b{font-size:21px;color:#fff}.qc.big .qt small{color:#fff;opacity:.9;font-size:14px}.qc.big .qa{color:#fff;top:18px;transform:none}
+.qc.big .duo{background:#fff}
+@media(max-width:1000px){.qgrid,.qgrid.learn,.qgrid.help{grid-template-columns:repeat(2,minmax(0,1fr))}.qgrid.parent{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.qgrid,.qgrid.learn,.qgrid.help,.qgrid.parent{grid-template-columns:minmax(0,1fr)}.qc.big{grid-row:auto;flex-direction:row;align-items:center;justify-content:flex-start;padding:14px 46px 14px 14px}.qc.big .qa{top:50%;transform:translateY(-50%)}}
 </style>
 </head>
 <body>
@@ -596,11 +613,42 @@ function header(){
  +'<button class="ib menubtn" id="menuBtn" aria-expanded="'+menuOpen+'" aria-label="'+esc(t('menu'))+'">'+icon(menuOpen?'close':'menu')+'</button></div></div>'
  +'<div class="searchbox'+(searchOpen?' open':'')+'"><div class="wrap"><label class="sr" for="q">'+esc(t('search'))+'</label><input id="q" type="search" autocomplete="off" placeholder="'+esc(t('searchPh'))+'" value="'+esc(q)+'"><div id="res"></div></div></div></header>'}
 function footer(){
- return'<footer class="foot"><div class="wrap"><div class="fgrid"><div class="fbrand"><span class="cw"><img src="'+esc(asset('img/crest.png'))+'" alt=""></span><span class="ftx"><span class="cn">卍慈学校</span><b>Red Swastika School</b><span class="vals">'+(zh()?'恭 · 宽 · 信 · 敏 · 惠':'Respect · Care · Integrity · Agility · Gratitude')+'</span></span></div>'
+ return'<footer class="foot"><div class="wrap"><div class="fgrid"><div class="fbrand"><span class="cw"><img src="'+esc(asset('img/crest.png'))+'" alt=""></span><span class="ftx"><span class="cn">卍慈学校</span><b>Red Swastika School</b><span class="vals">'+(zh()?'恭 · 宽 · 信 · 敏 · 惠':'Respect · Care · Integrity · Agility · Gratitude · Innovation')+'</span></span></div>'
  +'<div><h4>'+esc(t('visit'))+'</h4><p>350 Bedok North Avenue 3<br>Singapore 469719</p></div>'
  +'<div><h4>'+esc(t('call'))+'</h4><p><a class="ml" href="tel:+6564430380">6443 0380</a> · '+esc(t('hours'))+'</p><p><a class="ml" href="mailto:redswastika@moe.edu.sg">redswastika@moe.edu.sg</a></p><p><a href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.redswastika.moe.edu.sg/" target="_blank" rel="noopener">'+esc(t('website'))+'</a></p></div></div>'
  +'<div class="fbot"><span>® Red Swastika School '+new Date().getFullYear()+'</span>'+(mode==='live'?'<a class="staff" href="#staff">'+esc(t('staff'))+'</a>':staffUrl?'<a class="staff" href="'+esc(staffUrl)+'" target="_blank" rel="noopener">'+esc(t('staff'))+'</a>':'')+'</div></div></footer>'}
 
+const HOMEGROUPS=[
+ {k:'info',t:['School Information','学校信息'],items:[
+  {t:["Who are my child's teachers?",'孩子的老师是谁？'],ic:'teacher',sec:['school-life','teachers'],big:1},
+  {t:['Student Handbook','学生手册'],ic:'handbook',sec:['school-life','handbook']},
+  {t:['School Hours','上课时间'],ic:'clock',sec:['school-life','hours'],only:1},
+  {t:['Homework Guidelines','功课指导原则'],ic:'pencil',sec:['school-life','homework']},
+  {t:['Canteen Menus','食堂菜单'],ic:'bowl',sec:['school-life','canteen']},
+  {t:['School Services & Support','学校服务与支援'],ic:'bus',page:'services'},
+  {t:['RSS Link, Yearbook and Anniversary Book','校刊、年刊与周年纪念刊'],ic:'camera',sec:['school-life','rss-link']}]},
+ {k:'learn',t:['Learning Resources','学习课业资源包'],items:[
+  {t:['Student Learning Space (SLS)','学生学习平台（SLS）'],ic:'laptop',ext:{find:/vle\.learning\.moe\.edu\.sg/,url:'https://vle.learning.moe.edu.sg/login'}},
+  {t:['Home-based Learning','居家学习'],ic:'hbl',sec:['learning','hbl'],alt:['school-life','hbl']},
+  {t:['Library Resources','图书馆资源'],ic:'library',ext:{find:/schoolibrary\.moe\.edu\.sg/,url:'http://schoolibrary.moe.edu.sg/redswastika'}},
+  {t:['Koobits','Koobits'],ic:'book',ext:{find:/koobits\.com/,url:'https://www.koobits.com/'}}]},
+ {k:'parent',t:['Parenting Support','家长资源'],items:[
+  {t:['Parent Webinar','家校网络研讨会'],ic:'video',sec:['support','webinar']},
+  {t:['Parent Engagement Forum','家长交流会'],ic:'people',sec:['support','forum']},
+  {t:['AI in Primary Schools','人工智能（AI）在小学教学中的应用'],ic:'ai',sec:['support','ai']},
+  {t:['Parent Resources for Addressing Bullying','校园反霸凌家长资源包'],ic:'shieldheart',sec:['support','bullying']},
+  {t:['Enhance Student Well-being Resources','促进学生身心健康家长资源'],ic:'heart',sec:['support','wellbeing']}]},
+ {k:'help',t:['Help & Support','帮助与支援'],items:[
+  {t:['Tech Help','技术支持'],ic:'headset',page:'tech'},
+  {t:['Contact Us','联系我们'],ic:'phone',page:'contact'}]}];
+function findUrl(re){for(const p of pages())for(const s of visible(p.sections||[]))for(const l of visible(s.links||[]))if(re.test(l.url||''))return l.url;return''}
+function secHref(pi,si){const p=page(pi);if(!p)return'';const s=visible(p.sections||[]).find(x=>x.id===si);return s?'#'+pi+'--'+si:''}
+function qItem(it,i){let href='',ext=false;
+ if(it.page){if(page(it.page))href='#'+it.page}
+ else if(it.ext){href=findUrl(it.ext.find)||it.ext.url;ext=true}
+ else{href=secHref(it.sec[0],it.sec[1])||(it.alt?secHref(it.alt[0],it.alt[1]):'');if(!href&&!it.only&&page(it.sec[0]))href='#'+it.sec[0]}
+ if(!href)return'';const th=CYC[i%CYC.length];
+ return'<a class="qc'+(it.big?' big':'')+'" style="--hc:'+hcol(th)+';--qb:'+(TXTC[th]||TXTC.red)[0]+'" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+duo(it.ic,'',th)+'<span class="qt"><b>'+esc(it.t[zh()?1:0])+'</b><small>'+esc(it.t[zh()?0:1])+'</small></span><span class="qa">'+icon(ext?'out':'arrow')+'</span></a>'}
 function homeView(){
  const h=C.home||{};const lv=levelPages();
  const OLDW='Everything for Red Swastika School parents, in one place.';const lead=h.welcome&&h.welcome.en&&h.welcome.en!==OLDW?tx(h.welcome):t('welcomeLead');
@@ -616,9 +664,8 @@ function homeView(){
  const ups=[...live(h.announcements,'expires'),...live(h.updates,'expires')];const ws=visible(h.whatsup);const f=ws[0];
  s+='<section class="blk" id="latest"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="news"><div class="list">'+(ups.length?ups.map(u=>A(u.link,'<span class="dot"></span><span><h3>'+esc(tx(u.title))+'</h3>'+(tx(u.detail)?'<p>'+esc(tx(u.detail))+'</p>':'')+'</span>','')).join(''):'<p class="it">'+esc(t('noUpdates'))+'</p>')+'</div>'
  +(f?'<article class="feat"><div class="im"'+ps(f.photo)+'></div><div class="tx"><span class="kick">'+esc(t('whatsup'))+'</span><h3>'+esc(tx(f.caption))+'</h3>'+(igOk(f.url)?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(t('viewIg'))+' →</a>':'<a href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">'+esc(t('follow'))+' →</a>')+'</div></article>':'')+'</div></section>';
- const tp=tops();
- s+='<section class="blk"><div class="hd"><h2>'+esc(t('explore'))+'<span class="zh">'+esc(t2('explore'))+'</span></h2></div><div class="bento">'+tp.map((p,i)=>tile(p,i)).join('')+'</div></section>';
  if(ws.length>1)s+='<section class="blk"><div class="hd"><h2>'+esc(t('whatsup'))+'<span class="zh">'+esc(t2('whatsup'))+'</span></h2><a class="more" href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">'+esc(t('follow'))+icon('arrow')+'</a></div><div class="ig" tabindex="0">'+ws.slice(1).map(w=>'<article class="post"><div class="sq"'+ps(w.photo)+'>'+(photoUrl(w.photo)?'':'<img src="'+esc(asset('img/crest.png'))+'" alt="" style="height:96px;width:96px;object-fit:contain;background:#fff;border-radius:50%;padding:12px">')+'</div><p>'+esc(tx(w.caption))+'</p>'+(igOk(w.url)?'<a href="'+esc(w.url)+'" target="_blank" rel="noopener">'+esc(t('viewIg'))+' →</a>':'')+'</article>').join('')+'</div></section>';
+ s+=HOMEGROUPS.map(g=>{const its=g.items.map(qItem).filter(Boolean);if(!its.length)return'';return'<section class="blk qblk"><div class="hd"><h2>'+esc(g.t[zh()?1:0])+'<span class="zh">'+esc(g.t[zh()?0:1])+'</span></h2></div><div class="qgrid '+g.k+'">'+its.join('')+'</div></section>'}).join('');
  return s+'</main>'}
 const igOk=u=>/^https:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?(\?[^\s"'<>]*)?$/.test(u||'');
 function tile(p,i){const im=p.thumb||p.photo;const ph=photoUrl(im);
