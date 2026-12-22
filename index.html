@@ -498,6 +498,37 @@ nav.main li.dd>a[aria-current=page]{background:transparent}
 /* footer: give the brand column room for the values line */
 .fgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* step 5: Latest updates and What's Up side by side */
+.nwmore{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff1e6,#3a2212);color:light-dark(#c2410c,#ff9a5c);font-weight:700;font-size:14.5px;text-decoration:none}
+.nwmore span{flex:1}.nwmore svg{width:18px;height:18px;flex:none}
+.nwmore:hover{filter:brightness(.97)}
+#latest{scroll-margin-top:160px}
+@media(max-width:1180px){#latest{scroll-margin-top:90px}}
+.duo2 .hd h2{white-space:nowrap}
+.igfollow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:light-dark(#fde7ef,#3a1428);color:light-dark(#be185d,#ff8ab0);font-weight:700;font-size:14.5px;text-decoration:none}
+.igfollow span{flex:1}.igfollow svg{width:18px;height:18px;flex:none}
+.igfollow:hover{filter:brightness(.97)}
+.duo2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.duo2 .nwcol,.duo2 .wucol{display:flex;flex-direction:column;min-width:0}
+.duo2 .nwcol .list{flex:1}
+.duo2 .wucol{--hc:light-dark(#db2777,#ff6d9d)}
+.duo2 .wucol .hd{justify-content:space-between;align-items:flex-end;flex-wrap:nowrap}
+.duo2 .wucol .hd .more{white-space:nowrap;font-size:14px;margin-bottom:4px}
+.duo2 .hd{min-height:40px}
+.wu{display:flex;flex-direction:column;gap:12px;flex:1}
+.wu .feat .im{aspect-ratio:2/1}
+.wu .feat .tx{padding:14px 16px}
+.wu .feat h3{font-size:16px;margin:0 0 8px}
+.wul{display:flex;flex-direction:column;gap:10px}
+.wur{display:flex;align-items:center;gap:12px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.wur:hover{border-color:var(--hc)}
+.wur .th{flex:none;width:58px;height:58px;border-radius:10px;background:light-dark(#eef1fb,#1b2463) var(--photo) center/cover;display:grid;place-items:center;overflow:hidden}
+.wur .th img{width:40px;height:40px;object-fit:contain}
+.wur .wt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wur .wt b{font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wur .wt small{font-size:13px;font-weight:700;color:var(--hc)}
+@media(max-width:860px){.duo2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -713,9 +744,13 @@ function homeView(){
  const sc=visible(h.shortcuts);
  if(sc.length)s+='<section class="blk"><div class="hd"><h2>'+esc(t('tasks'))+'<span class="zh">'+esc(t2('tasks'))+'</span></h2></div><div class="tasks">'+sc.map(x=>A(x.link,duo(TASKICON[x.icon]||'star','',CYC[(sc.indexOf(x)+1)%CYC.length])+'<span>'+esc(tx(x.label))+(tx2(x.label)?'<span class="zh">'+esc(tx2(x.label))+'</span>':'')+'</span>','task')).join('')+'</div></section>';
  const ups=[...live(h.announcements,'expires'),...live(h.updates,'expires')];const ws=visible(h.whatsup);const f=ws[0];
- s+='<section class="blk" id="latest"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="news"><div class="list">'+(ups.length?ups.map(u=>A(u.link,'<span class="dot"></span><span><h3>'+esc(tx(u.title))+'</h3>'+(tx(u.detail)?'<p>'+esc(tx(u.detail))+'</p>':'')+'</span>','')).join(''):'<p class="it">'+esc(t('noUpdates'))+'</p>')+'</div>'
- +(f?'<article class="feat"><div class="im"'+ps(f.photo)+'></div><div class="tx"><span class="kick">'+esc(t('whatsup'))+'</span><h3>'+esc(tx(f.caption))+'</h3>'+(igOk(f.url)?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(t('viewIg'))+' →</a>':'<a href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">'+esc(t('follow'))+' →</a>')+'</div></article>':'')+'</div></section>';
- if(ws.length>1)s+='<section class="blk"><div class="hd"><h2>'+esc(t('whatsup'))+'<span class="zh">'+esc(t2('whatsup'))+'</span></h2><a class="more" href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">'+esc(t('follow'))+icon('arrow')+'</a></div><div class="ig" tabindex="0">'+ws.slice(1).map(w=>'<article class="post"><div class="sq"'+ps(w.photo)+'>'+(photoUrl(w.photo)?'':'<img src="'+esc(asset('img/crest.png'))+'" alt="" style="height:96px;width:96px;object-fit:contain;background:#fff;border-radius:50%;padding:12px">')+'</div><p>'+esc(tx(w.caption))+'</p>'+(igOk(w.url)?'<a href="'+esc(w.url)+'" target="_blank" rel="noopener">'+esc(t('viewIg'))+' →</a>':'')+'</article>').join('')+'</div></section>';
+ const IGH='https://www.instagram.com/redswastikaschool_official/';
+ const wuThumb=w=>'<span class="th"'+ps(w.photo)+'>'+(photoUrl(w.photo)?'':'<img src="'+esc(asset('img/crest.png'))+'" alt="">')+'</span>';
+ s+='<section class="blk duo2" id="latest"><div class="nwcol"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="list">'+(ups.length?ups.map(u=>A(u.link,'<span class="dot"></span><span><h3>'+esc(tx(u.title))+'</h3>'+(tx(u.detail)?'<p>'+esc(tx(u.detail))+'</p>':'')+'</span>','')).join(''):'<p class="it">'+esc(t('noUpdates'))+'</p>')+'</div>'+(()=>{const tl=secHref('school-life','term-letters');return tl?'<a class="nwmore" href="'+tl+'">'+icon('mail')+'<span>'+esc(zh()?'最新学校信函':'Recent school letters')+'</span>'+icon('arrow')+'</a>':''})()+'</div>'
+ +'<div class="wucol" id="whatsup"><div class="hd"><h2>'+esc(t('whatsup'))+'<span class="zh">'+esc(t2('whatsup'))+'</span></h2></div><div class="wu">'
+ +(f?'<article class="feat"><div class="im"'+ps(f.photo)+'></div><div class="tx"><h3>'+esc(tx(f.caption))+'</h3><a href="'+esc(igOk(f.url)?f.url:IGH)+'" target="_blank" rel="noopener">'+esc(igOk(f.url)?t('viewIg'):t('follow'))+' →</a></div></article>':'<p class="it">'+esc(t('follow'))+'</p>')
+ +(ws.length>1?'<div class="wul">'+ws.slice(1,4).map(w=>'<a class="wur" href="'+esc(igOk(w.url)?w.url:IGH)+'" target="_blank" rel="noopener">'+wuThumb(w)+'<span class="wt"><b>'+esc(tx(w.caption))+'</b><small>'+esc(t('viewIg'))+' →</small></span></a>').join('')+'</div>':'')
+ +'<a class="igfollow" href="'+IGH+'" target="_blank" rel="noopener">'+icon('cam')+'<span>'+esc(t('follow'))+'</span>'+icon('arrow')+'</a></div></div></section>';
  s+=HOMEGROUPS.map(g=>{let its=g.items.map(qItem).filter(Boolean);if(g.k==='info'&&its.length===6)its[5]=its[5].replace('class="qc','class="qc wide');if(!its.length)return'';return'<section class="blk qblk"><div class="hd"><h2>'+esc(g.t[zh()?1:0])+'<span class="zh">'+esc(g.t[zh()?0:1])+'</span></h2></div><div class="qgrid '+g.k+'">'+its.join('')+'</div></section>'}).join('');
  return s+'</main>'}
 const igOk=u=>/^https:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?(\?[^\s"'<>]*)?$/.test(u||'');
