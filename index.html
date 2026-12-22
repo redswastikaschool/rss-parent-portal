@@ -391,6 +391,45 @@ main .blk:nth-of-type(6n+5){--hc:light-dark(#7c3aed,#ab90ff)}
 main .blk:nth-of-type(6n){--hc:light-dark(#db2777,#ff6d9d)}
 footer.foot{background:light-dark(#1b2463,#10164a);border-top:4px solid #e1251b}
 nav.main a[aria-current=page],.seg button[aria-pressed=true]{background:var(--hi);box-shadow:none}
+
+/* step 2: new menu, centred banner, grouped levels */
+@media(min-width:1181px){.top .bar{flex-wrap:wrap;row-gap:0;padding-top:10px}.top .tools{order:2;margin-left:auto}
+ nav.main{order:3;flex:1 0 100%;border-top:1px solid var(--line);margin-top:8px;padding:4px 0}
+ nav.main ul{gap:4px;justify-content:flex-start}
+ nav.main a{padding:10px 14px;font-size:15px}
+ nav.main li.dd>a{padding-right:6px}nav.main .ddb{margin-left:0}}
+nav.main li.dd{position:relative;display:flex;align-items:center}
+nav.main .ddb{border:0;background:none;color:inherit;width:26px;height:34px;margin-left:-8px;border-radius:8px;cursor:pointer;display:grid;place-items:center;color:light-dark(var(--navy),#dfe2f5)}
+nav.main .ddb svg{width:16px;height:16px;transition:transform .15s}
+nav.main li.dd.open .ddb svg,nav.main li.dd:hover .ddb svg{transform:rotate(180deg)}
+nav.main .ddm{display:none;position:absolute;top:100%;left:0;z-index:40;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px -18px rgba(0,0,0,.45);padding:16px;grid-template-columns:repeat(3,minmax(130px,1fr));gap:16px}
+nav.main .ddm:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+@media(min-width:1181px){nav.main li.dd:hover .ddm,nav.main li.dd:focus-within .ddm,nav.main li.dd.open .ddm{display:grid}}
+nav.main .ddc{display:flex;flex-direction:column;gap:8px}
+nav.main .ddc b{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+nav.main .ddc a{background:var(--pc);color:#fff!important;border-radius:10px;padding:10px 12px;font-size:14.5px;text-align:center}
+nav.main .ddc a:hover{filter:brightness(1.1);background:var(--pc)}
+@media(max-width:1180px){nav.main li.dd{flex-wrap:wrap}nav.main li.dd>a{flex:1}nav.main .ddb{width:44px;height:44px;margin:0}
+ nav.main li.dd.open .ddm{display:grid;position:static;width:100%;margin:4px 0 8px;box-shadow:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}}
+@media(max-width:520px){nav.main li.dd.open .ddm{grid-template-columns:minmax(0,1fr)}nav.main .ddc{display:grid;grid-template-columns:1fr 1fr}nav.main .ddc b{grid-column:1/-1}}
+.hbody{display:flex;justify-content:center;padding:clamp(34px,6vw,72px) 0}
+.hcard{background:var(--card);color:var(--ink);border-radius:20px;padding:22px clamp(20px,3vw,36px);max-width:760px;text-align:center;box-shadow:0 22px 48px -22px rgba(0,0,0,.55);border-top:6px solid #e1251b}
+.hero .hcard h1{color:light-dark(var(--navy),#fff)}
+.hero .hcard h1 .zh{color:light-dark(#e1251b,#ff6b72);margin-top:8px}
+.hero .hcard .lead{margin:12px auto 0;max-width:56ch}
+.hbody>div:first-child{border-left:0;padding:22px clamp(20px,3vw,36px);align-self:auto}
+.lvblk{margin-top:26px}
+.lvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lvg .col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.lvg .col h3{margin:0 0 12px;font-size:16px;color:var(--gc)}
+.lvg .col h3 span{display:inline;margin-left:8px;font-size:14px;font-weight:700;opacity:.9}
+.lvg .lower{--gc:light-dark(#15803d,#52d47f)}.lvg .middle{--gc:light-dark(#0369a1,#4eb0ff)}.lvg .upper{--gc:light-dark(#c2410c,#ff8a3d)}
+.lvg .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lvg a.lvb{display:grid;place-items:center;min-height:58px;padding:10px;border-radius:14px;background:var(--pc);color:#fff;font-weight:800;font-size:17px;text-decoration:none;text-align:center;box-shadow:0 10px 22px -14px var(--pc)}
+.lvg a.lvb:hover{filter:brightness(1.1)}
+.p27b{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 16px;border-radius:14px;background:light-dark(#fdeaea,#3a1420);color:light-dark(#b4161d,#ff8a91);text-decoration:none;font-size:15px}
+.p27b svg{width:20px;height:20px;flex:none}.p27b span{flex:1}
+@media(max-width:760px){.lvg{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -442,13 +481,13 @@ const DUO={
  form:['teal','<rect x="9" y="5" width="30" height="38" rx="4" '+iA+'/><rect x="14" y="12" width="5" height="5" rx="1.2" '+Bc+'/><rect x="14" y="22" width="5" height="5" rx="1.2" '+iW+'/><rect x="14" y="32" width="5" height="5" rx="1.2" '+iW+'/><path d="M23 14.5h11M23 24.5h11M23 34.5h7" '+SW('#fff',2.6)+'/>']
 };
 const THEME={navy:['#1b2463','#e8333a','#e9ecfb'],red:['#d6252c','#1b2463','#fde8e9'],sky:['#1e80d0','#f5a524','#e1f0fc'],purple:['#6b4fd8','#f05a86','#eee9fd'],teal:['#0e8b7f','#f5a524','#dcf4f0'],gold:['#e39b0e','#1b2463','#fff1d2'],pink:['#df4579','#1b2463','#fde7ef'],green:['#2f9a4d','#f5a524','#e3f4e4'],orange:['#ea6a0a','#1b2463','#ffeadb']};
-const SECICON={exams:'calendar',teachers:'teacher',resources:'book',pg:'envelope',moe:'clipboard',openhouse:'school',next:'book',every:'star',welcome:'star',prepare:'backpack',routines:'clock',settling:'seedling',all:'folder',
+const SECICON={sls:'laptop',koobits:'book',exams:'calendar',teachers:'teacher',resources:'book',pg:'envelope',moe:'clipboard',openhouse:'school',next:'book',every:'star',welcome:'star',prepare:'backpack',routines:'clock',settling:'seedling',all:'folder',
  handbook:'handbook','term-letters':'envelope',hbl:'hbl',homework:'pencil',canteen:'bowl',conference:'people','rss-link':'camera',library:'library',
  books:'book',uniform:'shirt',bus:'bus','student-care':'care',dental:'tooth',insurance:'shield',edusave:'piggy',fas:'handcoin',digital:'wifi',
  helpline:'headset',glossary:'question',other:'link',setup:'form',reset:'key',questions:'question',faq:'question',join:'video',
  webinar:'video',forum:'people',ai:'ai',bullying:'shieldheart',wellbeing:'heart',who:'phone',school:'pin',about:'star'};
 const PAGEICON={'mims/about':'key','sls/about':'laptop','icon/about':'mail','office365/about':'doc','support/moe':'globe','level/about':'star'};
-const TILEICON={level:'backpack','school-life':'handbook',services:'bus',tech:'laptop',support:'heart',contact:'phone',mims:'key',sls:'laptop',icon:'mail',office365:'doc',teams:'video'};
+const TILEICON={level:'backpack',learning:'library','school-life':'handbook',services:'bus',tech:'laptop',support:'heart',contact:'phone',mims:'key',sls:'laptop',icon:'mail',office365:'doc',teams:'video'};
 const TASKICON={book:'book',shirt:'shirt',bus:'bus',key:'key',people:'teacher',phone:'phone',calendar:'calendar',money:'piggy',laptop:'laptop',doc:'doc',heart:'heart',school:'school',mail:'mail'};
 const THEMED={navy:['#8e9bff','#ff5a63'],red:['#ff505a','#8e9bff'],sky:['#4eb0ff','#ffc247'],purple:['#ab90ff','#ff7aa8'],teal:['#2fd6c1','#ffc247'],gold:['#ffc53f','#8e9bff'],pink:['#ff6d9d','#8e9bff'],green:['#52d47f','#ffc247'],orange:['#ff8a3d','#8e9bff']};
 function duo(name,cls,tk){const d=DUO[name]||DUO.folder;const k=THEME[tk]?tk:d[0];const th=THEME[k],dk=THEMED[k]||[th[0],th[1]];return'<span class="duo '+(cls||'')+'" style="--a:light-dark('+th[0]+','+dk[0]+');--b:light-dark('+th[1]+','+dk[1]+');--t:light-dark('+th[2]+',color-mix(in srgb,'+dk[0]+' 26%,#121842));--ad:'+dk[0]+'" aria-hidden="true"><svg viewBox="0 0 48 48">'+d[1]+'</svg></span>'}
@@ -457,7 +496,7 @@ function duo(name,cls,tk){const d=DUO[name]||DUO.folder;const k=THEME[tk]?tk:d[0
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P='<path d="';
-const ICONS={
+const ICONS={chev:'<path d="m6 9 6 6 6-6"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  level:P+'M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>',school:P+'M3 10l9-5 9 5-9 5-9-5zM7 12v5c3 2 7 2 10 0v-5"/>',
  bag:P+'M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
  tech:'<rect x="3" y="4" width="18" height="12" rx="2"/>'+P+'M8 20h8M12 16v4"/>',heart:P+'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -483,8 +522,8 @@ const KIND={video:['Video','视频'],folder:['Folder','资料夹'],pdf:['PDF','P
 const T={
  school:['Red Swastika School','卍慈学校'],portal:['Parent Portal · 家长专页','家长专页 · Parent Portal'],menu:['Menu','菜单'],search:['Search','搜索'],
  searchPh:['Search: booklist P4, bus fares, password…','搜索：四年级书单、校车车费、密码…'],home:['Home','主页'],
- hello:['Welcome, parents','家长您好'],helloZh:['欢迎来到卍慈学校家长专页','Welcome to the RSS Parent Portal'],
- pick:['Which level is your child in?','您的孩子读几年级？'],yourChild:['Your child:','您的孩子：'],open:['Open','打开'],change:['Change','更改'],
+ hello:['Welcome to the RSS Parent Portal!','欢迎来到卍慈学校家长专页！'],helloZh:['欢迎来到卍慈学校家长专页！','Welcome to the RSS Parent Portal!'],welcomeLead:['Your one-stop resource for school information, updates and useful guides to support your child\'s learning journey.','一站式获取学校资讯、最新消息和实用指南，陪伴孩子的学习旅程。'],lower:['Lower Primary','低年级'],middle:['Middle Primary','中年级'],upper:['Upper Primary','高年级'],joinP1:['Joining Primary 1 next year?','明年升一年级？'],
+ pick:["My Child's Level",'孩子的年级'],yourChild:['Your child:','您的孩子：'],open:['Open','打开'],change:['Change','更改'],
  action:['Action needed','需要办理'],due:['Due','截止'],tasks:['I want to…','我想要…'],latest:['Latest updates','最新消息'],
  explore:['Find what you need','查找资料'],whatsup:["What's Up @ RSS",'校园动态'],follow:['Follow us on Instagram','在 Instagram 关注我们'],viewIg:['View on Instagram','在 Instagram 查看'],
  also:['Next year’s booklists','明年的书单'],every:['Useful for every level','各年级通用'],onPage:['On this page','本页内容'],
@@ -507,7 +546,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const safeUrl=u=>typeof u==='string'&&(/^https?:\/\/[^\s"'<>]+$/i.test(u)||/^#[a-z0-9-]+$/i.test(u));
 const asset=p=>(window.PORTAL_ASSETS&&window.PORTAL_ASSETS[p])||p;
 const photoUrl=p=>{if(typeof p!=='string'||!p)return'';if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p))return p;if(/^img\/[a-z0-9-]+\.(jpg|png|webp)$/.test(p))return asset(p);if(/^[A-Za-z0-9_-]+$/.test(p))return'/_blob/'+p;return''};
-const PCOL={level:['#1d4ed8','#fff'],'p1-2027':['#dc2626','#fff'],p1:['#15803d','#fff'],p2:['#0f766e','#fff'],p3:['#0369a1','#fff'],p4:['#6d28d9','#fff'],p5:['#c2410c','#fff'],p6:['#be185d','#fff'],'school-life':['#15803d','#fff'],services:['#f5b700','#1b2463'],tech:['#0e7490','#fff'],support:['#db2777','#fff'],contact:['#7c3aed','#fff']};
+const PCOL={level:['#1d4ed8','#fff'],'p1-2027':['#dc2626','#fff'],p1:['#15803d','#fff'],p2:['#0f766e','#fff'],p3:['#0369a1','#fff'],p4:['#6d28d9','#fff'],p5:['#c2410c','#fff'],p6:['#be185d','#fff'],'school-life':['#15803d','#fff'],learning:['#c2410c','#fff'],services:['#f5b700','#1b2463'],tech:['#0e7490','#fff'],support:['#db2777','#fff'],contact:['#7c3aed','#fff']};
 const TXTC={green:['#15803d','#52d47f'],gold:['#b45309','#ffc53f'],sky:['#0369a1','#4eb0ff'],purple:['#6d28d9','#ab90ff'],pink:['#be185d','#ff6d9d'],teal:['#0f766e','#2fd6c1'],orange:['#c2410c','#ff8a3d'],red:['#d6252c','#ff505a']};
 const hcol=k=>{const c=TXTC[k]||TXTC.red;return'light-dark('+c[0]+','+c[1]+')'};
 const CYC=['green','gold','sky','purple','pink','teal','orange','red'];
@@ -543,10 +582,15 @@ function link(l,compact){if(l.kind==='folder'&&Array.isArray(l.items)&&!compact)
 function lvShort(p){const m=/^p(\d)$/.exec(p.id);return m?'P'+m[1]:p.id==='p1-2027'?'P1':tx(p.title)}
 function lvSub(p){return p.id==='p1-2027'?t('newP1'):tx(p.title).replace(/^Primary\s*/,'')===tx(p.title)?tx(p.title):''}
 
+const NAV=[{id:'level',t:["My Child's Level",'孩子的年级'],drop:1},{id:'school-life',t:['School Information','学校信息']},{id:'learning',t:['Learning Resources','学习课业资源包']},{id:'support',t:['Parenting Support','家长资源']},{id:'latest',t:['Latest Updates','最新消息'],anchor:1},{id:'tech',t:['Help & Support','帮助与支援']}];
+let ddOpen=false;
+function lvGroups(){const L=levelPages(),g=ids=>ids.map(i=>L.find(p=>p.id===i)).filter(Boolean);return[{k:'lower',items:g(['p1','p2'])},{k:'middle',items:g(['p3','p4'])},{k:'upper',items:g(['p5','p6'])}].filter(x=>x.items.length)}
 function header(){
  const cur=(here().split('--')[0])||'';const cp=page(cur);const top=cp&&cp.parent?cp.parent:cur;
  return'<header class="top"><div class="wrap bar"><a class="brand" href="#" aria-label="'+esc(t('home'))+'"><img src="'+esc(asset('img/crest.png'))+'" alt="Red Swastika School crest"><span class="nm"><span class="cn"><span class="sw">卍</span>慈学校</span><span class="en">Red Swastika School</span><span class="pp">'+esc(t('portal'))+'</span></span></a>'
- +'<nav class="main'+(menuOpen?' open':'')+'" aria-label="Main"><ul>'+tops().map(p=>'<li><a href="#'+esc(p.id)+'"'+(top===p.id?' aria-current="page"':'')+'>'+esc(tx(p.title))+'</a></li>').join('')+'</ul></nav>'
+ +'<nav class="main'+(menuOpen?' open':'')+'" aria-label="Main"><ul>'+NAV.filter(n=>n.anchor||page(n.id)).map(n=>{const cur=(n.anchor?here()===n.id:top===n.id)?' aria-current="page"':'';const lab=esc(n.t[zh()?1:0]);
+   if(!n.drop)return'<li><a href="#'+esc(n.id)+'"'+cur+'>'+lab+'</a></li>';
+   return'<li class="dd'+(ddOpen?' open':'')+'"><a href="#'+esc(n.id)+'"'+cur+' aria-haspopup="true">'+lab+'</a><button class="ddb" type="button" data-dd aria-expanded="'+ddOpen+'" aria-label="'+esc(zh()?'显示年级':'Show levels')+'">'+icon('chev')+'</button><div class="ddm">'+lvGroups().map(g=>'<div class="ddc"><b>'+esc(t(g.k))+'</b>'+g.items.map(p=>'<a href="#'+esc(p.id)+'" style="'+pcs(p)+'">'+esc(tx(p.title))+'</a>').join('')+'</div>').join('')+'</div></li>'}).join('')+'</ul></nav>'
  +'<div class="tools"><div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="'+(!zh())+'">EN</button><button data-lang="zh" aria-pressed="'+zh()+'" lang="zh-Hans">中文</button></div>'
  +'<button class="ib" id="searchBtn" aria-expanded="'+searchOpen+'" aria-label="'+esc(t('search'))+'">'+icon(searchOpen?'close':'search')+'</button>'
  +'<button class="ib menubtn" id="menuBtn" aria-expanded="'+menuOpen+'" aria-label="'+esc(t('menu'))+'">'+icon(menuOpen?'close':'menu')+'</button></div></div>'
@@ -559,15 +603,18 @@ function footer(){
 
 function homeView(){
  const h=C.home||{};const lv=levelPages();
- let s='<section class="hero"><div class="pano"'+ps(h.hero||'img/pano-school.jpg')+' role="img" aria-label="Aerial view of Red Swastika School"></div><div class="wrap hbody"><div><h1>'+esc(t('hello'))+'<span class="zh">'+esc(t('helloZh'))+'</span></h1><p class="lead">'+esc(tx(h.welcome))+'</p></div>'
- +'<div class="lcard"><h2>'+esc(t('pick'))+'</h2><div class="lvls">'+lv.map(p=>'<a class="lv'+(p.id==='p1-2027'?' new':'')+'" style="'+pcs(p)+'" href="#'+esc(p.id)+'">'+esc(lvShort(p))+(p.id==='p1-2027'?'<small>'+esc(t('newP1'))+'</small>':'')+'</a>').join('')+'</div>'
- +'</div></div></section><main class="wrap">';
+ const OLDW='Everything for Red Swastika School parents, in one place.';const lead=h.welcome&&h.welcome.en&&h.welcome.en!==OLDW?tx(h.welcome):t('welcomeLead');
+ const p27=lv.find(p=>p.id==='p1-2027');
+ let s='<section class="hero"><div class="pano"'+ps(h.hero||'img/pano-school.jpg')+' role="img" aria-label="Aerial view of Red Swastika School"></div><div class="wrap hbody"><div class="hcard"><h1>'+esc(t('hello'))+'<span class="zh">'+esc(t('helloZh'))+'</span></h1><p class="lead">'+esc(lead)+'</p></div>'
+ +'</div></section><main class="wrap">'
+ +'<section class="blk lvblk"><div class="hd"><h2>'+esc(t('pick'))+'<span class="zh">'+esc(t2('pick'))+'</span></h2></div><div class="lvg">'+lvGroups().map(g=>'<div class="col '+g.k+'"><h3>'+esc(t(g.k))+'<span>'+esc(t2(g.k))+'</span></h3><div class="bt">'+g.items.map(p=>'<a class="lvb" style="'+pcs(p)+'" href="#'+esc(p.id)+'">'+esc(tx(p.title))+'</a>').join('')+'</div></div>').join('')+'</div>'
+ +(p27?'<a class="p27b" href="#p1-2027">'+icon('star')+'<span><b>'+esc(t('joinP1'))+'</b> '+esc(tx(p27.title))+'</span>'+icon('arrow')+'</a>':'')+'</section>';
  const acts=live(h.actions,'due');
  if(acts.length)s+='<section class="blk"><div class="hd"><h2>'+esc(t('action'))+'<span class="zh">'+esc(t2('action'))+'</span></h2></div><div class="acts">'+acts.map(a=>{const d=fmtDue(a.due);return A(a.link,'<span class="dt">'+(d?'<small>'+esc(t('due'))+'</small><b>'+d.day+'</b><small>'+esc(d.mon)+'</small>':'<b>!</b>')+'</span><span><h3>'+esc(tx(a.title))+'</h3><p>'+esc(tx(a.detail))+'</p></span>','act')}).join('')+'</div></section>';
  const sc=visible(h.shortcuts);
  if(sc.length)s+='<section class="blk"><div class="hd"><h2>'+esc(t('tasks'))+'<span class="zh">'+esc(t2('tasks'))+'</span></h2></div><div class="tasks">'+sc.map(x=>A(x.link,duo(TASKICON[x.icon]||'star','',CYC[(sc.indexOf(x)+1)%CYC.length])+'<span>'+esc(tx(x.label))+(tx2(x.label)?'<span class="zh">'+esc(tx2(x.label))+'</span>':'')+'</span>','task')).join('')+'</div></section>';
  const ups=[...live(h.announcements,'expires'),...live(h.updates,'expires')];const ws=visible(h.whatsup);const f=ws[0];
- s+='<section class="blk"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="news"><div class="list">'+(ups.length?ups.map(u=>A(u.link,'<span class="dot"></span><span><h3>'+esc(tx(u.title))+'</h3>'+(tx(u.detail)?'<p>'+esc(tx(u.detail))+'</p>':'')+'</span>','')).join(''):'<p class="it">'+esc(t('noUpdates'))+'</p>')+'</div>'
+ s+='<section class="blk" id="latest"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="news"><div class="list">'+(ups.length?ups.map(u=>A(u.link,'<span class="dot"></span><span><h3>'+esc(tx(u.title))+'</h3>'+(tx(u.detail)?'<p>'+esc(tx(u.detail))+'</p>':'')+'</span>','')).join(''):'<p class="it">'+esc(t('noUpdates'))+'</p>')+'</div>'
  +(f?'<article class="feat"><div class="im"'+ps(f.photo)+'></div><div class="tx"><span class="kick">'+esc(t('whatsup'))+'</span><h3>'+esc(tx(f.caption))+'</h3>'+(igOk(f.url)?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(t('viewIg'))+' →</a>':'<a href="https://www.instagram.com/redswastikaschool_official/" target="_blank" rel="noopener">'+esc(t('follow'))+' →</a>')+'</div></article>':'')+'</div></section>';
  const tp=tops();
  s+='<section class="blk"><div class="hd"><h2>'+esc(t('explore'))+'<span class="zh">'+esc(t2('explore'))+'</span></h2></div><div class="bento">'+tp.map((p,i)=>tile(p,i)).join('')+'</div></section>';
@@ -617,13 +664,14 @@ function render(){
  if(!C)return;const app=$('#app');document.documentElement.lang=zh()?'zh-Hans':'en';
  const h=here();if(h==='staff'&&mode==='live')return;
  const [pid,sid]=h.split('--');const p=pid?page(pid):null;
- const main=!pid?homeView():p?pageView(p):'<main class="wrap"><div class="sec" style="margin-top:28px"><p>'+esc(t('notFound'))+'</p><p><a href="#">'+esc(t('home'))+'</a></p></div></main>';
+ const toLatest=pid==='latest';const main=(!pid||toLatest)?homeView():p?pageView(p):'<main class="wrap"><div class="sec" style="margin-top:28px"><p>'+esc(t('notFound'))+'</p><p><a href="#">'+esc(t('home'))+'</a></p></div></main>';
  app.innerHTML=(previewing?'<div class="preview">'+esc(t('preview'))+'<a href="#staff">'+esc(t('backDash'))+'</a></div>':'')+header()+main+footer();
  doSearch();
- if(sid){const el=document.getElementById('sec-'+pid+'--'+sid);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}else window.scrollTo(0,0)}
+ if(toLatest){const el=document.getElementById('latest');if(el)el.scrollIntoView()}else if(sid){const el=document.getElementById('sec-'+pid+'--'+sid);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}else window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const a=e.target.closest('a,button');if(!a||!$('#app').contains(a))return;
  if(a.dataset.lang){lang=a.dataset.lang;try{localStorage.setItem('rss-lang',lang)}catch(x){}const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(a.hasAttribute('data-dd')){ddOpen=!ddOpen;const li=a.closest('.dd');if(li){li.classList.toggle('open',ddOpen);a.setAttribute('aria-expanded',ddOpen)}return}
  if(a.id==='menuBtn'){menuOpen=!menuOpen;searchOpen=false;render();return}
  if(a.id==='searchBtn'){searchOpen=!searchOpen;menuOpen=false;render();if(searchOpen){const i=$('#q');i&&i.focus()}return}
  const href=a.getAttribute('href');
@@ -632,7 +680,7 @@ document.addEventListener('click',e=>{
   if(href===location.hash||(href==='#'&&!location.hash)){e.preventDefault();render()}}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;doSearch()}});
-window.addEventListener('hashchange',()=>{searchOpen=false;menuOpen=false;q='';render()});
+window.addEventListener('hashchange',()=>{searchOpen=false;menuOpen=false;ddOpen=false;q='';render()});
 window.Portal={icons:Object.keys(DUO),duo,secIcon,tileIcon:id=>TILEICON[id]||'doc',taskIcon:k=>TASKICON[k]||'star',boot(o){C=o.content;mode=o.mode||'live';staffUrl=/^https:\/\/claude\.ai\//.test(o.staffUrl||'')?o.staffUrl:'';if(mode==='export'){try{route=decodeURIComponent(location.hash.slice(1))}catch(e){route=''}}render()},setContent(c,o){C=c;previewing=!!(o&&o.preview);render()},get content(){return C},render};
 }
 </script>
