@@ -76,6 +76,7 @@
   ],
   "updates": [
    {
+    "cat": "announce",
     "detail": {
      "en": "Liberty Resources runs the school bus from 1 January 2027. See contacts and fares.",
      "zh": "从2027年1月1日起由 Liberty Resources 负责校车。查看联络方式和车费。"
@@ -87,10 +88,10 @@
     "title": {
      "en": "New school bus operator from 2027",
      "zh": "2027年起的新校车业者"
-    },
-    "cat": "announce"
+    }
    },
    {
+    "cat": "announce",
     "detail": {
      "en": "Find the list for the level your child will be in next year.",
      "zh": "按孩子明年的年级查找书单。"
@@ -102,10 +103,10 @@
     "title": {
      "en": "2027 booklists are ready",
      "zh": "2027年书单已上载"
-    },
-    "cat": "announce"
+    }
    },
    {
+    "cat": "announce",
     "detail": {
      "en": "Guides to help your child settle into Primary 1.",
      "zh": "帮助孩子适应一年级的指南。"
@@ -117,10 +118,10 @@
     "title": {
      "en": "Resources for Primary 1 (2027) parents",
      "zh": "2027年一年级家长资料"
-    },
-    "cat": "announce"
+    }
    },
    {
+    "cat": "announce",
     "detail": {
      "en": "How to install it on your child's PC or Mac.",
      "zh": "如何在孩子的电脑上安装。"
@@ -132,8 +133,7 @@
     "title": {
      "en": "Free Microsoft Office 365 for students",
      "zh": "学生免费使用 Office 365"
-    },
-    "cat": "announce"
+    }
    }
   ],
   "welcome": {
@@ -2106,6 +2106,8 @@
      "keepShared": true,
      "links": [
       {
+       "checked": "2026-12-22",
+       "items": [],
        "kind": "folder",
        "label": {
         "en": "All term letters",
@@ -2114,9 +2116,7 @@
        "levels": [
         "all"
        ],
-       "url": "https://drive.google.com/drive/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW",
-       "items": [],
-       "checked": "2026-12-22"
+       "url": "https://drive.google.com/drive/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW"
       }
      ],
      "rows": [],
@@ -2227,8 +2227,8 @@
       "zh": "教育部网上学习平台"
      },
      "title": {
-      "en": "Student Learning Space (SLS)",
-      "zh": "学生学习平台（SLS）"
+      "en": "Student Learning Space",
+      "zh": "学生学习平台"
      }
     },
     {
@@ -2261,7 +2261,7 @@
       "zh": "居家学习日的安排"
      },
      "title": {
-      "en": "Home-based learning (HBL)",
+      "en": "Home-based Learning",
       "zh": "居家学习"
      }
     },
@@ -3942,5 +3942,5 @@
   }
  ],
  "version": 7,
- "publishedAt": 1797913581738
+ "publishedAt": 1797913994221
 }
