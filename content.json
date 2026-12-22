@@ -87,7 +87,8 @@
     "title": {
      "en": "New school bus operator from 2027",
      "zh": "2027年起的新校车业者"
-    }
+    },
+    "cat": "announce"
    },
    {
     "detail": {
@@ -101,7 +102,8 @@
     "title": {
      "en": "2027 booklists are ready",
      "zh": "2027年书单已上载"
-    }
+    },
+    "cat": "announce"
    },
    {
     "detail": {
@@ -115,7 +117,8 @@
     "title": {
      "en": "Resources for Primary 1 (2027) parents",
      "zh": "2027年一年级家长资料"
-    }
+    },
+    "cat": "announce"
    },
    {
     "detail": {
@@ -129,7 +132,8 @@
     "title": {
      "en": "Free Microsoft Office 365 for students",
      "zh": "学生免费使用 Office 365"
-    }
+    },
+    "cat": "announce"
    }
   ],
   "welcome": {
@@ -1860,22 +1864,22 @@
      }
     },
     {
-     "id": "hours",
-     "title": {
-      "en": "School Hours",
-      "zh": "上课时间"
-     },
-     "sub": {
-      "en": "When the school day starts and ends",
-      "zh": "每日上课与放学时间"
-     },
      "body": {
       "en": "",
       "zh": ""
      },
-     "rows": [],
+     "hidden": true,
+     "id": "hours",
      "links": [],
-     "hidden": true
+     "rows": [],
+     "sub": {
+      "en": "When the school day starts and ends",
+      "zh": "每日上课与放学时间"
+     },
+     "title": {
+      "en": "School Hours",
+      "zh": "上课时间"
+     }
     },
     {
      "body": {
@@ -1942,20 +1946,11 @@
      }
     },
     {
-     "id": "services",
-     "title": {
-      "en": "School Services & Support",
-      "zh": "学校服务与支援"
-     },
-     "sub": {
-      "en": "Books, uniforms, school bus, student care, dental, insurance and financial help",
-      "zh": "课本、校服、校车、学生托管、牙科、保险和经济援助"
-     },
      "body": {
       "en": "",
       "zh": ""
      },
-     "rows": [],
+     "id": "services",
      "links": [
       {
        "kind": "page",
@@ -2029,7 +2024,16 @@
        },
        "url": "#services--digital"
       }
-     ]
+     ],
+     "rows": [],
+     "sub": {
+      "en": "Books, uniforms, school bus, student care, dental, insurance and financial help",
+      "zh": "课本、校服、校车、学生托管、牙科、保险和经济援助"
+     },
+     "title": {
+      "en": "School Services & Support",
+      "zh": "学校服务与支援"
+     }
     },
     {
      "body": {
@@ -2097,10 +2101,12 @@
       "en": "",
       "zh": ""
      },
+     "hidden": true,
      "id": "term-letters",
+     "keepShared": true,
      "links": [
       {
-       "kind": "web",
+       "kind": "folder",
        "label": {
         "en": "All term letters",
         "zh": "所有学期通讯"
@@ -2108,7 +2114,9 @@
        "levels": [
         "all"
        ],
-       "url": "https://drive.google.com/drive/u/1/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW"
+       "url": "https://drive.google.com/drive/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW",
+       "items": [],
+       "checked": "2026-12-22"
       }
      ],
      "rows": [],
@@ -2119,9 +2127,7 @@
      "title": {
       "en": "Term letters",
       "zh": "学校通讯"
-     },
-     "hidden": true,
-     "keepShared": true
+     }
     },
     {
      "body": {
@@ -2132,7 +2138,9 @@
       "en": "",
       "zh": ""
      },
+     "hidden": true,
      "id": "conference",
+     "keepShared": true,
      "links": [
       {
        "checked": "2026-12-02",
@@ -2153,9 +2161,7 @@
      "title": {
       "en": "Parent conference slides",
       "zh": "家长会简报"
-     },
-     "hidden": true,
-     "keepShared": true
+     }
     }
    ],
    "summary": {
@@ -2169,36 +2175,18 @@
    }
   },
   {
+   "collapse": true,
+   "icon": "laptop",
    "id": "learning",
    "parent": null,
-   "icon": "laptop",
    "photo": "",
-   "thumb": "",
-   "collapse": true,
-   "title": {
-    "en": "Learning Resources",
-    "zh": "学习课业资源包"
-   },
-   "summary": {
-    "en": "Student Learning Space (SLS), home-based learning, the school library and Koobits.",
-    "zh": "学生学习平台（SLS）、居家学习、学校图书馆和 Koobits。"
-   },
    "sections": [
     {
-     "id": "sls",
-     "title": {
-      "en": "Student Learning Space (SLS)",
-      "zh": "学生学习平台（SLS）"
-     },
-     "sub": {
-      "en": "MOE’s online learning portal",
-      "zh": "教育部网上学习平台"
-     },
      "body": {
       "en": "SLS is MOE's online portal with lessons in the main subjects, from primary school to pre-university.",
       "zh": "SLS 是教育部的网上学习平台，提供从小学到大学先修班各主要科目的课程。"
      },
-     "rows": [],
+     "id": "sls",
      "links": [
       {
        "kind": "web",
@@ -2232,7 +2220,16 @@
        },
        "url": "https://www.learning.moe.edu.sg/login-troubleshooting/authentication/reset-sls-password-student/"
       }
-     ]
+     ],
+     "rows": [],
+     "sub": {
+      "en": "MOE’s online learning portal",
+      "zh": "教育部网上学习平台"
+     },
+     "title": {
+      "en": "Student Learning Space (SLS)",
+      "zh": "学生学习平台（SLS）"
+     }
     },
     {
      "body": {
@@ -2295,20 +2292,11 @@
      }
     },
     {
-     "id": "koobits",
-     "title": {
-      "en": "Koobits",
-      "zh": "Koobits"
-     },
-     "sub": {
-      "en": "Koobits website",
-      "zh": "Koobits 网站"
-     },
      "body": {
       "en": "",
       "zh": ""
      },
-     "rows": [],
+     "id": "koobits",
      "links": [
       {
        "kind": "web",
@@ -2318,9 +2306,27 @@
        },
        "url": "https://www.koobits.com/"
       }
-     ]
+     ],
+     "rows": [],
+     "sub": {
+      "en": "Koobits website",
+      "zh": "Koobits 网站"
+     },
+     "title": {
+      "en": "Koobits",
+      "zh": "Koobits"
+     }
     }
-   ]
+   ],
+   "summary": {
+    "en": "Student Learning Space (SLS), home-based learning, the school library and Koobits.",
+    "zh": "学生学习平台（SLS）、居家学习、学校图书馆和 Koobits。"
+   },
+   "thumb": "",
+   "title": {
+    "en": "Learning Resources",
+    "zh": "学习课业资源包"
+   }
   },
   {
    "collapse": true,
@@ -3935,6 +3941,6 @@
    }
   }
  ],
- "version": 6,
- "publishedAt": 1797913245867
+ "version": 7,
+ "publishedAt": 1797913581738
 }
