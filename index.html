@@ -616,6 +616,17 @@ nav.main a[aria-current=page],nav.main li.dd:has(>a[aria-current=page]){backgrou
 .cath h3 span{color:light-dark(#8a90ad,#9aa1d0);opacity:1}
 .cath .see{color:light-dark(#2b49b0,#a9bcff)}
 .list.cats .ci .dot{background:light-dark(#c3c8dc,#5b64a8)}
+
+/* step 12: phone and iPad fixes */
+@media(max-width:560px){.qgrid.parent{grid-template-columns:minmax(0,1fr)!important}.qgrid.parent .qc,.qgrid.parent .qc:nth-child(n+4),.qgrid.parent .qc:last-child{grid-column:auto!important}}
+@media(min-width:561px) and (max-width:1000px){.qgrid .qc.wide{grid-column:1/-1}
+.lvg .bt{flex-direction:column;display:flex}.lvg .bt .lvb{width:100%}}
+.jb span{word-break:normal;overflow-wrap:normal;hyphens:manual;min-width:0}
+@media(max-width:560px){.jb{gap:8px;padding:8px 9px}.jb span{font-size:12.5px;line-height:1.3}.jb .duo{width:30px;height:30px;flex:none}}
+@media(max-width:600px){.phead.ph{padding-top:150px!important;padding-bottom:14px!important;background-position:center top!important}
+.phead.ph .pbox{padding:12px 16px!important;border-radius:14px;margin:0 auto;max-width:100%}
+.phead.ph .pbox h1{font-size:24px}
+.phead.ph .pbox p{font-size:13px;line-height:1.45;margin-top:4px}}
 </style>
 </head>
 <body>

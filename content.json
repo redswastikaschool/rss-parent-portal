@@ -2638,7 +2638,7 @@
        },
        "levelSec": "resources",
        "levels": [
-        "p5"
+        "p6"
        ],
        "url": "https://drive.google.com/file/d/1mXpNAh1Lzo0trfJKXLTlc5YxMm29kk20/view?usp=sharing"
       },
@@ -3931,7 +3931,7 @@
    "icon": "phone",
    "id": "contact",
    "parent": null,
-   "photo": "",
+   "photo": "img/pano-classroom.jpg",
    "sections": [
     {
      "body": {
@@ -3964,7 +3964,7 @@
         "en": "My child's teacher",
         "zh": "孩子的老师"
        },
-       "value": "Message through Parents Gateway, or see the teachers list in School Life"
+       "value": "Message through Parents Gateway, or see “Who are my child's teachers?” in School Information"
       },
       {
        "label": {
