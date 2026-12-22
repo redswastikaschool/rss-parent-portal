@@ -529,6 +529,14 @@ nav.main li.dd>a[aria-current=page]{background:transparent}
 .wur .wt b{font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .wur .wt small{font-size:13px;font-weight:700;color:var(--hc)}
 @media(max-width:860px){.duo2{grid-template-columns:minmax(0,1fr)}}
+
+/* step 6: centred inner banners */
+.phead .wrap{text-align:center}
+.phead .pbox{margin:0 auto;max-width:760px}
+.phead.ph .pbox{display:block;width:fit-content;max-width:min(760px,100%)}
+.phead p{margin-left:auto;margin-right:auto}
+.phead .lvbar{justify-content:center}
+.phead .crumb{justify-content:center}
 </style>
 </head>
 <body>
@@ -585,7 +593,7 @@ const SECICON={sls:'laptop',koobits:'book',exams:'calendar',teachers:'teacher',r
  books:'book',uniform:'shirt',bus:'bus','student-care':'care',dental:'tooth',insurance:'shield',edusave:'piggy',fas:'handcoin',digital:'wifi',
  helpline:'headset',glossary:'question',other:'link',setup:'form',reset:'key',questions:'question',faq:'question',join:'video',
  webinar:'video',forum:'people',ai:'ai',bullying:'shieldheart',wellbeing:'heart',who:'phone',school:'pin',about:'star'};
-const PAGEICON={'mims/about':'key','sls/about':'laptop','icon/about':'mail','office365/about':'doc','support/moe':'globe','level/about':'star'};
+const PAGEICON={'school-life/services':'bus','school-life/hours':'clock','school-life/teachers':'teacher','mims/about':'key','sls/about':'laptop','icon/about':'mail','office365/about':'doc','support/moe':'globe','level/about':'star'};
 const TILEICON={level:'backpack',learning:'library','school-life':'handbook',services:'bus',tech:'laptop',support:'heart',contact:'phone',mims:'key',sls:'laptop',icon:'mail',office365:'doc',teams:'video'};
 const TASKICON={book:'book',shirt:'shirt',bus:'bus',key:'key',people:'teacher',phone:'phone',calendar:'calendar',money:'piggy',laptop:'laptop',doc:'doc',heart:'heart',school:'school',mail:'mail'};
 const THEMED={navy:['#8e9bff','#ff5a63'],red:['#ff505a','#8e9bff'],sky:['#4eb0ff','#ffc247'],purple:['#ab90ff','#ff7aa8'],teal:['#2fd6c1','#ffc247'],gold:['#ffc53f','#8e9bff'],pink:['#ff6d9d','#8e9bff'],green:['#52d47f','#ffc247'],orange:['#ff8a3d','#8e9bff']};
@@ -681,13 +689,13 @@ function link(l,compact){if(l.kind==='folder'&&Array.isArray(l.items)&&!compact)
 function lvShort(p){const m=/^p(\d)$/.exec(p.id);return m?'P'+m[1]:p.id==='p1-2027'?'P1':tx(p.title)}
 function lvSub(p){return p.id==='p1-2027'?t('newP1'):tx(p.title).replace(/^Primary\s*/,'')===tx(p.title)?tx(p.title):''}
 
-const NAV=[{id:'level',t:["My Child's Level",'孩子的年级'],drop:1},{id:'school-life',t:['School Information','学校信息']},{id:'learning',t:['Learning Resources','学习课业资源包']},{id:'support',t:['Parenting Support','家长资源']},{id:'latest',t:['Latest Updates','最新消息'],anchor:1},{id:'tech',t:['Help & Support','帮助与支援']}];
+const NAV=[{id:'level',t:["My Child's Level",'孩子的年级'],drop:1},{id:'school-life',t:['School Information','学校信息'],also:['services']},{id:'learning',t:['Learning Resources','学习课业资源包']},{id:'support',t:['Parenting Support','家长资源']},{id:'latest',t:['Latest Updates','最新消息'],anchor:1},{id:'tech',t:['Help & Support','帮助与支援'],also:['contact']}];
 let ddOpen=false;
 function lvGroups(){const L=levelPages(),g=ids=>ids.map(i=>L.find(p=>p.id===i)).filter(Boolean);return[{k:'lower',items:g(['p1','p2'])},{k:'middle',items:g(['p3','p4'])},{k:'upper',items:g(['p5','p6'])}].filter(x=>x.items.length)}
 function header(){
  const cur=(here().split('--')[0])||'';const cp=page(cur);const top=cp&&cp.parent?cp.parent:cur;
  return'<header class="top"><div class="wrap bar"><a class="brand" href="#" aria-label="'+esc(t('home'))+'"><img src="'+esc(asset('img/crest.png'))+'" alt="Red Swastika School crest"><span class="nm"><span class="cn"><span class="sw">卍</span>慈学校</span><span class="en">Red Swastika School</span><span class="pp">'+esc(t('portal'))+'</span></span></a>'
- +'<nav class="main'+(menuOpen?' open':'')+'" aria-label="Main"><ul>'+NAV.filter(n=>n.anchor||page(n.id)).map(n=>{const cur=(n.anchor?here()===n.id:top===n.id)?' aria-current="page"':'';const lab=esc(n.t[zh()?1:0]);
+ +'<nav class="main'+(menuOpen?' open':'')+'" aria-label="Main"><ul>'+NAV.filter(n=>n.anchor||page(n.id)).map(n=>{const cur=(n.anchor?here()===n.id:(top===n.id||(n.also||[]).includes(top)))?' aria-current="page"':'';const lab=esc(n.t[zh()?1:0]);
    if(!n.drop)return'<li><a href="#'+esc(n.id)+'"'+cur+'>'+lab+'</a></li>';
    return'<li class="dd'+(ddOpen?' open':'')+'"><a href="#'+esc(n.id)+'"'+cur+' aria-haspopup="true">'+lab+'</a><button class="ddb" type="button" data-dd aria-expanded="'+ddOpen+'" aria-label="'+esc(zh()?'显示年级':'Show levels')+'">'+icon('chev')+'</button><div class="ddm">'+lvGroups().map(g=>'<div class="ddc"><b>'+esc(t(g.k))+'</b>'+g.items.map(p=>'<a href="#'+esc(p.id)+'" style="'+pcs(p)+'">'+esc(tx(p.title))+'</a>').join('')+'</div>').join('')+'</div></li>'}).join('')+'</ul></nav>'
  +'<div class="tools"><div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="'+(!zh())+'">EN</button><button data-lang="zh" aria-pressed="'+zh()+'" lang="zh-Hans">中文</button></div>'
@@ -746,7 +754,7 @@ function homeView(){
  const ups=[...live(h.announcements,'expires'),...live(h.updates,'expires')];const ws=visible(h.whatsup);const f=ws[0];
  const IGH='https://www.instagram.com/redswastikaschool_official/';
  const wuThumb=w=>'<span class="th"'+ps(w.photo)+'>'+(photoUrl(w.photo)?'':'<img src="'+esc(asset('img/crest.png'))+'" alt="">')+'</span>';
- s+='<section class="blk duo2" id="latest"><div class="nwcol"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="list">'+(ups.length?ups.map(u=>A(u.link,'<span class="dot"></span><span><h3>'+esc(tx(u.title))+'</h3>'+(tx(u.detail)?'<p>'+esc(tx(u.detail))+'</p>':'')+'</span>','')).join(''):'<p class="it">'+esc(t('noUpdates'))+'</p>')+'</div>'+(()=>{const tl=secHref('school-life','term-letters');return tl?'<a class="nwmore" href="'+tl+'">'+icon('mail')+'<span>'+esc(zh()?'最新学校信函':'Recent school letters')+'</span>'+icon('arrow')+'</a>':''})()+'</div>'
+ s+='<section class="blk duo2" id="latest"><div class="nwcol"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="list">'+(ups.length?ups.map(u=>A(u.link,'<span class="dot"></span><span><h3>'+esc(tx(u.title))+'</h3>'+(tx(u.detail)?'<p>'+esc(tx(u.detail))+'</p>':'')+'</span>','')).join(''):'<p class="it">'+esc(t('noUpdates'))+'</p>')+'</div>'+(()=>{const sp=page('school-life'),ts=sp&&(sp.sections||[]).find(x=>x.id==='term-letters'),tl0=ts&&visible(ts.links||[])[0];const tl=tl0&&/^https:\/\//.test(tl0.url||'')?tl0.url:secHref('school-life','term-letters');return tl?'<a class="nwmore" href="'+esc(tl)+'"'+(/^https/.test(tl)?' target="_blank" rel="noopener"':'')+'>'+icon('mail')+'<span>'+esc(zh()?'最新学校信函':'Recent school letters')+'</span>'+icon('arrow')+'</a>':''})()+'</div>'
  +'<div class="wucol" id="whatsup"><div class="hd"><h2>'+esc(t('whatsup'))+'<span class="zh">'+esc(t2('whatsup'))+'</span></h2></div><div class="wu">'
  +(f?'<article class="feat"><div class="im"'+ps(f.photo)+'></div><div class="tx"><h3>'+esc(tx(f.caption))+'</h3><a href="'+esc(igOk(f.url)?f.url:IGH)+'" target="_blank" rel="noopener">'+esc(igOk(f.url)?t('viewIg'):t('follow'))+' →</a></div></article>':'<p class="it">'+esc(t('follow'))+'</p>')
  +(ws.length>1?'<div class="wul">'+ws.slice(1,4).map(w=>'<a class="wur" href="'+esc(igOk(w.url)?w.url:IGH)+'" target="_blank" rel="noopener">'+wuThumb(w)+'<span class="wt"><b>'+esc(tx(w.caption))+'</b><small>'+esc(t('viewIg'))+' →</small></span></a>').join('')+'</div>':'')
@@ -757,8 +765,8 @@ const igOk=u=>/^https:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?
 function tile(p,i){const im=p.thumb||p.photo;const ph=photoUrl(im);
  return'<a class="tile'+(ph?' ph':'')+'" href="#'+esc(p.id)+'"'+ps2(im,p)+'>'+(ph?'<span class="tph" aria-hidden="true"></span>':'')+'<span class="ic">'+duo(TILEICON[p.id]||'folder','tl')+'</span><span class="go">'+icon('arrow')+'</span>'+(ph?'':'<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2">'+(ICONS[p.icon]||'')+'</svg>')+'<h3>'+bi(p.title)+'</h3><p>'+esc(tx(p.summary))+'</p></a>'}
 
-function tagged(id){const o=[];for(const p of pages())if(p.id!==id)for(const s of visible(p.sections))for(const l of visible(s.links))if((l.levels||[]).includes(id))o.push(l);return o}
-function every(){const o=[];for(const p of pages())for(const s of visible(p.sections))for(const l of visible(s.links))if((l.levels||[]).includes('all'))o.push(l);return o}
+function tagged(id){const o=[];for(const p of pages())if(p.id!==id)for(const s of (p.sections||[]).filter(x=>!x.hidden||x.keepShared))for(const l of visible(s.links))if((l.levels||[]).includes(id))o.push(l);return o}
+function every(){const o=[];for(const p of pages())for(const s of (p.sections||[]).filter(x=>!x.hidden||x.keepShared))for(const l of visible(s.links))if((l.levels||[]).includes('all'))o.push(l);return o}
 function table(tb){if(!tb||!Array.isArray(tb.rows)||!tb.rows.length)return'';const hd=Array.isArray(tb.head)?tb.head:[];
  return'<div class="tbl" tabindex="0"><table>'+(tx(tb.caption)?'<caption>'+esc(tx(tb.caption))+'</caption>':'')+(hd.length?'<thead><tr>'+hd.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+tb.rows.map(r=>'<tr>'+(r||[]).map((c,i)=>i?'<td>'+escL(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 function rows(r){const v=(r||[]).filter(x=>tx(x.label)||x.value);return v.length?'<dl class="rows">'+v.map(x=>'<div><dt>'+esc(tx(x.label))+'</dt><dd>'+(/fax|传真/i.test(JSON.stringify(x.label||''))?esc(x.value):escL(x.value))+'</dd></div>').join('')+'</dl>':''}
