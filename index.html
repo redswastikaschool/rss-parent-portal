@@ -556,6 +556,19 @@ nav.main li.dd>a[aria-current=page]{background:transparent}
 .evd{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:var(--hc);color:#fff;line-height:1}
 .evd b{font-size:17px}.evd small{font-size:11px;font-weight:700;text-transform:uppercase;margin-top:2px}
 .cnone{margin:2px 6px 4px;font-size:14px;color:var(--mute)}
+
+/* step 8: level banners shown in full */
+.phead.lvfull{background:var(--pc);padding:0}
+.lvfull .lvimg{background:#fff;line-height:0}
+.lvfull .lvimg img{display:block;width:100%;max-width:1440px;height:auto;max-height:min(540px,46vw);object-fit:contain;margin:0 auto}
+.lvfull .wrap{padding-top:16px!important;padding-bottom:18px!important}
+.lvfull .pbox{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;max-width:none!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+.lvfull .crumb{flex:1 0 100%;margin:0}
+.lvfull h1{font-size:clamp(24px,2.6vw,32px)!important;display:flex;align-items:baseline;gap:12px;margin:0}
+.lvfull h1 .zh{display:inline;margin:0;font-size:.62em}
+.lvfull p{display:none}
+.lvfull .lvbar{margin-top:0!important}
+@media(max-width:700px){.lvfull .pbox{flex-direction:column;gap:10px}.lvfull .lvbar{justify-content:flex-start;max-width:100%}}
 </style>
 </head>
 <body>
@@ -808,7 +821,8 @@ function rows(r){const v=(r||[]).filter(x=>tx(x.label)||x.value);return v.length
 function links(l,compact){return l.length?'<div class="links">'+l.map(x=>link(x,compact)).join('')+'</div>':''}
 function pageView(p){
  const par=p.parent?page(p.parent):null;const ph=p.photo||(par&&par.photo)||'';const isLv=p.parent==='level'||p.id==='level';
- let s='<section class="phead'+(photoUrl(ph)?' ph':'')+'"'+ps2(ph,p)+'>'+(photoUrl(ph)?'':'<svg class="bgic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1">'+(ICONS[p.icon]||ICONS.doc)+'</svg>')+'<div class="wrap"><div class="pbox"><div class="crumb"><a href="#">'+esc(t('home'))+'</a>'+(par?' › <a href="#'+esc(par.id)+'">'+esc(tx(par.title))+'</a>':'')+'</div><h1>'+bi(p.title)+'</h1>'+(tx(p.summary)?'<p>'+esc(tx(p.summary))+'</p>':'')
+ const full=p.parent==='level'&&!!photoUrl(p.photo);
+ let s=(full?'<section class="phead lvfull" style="'+pcs(p)+'"><div class="lvimg"><img src="'+esc(photoUrl(p.photo))+'" alt="'+esc(tx(p.title))+' banner"></div>':'<section class="phead'+(photoUrl(ph)?' ph':'')+'"'+ps2(ph,p)+'>'+(photoUrl(ph)?'':'<svg class="bgic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1">'+(ICONS[p.icon]||ICONS.doc)+'</svg>'))+'<div class="wrap"><div class="pbox"><div class="crumb"><a href="#">'+esc(t('home'))+'</a>'+(par?' › <a href="#'+esc(par.id)+'">'+esc(tx(par.title))+'</a>':'')+'</div><h1>'+bi(p.title)+'</h1>'+(tx(p.summary)?'<p>'+esc(tx(p.summary))+'</p>':'')
  +(isLv?'<nav class="lvbar" aria-label="'+esc(t('levels'))+'">'+levelPages().map(l=>'<a href="#'+esc(l.id)+'" data-level="'+esc(l.id)+'"'+(l.id===p.id?' aria-current="true"':'')+'>'+esc(lvShort(l))+(l.id==='p1-2027'?' ’27':'')+'</a>').join('')+'</nav>':'')+'</div></div></section><main class="wrap">';
  const lvl=p.parent==='level',own=visible(p.sections),ids=new Set(own.map(x=>x.id)),into={};let tg=[],ev=[];
  if(lvl){const sort=(arr,out)=>arr.forEach(l=>{if(l.levelSec&&ids.has(l.levelSec))(into[l.levelSec]=into[l.levelSec]||[]).push(l);else out.push(l)});sort(tagged(p.id),tg);sort(every(),ev)}
