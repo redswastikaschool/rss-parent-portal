@@ -537,6 +537,25 @@ nav.main li.dd>a[aria-current=page]{background:transparent}
 .phead p{margin-left:auto;margin-right:auto}
 .phead .lvbar{justify-content:center}
 .phead .crumb{justify-content:center}
+
+/* step 7: Latest updates in three sub-categories */
+.list.cats{display:flex;flex-direction:column;padding:6px 0}
+.cat{padding:10px 18px 12px;border-bottom:1px solid var(--line)}
+.cat:last-child{border-bottom:0}
+.cath{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.cath h3{margin:0;font-size:16px;color:var(--hc);flex:1;line-height:1.25}
+.cath h3 span{margin-left:8px;font-size:13px;font-weight:700;opacity:.85}
+.cath .see{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--hc);text-decoration:none;white-space:nowrap}
+.cath .see svg{width:14px;height:14px}
+.list.cats .ci{display:flex;align-items:flex-start;gap:12px;padding:9px 6px;border-radius:10px;text-decoration:none;color:var(--ink);border-bottom:0}
+.list.cats a.ci:hover{background:var(--navysoft)}
+.list.cats .ci .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--hc);margin:7px 2px 0 4px}
+.ci .ct{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ci .ct b{font-size:15px;line-height:1.35;color:light-dark(var(--navy),#fff)}
+.ci .ct small{font-size:13.5px;color:var(--mute);line-height:1.4}
+.evd{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:var(--hc);color:#fff;line-height:1}
+.evd b{font-size:17px}.evd small{font-size:11px;font-weight:700;text-transform:uppercase;margin-top:2px}
+.cnone{margin:2px 6px 4px;font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -675,7 +694,7 @@ const LINKY=/([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})
 function escL(s){return esc(s).replace(LINKY,(m,em,ph)=>em?'<a class="ml" href="mailto:'+em+'">'+em+'</a>':'<a class="ml tel" href="tel:'+(/^\+65/.test(ph)?'':'+65')+ph.replace(/[\s-]/g,'')+'">'+ph+'</a>')}
 function body(v){const s=tx(v).trim();if(!s)return'';return s.split(/\n\s*\n/).map(b=>{const ls=b.split('\n');if(ls.every(l=>/^\s*-\s+/.test(l)))return'<ul>'+ls.map(l=>'<li>'+escL(l.replace(/^\s*-\s+/,''))+'</li>').join('')+'</ul>';return'<p>'+ls.map(escL).join('<br>')+'</p>'}).join('')}
 function A(url,inner,cls,extra){if(!safeUrl(url))return'<div class="'+cls+' it">'+inner+'</div>';return'<a class="'+cls+'" href="'+esc(url)+'"'+(url[0]==='#'?'':' target="_blank" rel="noopener"')+(extra||'')+'>'+inner+'</a>'}
-function fdate(d){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return'';return zh()?m[1]+'年'+(+m[2])+'月'+(+m[3])+'日':(+m[3])+' '+MON[+m[2]-1]+' '+m[1]}
+function fdate(d){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return'';return zh()?m[1]+'年'+(+m[2])+'月'+(+m[3])+'日':(+m[3])+' '+MON3[+m[2]-1]+' '+m[1]}
 const FT={pdf:['PDF','PDF'],video:['Video','视频'],image:['Image','图片'],doc:['Document','文件'],folder:['Folder','资料夹']};
 function fitem(i){const ok=/^https:\/\/[^\s"'<>]+$/.test(i.url||'');const k=FT[i.kind]?i.kind:'doc';const inner='<span class="fi '+k+'">'+icon(k==='doc'?'doc':k)+'</span><span class="fn">'+esc(i.name)+'<small>'+esc(FT[k][zh()?1:0])+'</small></span><span class="fd">'+esc(fdate(i.date))+'</span>';
  return'<li>'+(ok?'<a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+inner+'</a>':'<span class="fa">'+inner+'</span>')+'</li>'}
@@ -739,6 +758,22 @@ function qItem(it,i){let href='',ext=false;
  else{href=secHref(it.sec[0],it.sec[1])||(it.alt?secHref(it.alt[0],it.alt[1]):'');if(!href&&!it.only&&page(it.sec[0]))href='#'+it.sec[0]}
  if(!href)return'';const th=CYC[i%CYC.length];
  return'<a class="qc'+(it.big?' big':'')+'" style="--hc:'+hcol(th)+';--qb:'+(TXTC[th]||TXTC.red)[0]+'" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+duo(it.ic,'',th)+'<span class="qt"><b>'+esc(it.t[zh()?1:0])+'</b><small>'+esc(it.t[zh()?0:1])+'</small></span><span class="qa">'+icon(ext?'out':'arrow')+'</span></a>'}
+const CATS=[{k:'letters',t:['Recent School Letters','最新学校信函'],ic:'envelope',th:'sky',none:['No letters yet.','暂无信函。']},{k:'announce',t:['Important Announcements','重要通告'],ic:'clipboard',th:'red',none:['No announcements right now.','目前没有通告。']},{k:'events',t:['Upcoming Events','近期活动'],ic:'calendar',th:'green',none:['No upcoming events right now.','目前没有近期活动。']}];
+const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?(zh()?(+m[2])+'月'+(+m[3])+'日':(+m[3])+' '+MON[+m[2]-1]+' '+m[1]):''};
+function termFolder(){const sp=page('school-life'),ts=sp&&(sp.sections||[]).find(x=>x.id==='term-letters');return ts?visible(ts.links||[])[0]:null}
+function catGroups(h){const td=new Date().toISOString().slice(0,10);const ups=live(h.updates,'expires');
+ const g={letters:[],announce:[...live(h.announcements,'expires')],events:[]};
+ ups.forEach(u=>{const c=u.cat==='letters'||u.cat==='events'?u.cat:'announce';if(c==='events'&&u.date&&u.date<td)return;g[c].push(u)});
+ const tf=termFolder();
+ if(tf&&Array.isArray(tf.items))tf.items.filter(x=>x&&/^https:\/\//.test(x.url||'')).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,4).forEach(x=>{if(!g.letters.some(u=>u.link===x.url))g.letters.push({title:{en:x.name,zh:x.name},link:x.url,date:x.date,ext:1})});
+ g.events.sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9')));
+ const CL=h.catLinks||{};const seeAll={letters:CL.letters||(tf&&tf.url)||'',announce:CL.announce||'',events:CL.events||''};
+ return CATS.map(c=>{const its=g[c.k].slice(0,c.k==='letters'?4:5);const sa=seeAll[c.k];const ext=/^https?:/.test(sa);
+  return'<div class="cat '+c.k+'" style="--hc:'+hcol(c.th)+'"><div class="cath">'+duo(c.ic,'sm',c.th)+'<h3>'+esc(c.t[zh()?1:0])+'<span>'+esc(c.t[zh()?0:1])+'</span></h3>'+(sa?'<a class="see" href="'+esc(sa)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(zh()?'查看全部':'See all')+icon(ext?'out':'arrow')+'</a>':'')+'</div>'
+   +(its.length?its.map(u=>{const lk=u.link||'';const ex=/^https?:/.test(lk);const dt=c.k==='events'&&u.date?'<span class="evd"><b>'+esc(u.date.slice(8,10))+'</b><small>'+esc(MON3[+u.date.slice(5,7)-1]||'')+'</small></span>':'<span class="dot"></span>';
+     const inner=dt+'<span class="ct"><b>'+esc(tx(u.title))+'</b>'+(tx(u.detail)?'<small>'+esc(tx(u.detail))+'</small>':'')+(c.k==='letters'&&u.date?'<small>'+esc(fmtD(u.date))+'</small>':'')+'</span>';
+     return lk?'<a class="ci" href="'+esc(lk)+'"'+(ex?' target="_blank" rel="noopener"':'')+'>'+inner+'</a>':'<div class="ci">'+inner+'</div>'}).join(''):'<p class="cnone">'+esc(c.none[zh()?1:0])+'</p>')+'</div>'}).join('')}
 function homeView(){
  const h=C.home||{};const lv=levelPages();
  const OLDW='Everything for Red Swastika School parents, in one place.';const lead=h.welcome&&h.welcome.en&&h.welcome.en!==OLDW?tx(h.welcome):t('welcomeLead');
@@ -754,7 +789,7 @@ function homeView(){
  const ups=[...live(h.announcements,'expires'),...live(h.updates,'expires')];const ws=visible(h.whatsup);const f=ws[0];
  const IGH='https://www.instagram.com/redswastikaschool_official/';
  const wuThumb=w=>'<span class="th"'+ps(w.photo)+'>'+(photoUrl(w.photo)?'':'<img src="'+esc(asset('img/crest.png'))+'" alt="">')+'</span>';
- s+='<section class="blk duo2" id="latest"><div class="nwcol"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="list">'+(ups.length?ups.map(u=>A(u.link,'<span class="dot"></span><span><h3>'+esc(tx(u.title))+'</h3>'+(tx(u.detail)?'<p>'+esc(tx(u.detail))+'</p>':'')+'</span>','')).join(''):'<p class="it">'+esc(t('noUpdates'))+'</p>')+'</div>'+(()=>{const sp=page('school-life'),ts=sp&&(sp.sections||[]).find(x=>x.id==='term-letters'),tl0=ts&&visible(ts.links||[])[0];const tl=tl0&&/^https:\/\//.test(tl0.url||'')?tl0.url:secHref('school-life','term-letters');return tl?'<a class="nwmore" href="'+esc(tl)+'"'+(/^https/.test(tl)?' target="_blank" rel="noopener"':'')+'>'+icon('mail')+'<span>'+esc(zh()?'最新学校信函':'Recent school letters')+'</span>'+icon('arrow')+'</a>':''})()+'</div>'
+ s+='<section class="blk duo2" id="latest"><div class="nwcol"><div class="hd"><h2>'+esc(t('latest'))+'<span class="zh">'+esc(t2('latest'))+'</span></h2></div><div class="list cats">'+catGroups(h)+'</div></div>'
  +'<div class="wucol" id="whatsup"><div class="hd"><h2>'+esc(t('whatsup'))+'<span class="zh">'+esc(t2('whatsup'))+'</span></h2></div><div class="wu">'
  +(f?'<article class="feat"><div class="im"'+ps(f.photo)+'></div><div class="tx"><h3>'+esc(tx(f.caption))+'</h3><a href="'+esc(igOk(f.url)?f.url:IGH)+'" target="_blank" rel="noopener">'+esc(igOk(f.url)?t('viewIg'):t('follow'))+' →</a></div></article>':'<p class="it">'+esc(t('follow'))+'</p>')
  +(ws.length>1?'<div class="wul">'+ws.slice(1,4).map(w=>'<a class="wur" href="'+esc(igOk(w.url)?w.url:IGH)+'" target="_blank" rel="noopener">'+wuThumb(w)+'<span class="wt"><b>'+esc(tx(w.caption))+'</b><small>'+esc(t('viewIg'))+' →</small></span></a>').join('')+'</div>':'')
