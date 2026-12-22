@@ -133,8 +133,8 @@
    }
   ],
   "welcome": {
-   "en": "Everything for Red Swastika School parents, in one place.",
-   "zh": "卍慈学校家长所需的一切，尽在这里。"
+   "en": "Your one-stop resource for school information, updates and useful guides to support your child’s learning journey.",
+   "zh": "一站式获取学校资讯、最新消息和实用指南，陪伴孩子的学习旅程。"
   },
   "whatsup": [
    {
@@ -1764,166 +1764,6 @@
    "sections": [
     {
      "body": {
-      "en": "",
-      "zh": ""
-     },
-     "id": "handbook",
-     "links": [
-      {
-       "kind": "web",
-       "label": {
-        "en": "Student Handbook 2026",
-        "zh": "2026年学生手册"
-       },
-       "levels": [
-        "all"
-       ],
-       "url": "https://drive.google.com/drive/u/1/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW"
-      }
-     ],
-     "rows": [],
-     "sub": {
-      "en": "The 2026 Student Handbook",
-      "zh": "2026年学生手册"
-     },
-     "title": {
-      "en": "Student Handbook",
-      "zh": "学生手册"
-     }
-    },
-    {
-     "body": {
-      "en": "Letters the school sent through Parents Gateway, newest first.",
-      "zh": "学校通过家长通发出的通讯，最新的在前。"
-     },
-     "group": {
-      "en": "",
-      "zh": ""
-     },
-     "id": "term-letters",
-     "links": [
-      {
-       "kind": "web",
-       "label": {
-        "en": "All term letters",
-        "zh": "所有学期通讯"
-       },
-       "levels": [
-        "all"
-       ],
-       "url": "https://drive.google.com/drive/u/1/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW"
-      }
-     ],
-     "rows": [],
-     "sub": {
-      "en": "Letters sent each term",
-      "zh": "每学期发出的通讯"
-     },
-     "title": {
-      "en": "Term letters",
-      "zh": "学校通讯"
-     }
-    },
-    {
-     "body": {
-      "en": "On HBL days your child learns from home, mostly on the Student Learning Space (SLS). The overview lists the activities for each level.\n\nIf your child can't log in, see Accounts & Tech Help.",
-      "zh": "居家学习日，孩子在家学习，主要使用学生学习平台（SLS）。概览列出各年级的学习活动。\n\n如果孩子无法登录，请查看“账户与技术支持”。"
-     },
-     "id": "hbl",
-     "links": [
-      {
-       "kind": "doc",
-       "label": {
-        "en": "May 2026 HBL overview",
-        "zh": "2026年5月居家学习概览"
-       },
-       "url": "https://drive.google.com/open?id=1eCyVO8_DIIyL5jtzBhEextSgEo_zOatumsw2YJWOKUk"
-      },
-      {
-       "kind": "page",
-       "label": {
-        "en": "Accounts & Tech Help",
-        "zh": "账户与技术支持"
-       },
-       "url": "#tech"
-      }
-     ],
-     "rows": [],
-     "sub": {
-      "en": "What happens on home-based learning days",
-      "zh": "居家学习日的安排"
-     },
-     "title": {
-      "en": "Home-based learning (HBL)",
-      "zh": "居家学习"
-     }
-    },
-    {
-     "body": {
-      "en": "How much homework to expect and how the school sets it.",
-      "zh": "孩子每天的功课量和学校布置功课的原则。"
-     },
-     "id": "homework",
-     "links": [
-      {
-       "checked": "2026-12-02",
-       "items": [
-        {
-         "date": "2026-10-27",
-         "kind": "pdf",
-         "name": "Homework Guidelines",
-         "url": "https://drive.google.com/file/d/1tmFV3a5D21hA4_4JE4z3v1_avjsru_L1/view"
-        }
-       ],
-       "kind": "folder",
-       "label": {
-        "en": "Homework guidelines",
-        "zh": "功课指导原则"
-       },
-       "levels": [
-        "all"
-       ],
-       "url": "https://drive.google.com/drive/u/1/folders/1UUlDdl6SDGosLpeGMURQaVNpM0NnM7h4"
-      }
-     ],
-     "rows": [],
-     "sub": {
-      "en": "How much homework to expect",
-      "zh": "功课量与原则"
-     },
-     "title": {
-      "en": "Homework guidelines",
-      "zh": "功课时长与指导原则"
-     }
-    },
-    {
-     "body": {
-      "en": "What each canteen stall sells in 2026 (updated 2 January 2026).",
-      "zh": "2026年各食堂摊位的菜单（2026年1月2日更新）。"
-     },
-     "id": "canteen",
-     "links": [
-      {
-       "kind": "pdf",
-       "label": {
-        "en": "Canteen stall menus 2026",
-        "zh": "2026年食堂摊位菜单"
-       },
-       "url": "https://drive.google.com/file/d/13GNF1OjkXWY6oTXcaSVsLiGEUlAJXvn2/view"
-      }
-     ],
-     "rows": [],
-     "sub": {
-      "en": "What each stall sells",
-      "zh": "各摊位的菜单"
-     },
-     "title": {
-      "en": "Canteen menus",
-      "zh": "食堂菜单"
-     }
-    },
-    {
-     "body": {
       "en": "Each level's page also links its own list.",
       "zh": "各年级页面也有该年级的名单。"
      },
@@ -1986,8 +1826,8 @@
       "zh": "各年级班主任及科任老师"
      },
      "title": {
-      "en": "Form teachers and subject teachers",
-      "zh": "班主任及科任教师"
+      "en": "Who are my child's teachers?",
+      "zh": "孩子的老师是谁？"
      }
     },
     {
@@ -1995,32 +1835,201 @@
       "en": "",
       "zh": ""
      },
-     "group": {
-      "en": "",
-      "zh": ""
-     },
-     "id": "conference",
+     "id": "handbook",
      "links": [
       {
-       "checked": "2026-12-02",
-       "items": [],
-       "kind": "folder",
+       "kind": "web",
        "label": {
-        "en": "All parent conference slides",
-        "zh": "所有家长会简报"
+        "en": "Student Handbook 2026",
+        "zh": "2026年学生手册"
        },
-       "url": "https://drive.google.com/drive/u/1/folders/1OYmxXijI9Ybett8pxnVJoKx0sFFHZ-Fc"
+       "levels": [
+        "all"
+       ],
+       "url": "https://drive.google.com/drive/u/1/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW"
       }
      ],
      "rows": [],
      "sub": {
-      "en": "Slides from the 2026 parent conferences",
-      "zh": "2026年家长会简报"
+      "en": "The 2026 Student Handbook",
+      "zh": "2026年学生手册"
      },
      "title": {
-      "en": "Parent conference slides",
-      "zh": "家长会简报"
+      "en": "Student Handbook",
+      "zh": "学生手册"
      }
+    },
+    {
+     "id": "hours",
+     "title": {
+      "en": "School Hours",
+      "zh": "上课时间"
+     },
+     "sub": {
+      "en": "When the school day starts and ends",
+      "zh": "每日上课与放学时间"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [],
+     "hidden": true
+    },
+    {
+     "body": {
+      "en": "How much homework to expect and how the school sets it.",
+      "zh": "孩子每天的功课量和学校布置功课的原则。"
+     },
+     "id": "homework",
+     "links": [
+      {
+       "checked": "2026-12-02",
+       "items": [
+        {
+         "date": "2026-10-27",
+         "kind": "pdf",
+         "name": "Homework Guidelines",
+         "url": "https://drive.google.com/file/d/1tmFV3a5D21hA4_4JE4z3v1_avjsru_L1/view"
+        }
+       ],
+       "kind": "folder",
+       "label": {
+        "en": "Homework guidelines",
+        "zh": "功课指导原则"
+       },
+       "levels": [
+        "all"
+       ],
+       "url": "https://drive.google.com/drive/u/1/folders/1UUlDdl6SDGosLpeGMURQaVNpM0NnM7h4"
+      }
+     ],
+     "rows": [],
+     "sub": {
+      "en": "How much homework to expect",
+      "zh": "功课量与原则"
+     },
+     "title": {
+      "en": "Homework Guidelines",
+      "zh": "功课指导原则"
+     }
+    },
+    {
+     "body": {
+      "en": "What each canteen stall sells in 2026 (updated 2 January 2026).",
+      "zh": "2026年各食堂摊位的菜单（2026年1月2日更新）。"
+     },
+     "id": "canteen",
+     "links": [
+      {
+       "kind": "pdf",
+       "label": {
+        "en": "Canteen stall menus 2026",
+        "zh": "2026年食堂摊位菜单"
+       },
+       "url": "https://drive.google.com/file/d/13GNF1OjkXWY6oTXcaSVsLiGEUlAJXvn2/view"
+      }
+     ],
+     "rows": [],
+     "sub": {
+      "en": "What each stall sells",
+      "zh": "各摊位的菜单"
+     },
+     "title": {
+      "en": "Canteen Menus",
+      "zh": "食堂菜单"
+     }
+    },
+    {
+     "id": "services",
+     "title": {
+      "en": "School Services & Support",
+      "zh": "学校服务与支援"
+     },
+     "sub": {
+      "en": "Books, uniforms, school bus, student care, dental, insurance and financial help",
+      "zh": "课本、校服、校车、学生托管、牙科、保险和经济援助"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
+      {
+       "kind": "page",
+       "label": {
+        "en": "Booklists and bookshop",
+        "zh": "书单与书局"
+       },
+       "url": "#services--books"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Uniforms and name tags",
+        "zh": "校服及名牌"
+       },
+       "url": "#services--uniform"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "School bus",
+        "zh": "校车服务"
+       },
+       "url": "#services--bus"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Student care",
+        "zh": "学生托管中心"
+       },
+       "url": "#services--student-care"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "School dental service",
+        "zh": "学校牙科服务"
+       },
+       "url": "#services--dental"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Accident insurance",
+        "zh": "意外保险"
+       },
+       "url": "#services--insurance"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Edusave",
+        "zh": "教育储蓄"
+       },
+       "url": "#services--edusave"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "MOE Financial Assistance Scheme",
+        "zh": "教育部经济援助计划"
+       },
+       "url": "#services--fas"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "DigitalAccess@Home",
+        "zh": "DigitalAccess@Home 计划"
+       },
+       "url": "#services--digital"
+      }
+     ]
     },
     {
      "body": {
@@ -2071,12 +2080,192 @@
      ],
      "rows": [],
      "sub": {
-      "en": "Yearbooks and school magazines",
-      "zh": "年刊与校刊"
+      "en": "School magazines, yearbooks and the anniversary book",
+      "zh": "校刊、年刊与周年纪念刊"
      },
      "title": {
-      "en": "RSS Link, yearbook and 70th anniversary book",
-      "zh": "校刊、年刊与70周年纪念册"
+      "en": "RSS Link, Yearbook and Anniversary Book",
+      "zh": "校刊、年刊与周年纪念刊"
+     }
+    },
+    {
+     "body": {
+      "en": "Letters the school sent through Parents Gateway, newest first.",
+      "zh": "学校通过家长通发出的通讯，最新的在前。"
+     },
+     "group": {
+      "en": "",
+      "zh": ""
+     },
+     "id": "term-letters",
+     "links": [
+      {
+       "kind": "web",
+       "label": {
+        "en": "All term letters",
+        "zh": "所有学期通讯"
+       },
+       "levels": [
+        "all"
+       ],
+       "url": "https://drive.google.com/drive/u/1/folders/1otB1raIDDPe8Jke2t_n6T5q3tqGsmtQW"
+      }
+     ],
+     "rows": [],
+     "sub": {
+      "en": "Letters sent each term",
+      "zh": "每学期发出的通讯"
+     },
+     "title": {
+      "en": "Term letters",
+      "zh": "学校通讯"
+     },
+     "hidden": true,
+     "keepShared": true
+    },
+    {
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "group": {
+      "en": "",
+      "zh": ""
+     },
+     "id": "conference",
+     "links": [
+      {
+       "checked": "2026-12-02",
+       "items": [],
+       "kind": "folder",
+       "label": {
+        "en": "All parent conference slides",
+        "zh": "所有家长会简报"
+       },
+       "url": "https://drive.google.com/drive/u/1/folders/1OYmxXijI9Ybett8pxnVJoKx0sFFHZ-Fc"
+      }
+     ],
+     "rows": [],
+     "sub": {
+      "en": "Slides from the 2026 parent conferences",
+      "zh": "2026年家长会简报"
+     },
+     "title": {
+      "en": "Parent conference slides",
+      "zh": "家长会简报"
+     },
+     "hidden": true,
+     "keepShared": true
+    }
+   ],
+   "summary": {
+    "en": "Teachers, handbook, homework, canteen menus, school services and more.",
+    "zh": "老师、学生手册、功课、食堂菜单、学校服务等。"
+   },
+   "thumb": "img/tile-school.jpg",
+   "title": {
+    "en": "School Information",
+    "zh": "学校信息"
+   }
+  },
+  {
+   "id": "learning",
+   "parent": null,
+   "icon": "laptop",
+   "photo": "",
+   "thumb": "",
+   "collapse": true,
+   "title": {
+    "en": "Learning Resources",
+    "zh": "学习课业资源包"
+   },
+   "summary": {
+    "en": "Student Learning Space (SLS), home-based learning, the school library and Koobits.",
+    "zh": "学生学习平台（SLS）、居家学习、学校图书馆和 Koobits。"
+   },
+   "sections": [
+    {
+     "id": "sls",
+     "title": {
+      "en": "Student Learning Space (SLS)",
+      "zh": "学生学习平台（SLS）"
+     },
+     "sub": {
+      "en": "MOE’s online learning portal",
+      "zh": "教育部网上学习平台"
+     },
+     "body": {
+      "en": "SLS is MOE's online portal with lessons in the main subjects, from primary school to pre-university.",
+      "zh": "SLS 是教育部的网上学习平台，提供从小学到大学先修班各主要科目的课程。"
+     },
+     "rows": [],
+     "links": [
+      {
+       "kind": "web",
+       "label": {
+        "en": "Log in to SLS",
+        "zh": "登录 SLS"
+       },
+       "url": "https://vle.learning.moe.edu.sg/login"
+      },
+      {
+       "kind": "web",
+       "label": {
+        "en": "How to log in (video)",
+        "zh": "如何登录（视频）"
+       },
+       "url": "https://www.youtube.com/watch?v=Yhc_Jbos7w4"
+      },
+      {
+       "kind": "web",
+       "label": {
+        "en": "SLS student user guide",
+        "zh": "SLS 学生使用指南"
+       },
+       "url": "https://www.learning.moe.edu.sg/student-user-guide/index/"
+      },
+      {
+       "kind": "web",
+       "label": {
+        "en": "Reset the SLS password",
+        "zh": "重设 SLS 密码"
+       },
+       "url": "https://www.learning.moe.edu.sg/login-troubleshooting/authentication/reset-sls-password-student/"
+      }
+     ]
+    },
+    {
+     "body": {
+      "en": "On HBL days your child learns from home, mostly on the Student Learning Space (SLS). The overview lists the activities for each level.\n\nIf your child can't log in, see Help & Support.",
+      "zh": "居家学习日，孩子在家学习，主要使用学生学习平台（SLS）。概览列出各年级的学习活动。\n\n如果孩子无法登录，请查看“帮助与支援”。"
+     },
+     "id": "hbl",
+     "links": [
+      {
+       "kind": "doc",
+       "label": {
+        "en": "May 2026 HBL overview",
+        "zh": "2026年5月居家学习概览"
+       },
+       "url": "https://drive.google.com/open?id=1eCyVO8_DIIyL5jtzBhEextSgEo_zOatumsw2YJWOKUk"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Help & Support",
+        "zh": "帮助与支援"
+       },
+       "url": "#tech"
+      }
+     ],
+     "rows": [],
+     "sub": {
+      "en": "What happens on home-based learning days",
+      "zh": "居家学习日的安排"
+     },
+     "title": {
+      "en": "Home-based learning (HBL)",
+      "zh": "居家学习"
      }
     },
     {
@@ -2093,7 +2282,34 @@
         "zh": "学校图书馆目录"
        },
        "url": "http://schoolibrary.moe.edu.sg/redswastika"
-      },
+      }
+     ],
+     "rows": [],
+     "sub": {
+      "en": "The school library catalogue",
+      "zh": "学校图书馆目录"
+     },
+     "title": {
+      "en": "Library Resources",
+      "zh": "图书馆资源"
+     }
+    },
+    {
+     "id": "koobits",
+     "title": {
+      "en": "Koobits",
+      "zh": "Koobits"
+     },
+     "sub": {
+      "en": "Koobits website",
+      "zh": "Koobits 网站"
+     },
+     "body": {
+      "en": "",
+      "zh": ""
+     },
+     "rows": [],
+     "links": [
       {
        "kind": "web",
        "label": {
@@ -2102,27 +2318,9 @@
        },
        "url": "https://www.koobits.com/"
       }
-     ],
-     "rows": [],
-     "sub": {
-      "en": "Library catalogue and Koobits",
-      "zh": "图书馆目录与 Koobits"
-     },
-     "title": {
-      "en": "Library",
-      "zh": "图书馆"
-     }
+     ]
     }
-   ],
-   "summary": {
-    "en": "Handbook, term letters, home-based learning, homework and canteen menus.",
-    "zh": "学生手册、学期通讯、居家学习、功课和食堂菜单。"
-   },
-   "thumb": "img/tile-school.jpg",
-   "title": {
-    "en": "School Life",
-    "zh": "校园生活"
-   }
+   ]
   },
   {
    "collapse": true,
@@ -2710,8 +2908,8 @@
    },
    "thumb": "",
    "title": {
-    "en": "Services & Fees",
-    "zh": "服务与费用"
+    "en": "School Services & Support",
+    "zh": "学校服务与支援"
    }
   },
   {
@@ -2891,8 +3089,8 @@
    },
    "thumb": "img/tile-tech.jpg",
    "title": {
-    "en": "Tech Help",
-    "zh": "技术支持"
+    "en": "Help & Support",
+    "zh": "帮助与支援"
    }
   },
   {
@@ -3737,6 +3935,6 @@
    }
   }
  ],
- "version": 3,
- "publishedAt": 1796261557882
+ "version": 6,
+ "publishedAt": 1797913245867
 }
