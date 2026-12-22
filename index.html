@@ -560,7 +560,8 @@ nav.main li.dd>a[aria-current=page]{background:transparent}
 /* step 8: level banners shown in full */
 .phead.lvfull{background:var(--pc);padding:0}
 .lvfull .lvimg{background:#fff;line-height:0}
-.lvfull .lvimg img{display:block;width:100%;max-width:1440px;height:auto;max-height:min(540px,46vw);object-fit:contain;margin:0 auto}
+.lvfull .lvimg img{display:block;width:min(100%,1060px);height:auto;aspect-ratio:3.05/1;object-fit:cover;margin:0 auto}
+@media(max-width:700px){.lvfull .lvimg img{width:100%}}
 .lvfull .wrap{padding-top:16px!important;padding-bottom:18px!important}
 .lvfull .pbox{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;max-width:none!important;background:transparent!important;box-shadow:none!important;padding:0!important}
 .lvfull .crumb{flex:1 0 100%;margin:0}

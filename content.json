@@ -485,7 +485,7 @@
    "icon": "p1",
    "id": "p1",
    "parent": "level",
-   "photo": "img/upload-d5f614d97a605aaf3c168e90b7cb5cd1.jpg",
+   "photo": "img/upload-7d05d0550e3c3a4317aa00cec4b27c55.jpg",
    "sections": [
     {
      "body": {
@@ -679,7 +679,7 @@
    "icon": "p2",
    "id": "p2",
    "parent": "level",
-   "photo": "img/upload-d466289a565b2bddcaae74fa29d8a7c0.jpg",
+   "photo": "img/upload-fd4353eec5fb23644efccdf338474f99.jpg",
    "sections": [
     {
      "body": {
@@ -866,7 +866,7 @@
    "icon": "p3",
    "id": "p3",
    "parent": "level",
-   "photo": "img/upload-1c0cfadec6700729d9cb98fa790e92ec.jpg",
+   "photo": "img/upload-4174f5c751d8768edf0a3eb728dc908b.jpg",
    "sections": [
     {
      "body": {
@@ -1046,7 +1046,7 @@
    "icon": "p4",
    "id": "p4",
    "parent": "level",
-   "photo": "img/upload-bcc7d8f56b6ad6a0d658108fcd387b56.jpg",
+   "photo": "img/upload-221f229f8294fe01a81e61149a032f62.jpg",
    "sections": [
     {
      "body": {
@@ -1272,7 +1272,7 @@
    "icon": "p5",
    "id": "p5",
    "parent": "level",
-   "photo": "img/upload-b79fd73d5554bdbaf2ef61bf7fc8c824.jpg",
+   "photo": "img/upload-2ea97cf5353ef8b346d140b7f10db3cb.jpg",
    "sections": [
     {
      "body": {
@@ -1591,7 +1591,7 @@
    "icon": "p6",
    "id": "p6",
    "parent": "level",
-   "photo": "img/upload-4c6264a01df63cd16d54bdf956fc79cf.jpg",
+   "photo": "img/upload-2a1042a62a86bccf7ed40e61f88226f9.jpg",
    "sections": [
     {
      "body": {
@@ -4099,6 +4099,6 @@
    }
   }
  ],
- "version": 9,
- "publishedAt": 1797914453425
+ "version": 10,
+ "publishedAt": 1797915258281
 }
