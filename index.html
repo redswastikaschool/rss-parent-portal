@@ -329,6 +329,10 @@ footer p{margin:0 0 6px;font-size:14.5px}footer a{color:#fff;font-weight:600}
 
 
 /* step 1: solid vivid colours, clean banners, letterhead header */
+.brand .cn{color:light-dark(#003098,#a9bcff)!important;font-weight:700}
+.brand .cn .sw{color:light-dark(#f50000,#ff4d4d)}
+.brand .en{color:light-dark(#003098,#a9bcff)!important}
+.brand .pp{color:light-dark(#505880,#b6bce4)!important;font-weight:500}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{background:#fff;border-radius:10px;padding:3px 4px}}:root[data-theme=dark] .brand img{background:#fff;border-radius:10px;padding:3px 4px}
 .brand{padding-right:22px}
 .phead h1 .zh{color:inherit;opacity:.88}
@@ -541,7 +545,7 @@ function lvSub(p){return p.id==='p1-2027'?t('newP1'):tx(p.title).replace(/^Prima
 
 function header(){
  const cur=(here().split('--')[0])||'';const cp=page(cur);const top=cp&&cp.parent?cp.parent:cur;
- return'<header class="top"><div class="wrap bar"><a class="brand" href="#" aria-label="'+esc(t('home'))+'"><img src="'+esc(asset('img/crest.png'))+'" alt="Red Swastika School crest"><span class="nm"><span class="cn">卍慈学校</span><span class="en">Red Swastika School</span><span class="pp">'+esc(t('portal'))+'</span></span></a>'
+ return'<header class="top"><div class="wrap bar"><a class="brand" href="#" aria-label="'+esc(t('home'))+'"><img src="'+esc(asset('img/crest.png'))+'" alt="Red Swastika School crest"><span class="nm"><span class="cn"><span class="sw">卍</span>慈学校</span><span class="en">Red Swastika School</span><span class="pp">'+esc(t('portal'))+'</span></span></a>'
  +'<nav class="main'+(menuOpen?' open':'')+'" aria-label="Main"><ul>'+tops().map(p=>'<li><a href="#'+esc(p.id)+'"'+(top===p.id?' aria-current="page"':'')+'>'+esc(tx(p.title))+'</a></li>').join('')+'</ul></nav>'
  +'<div class="tools"><div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="'+(!zh())+'">EN</button><button data-lang="zh" aria-pressed="'+zh()+'" lang="zh-Hans">中文</button></div>'
  +'<button class="ib" id="searchBtn" aria-expanded="'+searchOpen+'" aria-label="'+esc(t('search'))+'">'+icon(searchOpen?'close':'search')+'</button>'
