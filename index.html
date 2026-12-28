@@ -671,10 +671,11 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:0;width:28px
 .hero{background:transparent!important}
 .hero .pano{position:relative!important;inset:auto!important;height:auto!important;aspect-ratio:4.5/1;width:calc(100% - 32px);max-width:1060px;margin:20px auto 0;border-radius:22px;background-position:center center!important;background-size:cover!important;box-shadow:0 1px 2px rgba(16,24,64,.05),0 14px 30px -18px rgba(16,24,64,.35)}
 .hero .hbody{padding:18px 0 6px!important;margin:0 auto!important;display:block!important}
-.hero .hcard{background:var(--card)!important;box-shadow:0 1px 2px rgba(16,24,64,.05),0 14px 30px -18px rgba(16,24,64,.35)!important;border:1px solid var(--line)!important;border-radius:22px!important;max-width:1060px!important;width:auto!important;margin:0 auto!important;padding:12px clamp(16px,3vw,32px) 13px!important;text-align:center}
-.hero .hcard h1{font-size:clamp(21px,2.3vw,29px);line-height:1.15}
-.hero .hcard h1 .zh{font-size:clamp(15px,1.4vw,18px);margin-top:3px}
-.hero .hcard .lead{font-size:clamp(13px,1vw,14.5px);margin-top:5px;line-height:1.45}
+.hero .hcard{background:var(--card)!important;box-shadow:0 1px 2px rgba(16,24,64,.05),0 14px 30px -18px rgba(16,24,64,.35)!important;border:1px solid var(--line)!important;border-radius:22px!important;max-width:1060px!important;width:auto!important;margin:0 auto!important;padding:9px clamp(14px,3vw,28px) 10px!important;text-align:center}
+.hero .hcard h1{font-size:clamp(20px,2vw,26px);line-height:1.12}
+.hero .hcard h1 .zh{font-size:clamp(14px,1.25vw,16px);margin-top:2px}
+.hero .hcard .lead{font-size:clamp(13px,.95vw,14px);margin-top:3px;line-height:1.4}
+@media(min-width:601px){.hero .hcard .lead{max-width:none!important;white-space:nowrap}}
 @media(max-width:600px){.hero .pano{width:calc(100% - 24px);margin-top:12px;border-radius:18px}.hero .hbody{padding:12px 0 4px!important}.hero .hcard{margin:0 12px!important;border-radius:18px!important;padding:14px 14px 16px!important}}
 
 /* step 16: shorter category banners (4.5:1) */
@@ -777,7 +778,7 @@ const KIND={video:['Video','视频'],folder:['Folder','资料夹'],pdf:['PDF','P
 const T={
  school:['Red Swastika School','卍慈学校'],portal:['Parent Portal · 家长专页','家长专页 · Parent Portal'],menu:['Menu','菜单'],search:['Search','搜索'],
  searchPh:['Search: booklist P4, bus fares, password…','搜索：四年级书单、校车车费、密码…'],home:['Home','主页'],
- hello:['Welcome to the RSS Parent Portal!','欢迎来到卍慈学校家长专页！'],helloZh:['欢迎来到卍慈学校家长专页！','Welcome to the RSS Parent Portal!'],welcomeLead:['Your one-stop resource for school information, updates and useful guides to support your child\'s learning journey.','一站式获取学校资讯、最新消息和实用指南，陪伴孩子的学习旅程。'],lower:['Lower Primary','低年级'],middle:['Middle Primary','中年级'],upper:['Upper Primary','高年级'],joinP1:['Joining Primary 1 next year?','明年升一年级？'],
+ hello:['Welcome to the RSS Parent Portal!','欢迎来到卍慈学校家长专页！'],helloZh:['欢迎来到卍慈学校家长专页！','Welcome to the RSS Parent Portal!'],welcomeLead:['Your one-stop guide to school information, updates and your child\u2019s learning.','一站式掌握学校资讯、最新消息与孩子的学习指南。'],lower:['Lower Primary','低年级'],middle:['Middle Primary','中年级'],upper:['Upper Primary','高年级'],joinP1:['Joining Primary 1 next year?','明年升一年级？'],
  pick:["My Child's Level",'孩子的年级'],yourChild:['Your child:','您的孩子：'],open:['Open','打开'],change:['Change','更改'],
  action:['Action needed','需要办理'],due:['Due','截止'],tasks:['I want to…','我想要…'],latest:['Latest updates','最新消息'],
  explore:['Find what you need','查找资料'],whatsup:["What's Up @ RSS",'校园动态'],follow:['Follow us on Instagram','在 Instagram 关注我们'],viewIg:['View on Instagram','在 Instagram 查看'],
