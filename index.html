@@ -709,6 +709,16 @@ nav.main a{padding:7px 11px!important;font-size:14px!important}}
 .phead.ph.ill .pbox p{font-size:12px!important;line-height:1.35;margin:3px 0 0!important}
 .phead.ph.ill .pbox .lvbar{margin-top:8px!important;gap:5px!important;display:flex;flex-wrap:nowrap;justify-content:center}
 .phead.ph.ill .pbox .lvbar a{flex:0 1 44px;min-width:0;min-height:30px!important;height:30px;padding:0 4px!important;font-size:12.5px!important;border-radius:8px!important;display:grid;place-items:center}}
+
+/* step 19: welcome card over the sky of the home banner */
+.hero{position:relative}
+.hero .pano{aspect-ratio:3.175/1!important}
+@media(min-width:601px){
+.hero .hbody{position:absolute!important;top:calc(20px + clamp(12px,2.2vw,30px));left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 80px));padding:0!important;z-index:2}
+.hero .hcard{background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 8px 24px rgba(15,23,42,.12)!important;padding:12px clamp(14px,2.4vw,26px) 13px!important}
+.hero{padding-bottom:6px}}
+@media(min-width:601px) and (max-width:900px){.hero .hcard .lead{white-space:normal!important}}
+@media(max-width:600px){.hero .pano{aspect-ratio:2.4/1!important;background-position:center bottom!important}}
 </style>
 </head>
 <body>
