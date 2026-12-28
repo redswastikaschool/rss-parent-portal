@@ -1941,7 +1941,7 @@
    "icon": "school",
    "id": "school-information",
    "parent": null,
-   "photo": "img/banner-school-v3.jpg",
+   "photo": "img/banner-school-v4.jpg",
    "sections": [
     {
      "body": {
@@ -2601,7 +2601,7 @@
    "icon": "bag",
    "id": "services",
    "parent": null,
-   "photo": "img/banner-school-v3.jpg",
+   "photo": "img/banner-school-v4.jpg",
    "sections": [
     {
      "body": {
