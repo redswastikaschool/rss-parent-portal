@@ -666,6 +666,12 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:0;width:28px
 .pvb:not(:disabled):hover{background:#2b49b0}
 .pvc{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
 .pdfv.slides:focus-visible{outline:3px solid #2b49b0;outline-offset:2px}
+
+/* step 15: hero variant 1 (card at the top, school photo below) */
+.hero .hbody{padding:0 0 clamp(150px,19vw,260px)!important;align-items:flex-start}
+.hero .hcard{border-radius:0 0 20px 20px;max-width:820px;width:100%;padding:24px clamp(20px,3vw,40px) 26px;margin-top:0}
+.hero .pano{background-position:center 72%!important}
+@media(max-width:600px){.hero .hbody{padding:0 0 150px!important}.hero .hcard{border-radius:0 0 16px 16px}}
 </style>
 </head>
 <body>
@@ -722,8 +728,8 @@ const SECICON={help:'headset',sls:'laptop',koobits:'book',exams:'calendar',teach
  books:'book',uniform:'shirt',bus:'bus','student-care':'care',dental:'tooth',insurance:'shield',edusave:'piggy',fas:'handcoin',digital:'wifi',
  helpline:'headset',glossary:'question',other:'link',setup:'form',reset:'key',questions:'question',faq:'question',join:'video',
  webinar:'video',forum:'people',ai:'ai',bullying:'shieldheart',wellbeing:'heart',who:'phone',school:'pin',about:'star'};
-const PAGEICON={'school-life/services':'bus','school-life/hours':'clock','school-life/teachers':'teacher','mims/about':'key','sls/about':'laptop','icon/about':'mail','office365/about':'doc','support/moe':'globe','level/about':'star'};
-const TILEICON={level:'backpack',learning:'library','school-life':'handbook',services:'bus',tech:'laptop',support:'heart',contact:'phone',mims:'key',sls:'laptop',icon:'mail',office365:'doc',teams:'video'};
+const PAGEICON={'school-information/services':'bus','school-information/hours':'clock','school-information/teachers':'teacher','mims/about':'key','sls/about':'laptop','icon/about':'mail','office365/about':'doc','support/moe':'globe','level/about':'star'};
+const TILEICON={level:'backpack',learning:'library','school-information':'handbook',services:'bus',helpandsupport:'laptop',support:'heart',contact:'phone',mims:'key',sls:'laptop',icon:'mail',office365:'doc',teams:'video'};
 const TASKICON={book:'book',shirt:'shirt',bus:'bus',key:'key',people:'teacher',phone:'phone',calendar:'calendar',money:'piggy',laptop:'laptop',doc:'doc',heart:'heart',school:'school',mail:'mail'};
 const THEMED={navy:['#8e9bff','#ff5a63'],red:['#ff505a','#8e9bff'],sky:['#4eb0ff','#ffc247'],purple:['#ab90ff','#ff7aa8'],teal:['#2fd6c1','#ffc247'],gold:['#ffc53f','#8e9bff'],pink:['#ff6d9d','#8e9bff'],green:['#52d47f','#ffc247'],orange:['#ff8a3d','#8e9bff']};
 function duo(name,cls,tk){const d=DUO[name]||DUO.folder;const k=THEME[tk]?tk:d[0];const th=THEME[k],dk=THEMED[k]||[th[0],th[1]];return'<span class="duo '+(cls||'')+'" style="--a:light-dark('+th[0]+','+dk[0]+');--b:light-dark('+th[1]+','+dk[1]+');--t:light-dark('+th[2]+',color-mix(in srgb,'+dk[0]+' 26%,#121842));--ad:'+dk[0]+';--al:'+th[0]+'" aria-hidden="true"><svg viewBox="0 0 48 48">'+d[1]+'</svg></span>'}
@@ -773,7 +779,10 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 let C=null,route='',staffUrl='',lang='en',kidsL=[],mode='live',previewing=false,q='',menuOpen=false,searchOpen=false;
 try{lang=localStorage.getItem('rss-lang')||'en';localStorage.removeItem('rss-kids');localStorage.removeItem('rss-level')}catch(e){kidsL=[]}
 const zh=()=>lang==='zh';
-const here=()=>mode==='export'?route:location.hash.slice(1);
+const HASHALIAS={'school-life':'school-information','tech':'helpandsupport'};
+function unalias(h){if(HASHALIAS[h])return HASHALIAS[h];const m=/^(school-life|tech)--(.+)$/.exec(h);return m?HASHALIAS[m[1]]+'--'+m[2]:h}
+(function(){const h=location.hash.slice(1),u=unalias(h);if(u!==h&&mode!=='export')history.replaceState(null,'','#'+u)})();
+const here=()=>mode==='export'?route:unalias(location.hash.slice(1));
 const t=k=>(T[k]||[k,k])[zh()?1:0];
 const t2=k=>(T[k]||[k,k])[zh()?0:1];
 const tx=v=>{if(!v)return'';if(typeof v==='string')return v;return zh()?(v.zh||v.en||''):(v.en||v.zh||'')};
@@ -782,7 +791,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const safeUrl=u=>typeof u==='string'&&(/^https?:\/\/[^\s"'<>]+$/i.test(u)||/^#[a-z0-9-]+$/i.test(u));
 const asset=p=>(window.PORTAL_ASSETS&&window.PORTAL_ASSETS[p])||p;
 const photoUrl=p=>{if(typeof p!=='string'||!p)return'';if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p))return p;if(/^img\/[a-z0-9-]+\.(jpg|png|webp)$/.test(p))return asset(p);if(/^[A-Za-z0-9_-]+$/.test(p))return'/_blob/'+p;return''};
-const PCOL={level:['#1d4ed8','#fff'],'p1-2027':['#dc2626','#fff'],p1:['#16a34a','#fff'],p2:['#0d9488','#fff'],p3:['#2563eb','#fff'],p4:['#9333ea','#fff'],p5:['#ea580c','#fff'],p6:['#db2777','#fff'],'school-life':['#15803d','#fff'],learning:['#c2410c','#fff'],services:['#f5b700','#1b2463'],tech:['#0e7490','#fff'],support:['#db2777','#fff'],contact:['#7c3aed','#fff']};
+const PCOL={level:['#1d4ed8','#fff'],'p1-2027':['#dc2626','#fff'],p1:['#16a34a','#fff'],p2:['#0d9488','#fff'],p3:['#2563eb','#fff'],p4:['#9333ea','#fff'],p5:['#ea580c','#fff'],p6:['#db2777','#fff'],'school-information':['#15803d','#fff'],learning:['#c2410c','#fff'],services:['#f5b700','#1b2463'],helpandsupport:['#0e7490','#fff'],support:['#db2777','#fff'],contact:['#7c3aed','#fff']};
 const TXTC={green:['#15803d','#52d47f'],gold:['#b45309','#ffc53f'],sky:['#0369a1','#4eb0ff'],purple:['#6d28d9','#ab90ff'],pink:['#be185d','#ff6d9d'],teal:['#0f766e','#2fd6c1'],orange:['#c2410c','#ff8a3d'],red:['#d6252c','#ff505a']};
 const hcol=k=>{const c=TXTC[k]||TXTC.red;return'light-dark('+c[0]+','+c[1]+')'};
 const BRT={green:['#16a34a','#fff'],gold:['#fbbf24','#1b2463'],sky:['#0284c7','#fff'],purple:['#7c3aed','#fff'],pink:['#db2777','#fff'],teal:['#0d9488','#fff'],orange:['#ea580c','#fff'],red:['#dc2626','#fff']};
@@ -819,7 +828,7 @@ function link(l,compact){if(l.kind==='folder'&&Array.isArray(l.items)&&!compact)
 function lvShort(p){const m=/^p(\d)$/.exec(p.id);return m?'P'+m[1]:p.id==='p1-2027'?'P1':tx(p.title)}
 function lvSub(p){return p.id==='p1-2027'?t('newP1'):tx(p.title).replace(/^Primary\s*/,'')===tx(p.title)?tx(p.title):''}
 
-const NAV=[{id:'level',t:["My Child's Level",'孩子的年级'],drop:1},{id:'school-life',t:['School Information','学校信息'],also:['services']},{id:'learning',t:['Learning Resources','学习课业资源包']},{id:'support',t:['Parenting Support','家长资源']},{id:'tech',t:['Help & Support','帮助与支援'],also:['contact']}];
+const NAV=[{id:'level',t:["My Child's Level",'孩子的年级'],drop:1},{id:'school-information',t:['School Information','学校信息'],also:['services']},{id:'learning',t:['Learning Resources','学习课业资源包']},{id:'support',t:['Parenting Support','家长资源']},{id:'helpandsupport',t:['Help & Support','帮助与支援'],also:['contact']}];
 let ddOpen=false;
 function lvGroups(){const L=levelPages(),g=ids=>ids.map(i=>L.find(p=>p.id===i)).filter(Boolean);return[{k:'lower',items:g(['p1','p2'])},{k:'middle',items:g(['p3','p4'])},{k:'upper',items:g(['p5','p6'])}].filter(x=>x.items.length)}
 function header(){
@@ -840,16 +849,16 @@ function footer(){
 
 const HOMEGROUPS=[
  {k:'info',t:['School Information','学校信息'],items:[
-  {t:["Who are my child's teachers?",'孩子的老师是谁？'],ic:'teacher',sec:['school-life','teachers'],big:1},
-  {t:['Student Handbook','学生手册'],ic:'handbook',sec:['school-life','handbook']},
-  {t:['School Hours','上课时间'],ic:'clock',sec:['school-life','hours'],only:1},
-  {t:['Homework Guidelines','功课指导原则'],ic:'pencil',sec:['school-life','homework']},
-  {t:['Canteen Menus','食堂菜单'],ic:'bowl',sec:['school-life','canteen']},
-  {t:['School Services & Support','学校服务与支援'],ic:'bus',page:'services'},
-  {t:['RSS Link, Yearbook and Anniversary Book','校刊、年刊与周年纪念刊'],ic:'camera',sec:['school-life','rss-link']}]},
+  {t:["Who are my child's teachers?",'孩子的老师是谁？'],ic:'teacher',sec:['school-information','teachers'],big:1},
+  {t:['Student Handbook','学生手册'],ic:'handbook',sec:['school-information','handbook']},
+  {t:['School Hours','上课时间'],ic:'clock',sec:['school-information','hours'],only:1},
+  {t:['Homework Guidelines','功课指导原则'],ic:'pencil',sec:['school-information','homework']},
+  {t:['Canteen Menus','食堂菜单'],ic:'bowl',sec:['school-information','canteen']},
+  {t:['School Services & Support','学校服务与支援'],ic:'bus',sec:['school-information','services']},
+  {t:['RSS Link, Yearbook and Anniversary Book','校刊、年刊与周年纪念刊'],ic:'camera',sec:['school-information','rss-link']}]},
  {k:'learn',t:['Learning Resources','学习课业资源包'],items:[
   {t:['Student Learning Space (SLS)','学生学习平台（SLS）'],ic:'laptop',ext:{find:/vle\.learning\.moe\.edu\.sg/,url:'https://vle.learning.moe.edu.sg/login'}},
-  {t:['Home-based Learning','居家学习'],ic:'hbl',sec:['learning','hbl'],alt:['school-life','hbl']},
+  {t:['Home-based Learning','居家学习'],ic:'hbl',sec:['learning','hbl'],alt:['school-information','hbl']},
   {t:['Library Resources','图书馆资源'],ic:'library',ext:{find:/schoolibrary\.moe\.edu\.sg/,url:'http://schoolibrary.moe.edu.sg/redswastika'}},
   {t:['Koobits','Koobits'],ic:'book',ext:{find:/koobits\.com/,url:'https://www.koobits.com/'}}]},
  {k:'parent',t:['Parenting Support','家长资源'],items:[
@@ -859,7 +868,7 @@ const HOMEGROUPS=[
   {t:['Parent Resources for Addressing Bullying','校园反霸凌家长资源包'],ic:'shieldheart',sec:['support','bullying']},
   {t:['Enhance Student Well-being Resources','促进学生身心健康家长资源'],ic:'heart',sec:['support','wellbeing']}]},
  {k:'help',t:['Help & Support','帮助与支援'],items:[
-  {t:['Tech Help','技术支持'],ic:'headset',page:'tech'},
+  {t:['Tech Help','技术支持'],ic:'headset',page:'helpandsupport'},
   {t:['Contact Us','联系我们'],ic:'phone',page:'contact'}]}];
 function findUrl(re){for(const p of pages())for(const s of visible(p.sections||[]))for(const l of visible(s.links||[]))if(re.test(l.url||''))return l.url;return''}
 function secHref(pi,si){const p=page(pi);if(!p)return'';const s=visible(p.sections||[]).find(x=>x.id===si);return s?'#'+pi+'--'+si:''}
@@ -872,7 +881,7 @@ function qItem(it,i){let href='',ext=false;
 const CATS=[{k:'letters',t:['Recent School Letters','最新学校信函'],ic:'envelope',th:'sky',none:['No letters yet.','暂无信函。']},{k:'announce',t:['Important Announcements','重要通告'],ic:'clipboard',th:'red',none:['No announcements right now.','目前没有通告。']},{k:'events',t:['Upcoming Events','近期活动'],ic:'calendar',th:'green',none:['No upcoming events right now.','目前没有近期活动。']}];
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?(zh()?(+m[2])+'月'+(+m[3])+'日':(+m[3])+' '+MON[+m[2]-1]+' '+m[1]):''};
-function termFolder(){const sp=page('school-life'),ts=sp&&(sp.sections||[]).find(x=>x.id==='term-letters');return ts?visible(ts.links||[])[0]:null}
+function termFolder(){const sp=page('school-information'),ts=sp&&(sp.sections||[]).find(x=>x.id==='term-letters');return ts?visible(ts.links||[])[0]:null}
 function catGroups(h){const td=new Date().toISOString().slice(0,10);const ups=live(h.updates,'expires');
  const g={letters:[],announce:[...live(h.announcements,'expires')],events:[]};
  ups.forEach(u=>{const c=u.cat==='letters'||u.cat==='events'?u.cat:'announce';if(c==='events'&&u.date&&u.date<td)return;g[c].push(u)});
@@ -981,7 +990,7 @@ document.addEventListener('click',e=>{
   if(href===location.hash||(href==='#'&&!location.hash)){e.preventDefault();render()}}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;doSearch()}});
-window.addEventListener('hashchange',()=>{searchOpen=false;menuOpen=false;ddOpen=false;q='';render()});
+window.addEventListener('hashchange',()=>{{const h=location.hash.slice(1),u=unalias(h);if(u!==h)history.replaceState(null,'','#'+u)}searchOpen=false;menuOpen=false;ddOpen=false;q='';render()});
 window.Portal={icons:Object.keys(DUO),duo,secIcon,tileIcon:id=>TILEICON[id]||'doc',taskIcon:k=>TASKICON[k]||'star',boot(o){C=o.content;mode=o.mode||'live';staffUrl=/^https:\/\/claude\.ai\//.test(o.staffUrl||'')?o.staffUrl:'';if(mode==='export'){try{route=decodeURIComponent(location.hash.slice(1))}catch(e){route=''}}render()},setContent(c,o){C=c;previewing=!!(o&&o.preview);render()},get content(){return C},render};
 }
 </script>

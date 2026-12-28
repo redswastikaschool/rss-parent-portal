@@ -62,7 +62,7 @@
      "en": "Find my child's teachers",
      "zh": "找孩子的老师"
     },
-    "link": "#school-life--teachers"
+    "link": "#school-information--teachers"
    },
    {
     "icon": "phone",
@@ -646,7 +646,7 @@
         "en": "Help & Support",
         "zh": "帮助与支援"
        },
-       "url": "#tech"
+       "url": "#helpandsupport"
       },
       {
        "kind": "page",
@@ -833,7 +833,7 @@
         "en": "Help & Support",
         "zh": "帮助与支援"
        },
-       "url": "#tech"
+       "url": "#helpandsupport"
       },
       {
        "kind": "page",
@@ -1013,7 +1013,7 @@
         "en": "Help & Support",
         "zh": "帮助与支援"
        },
-       "url": "#tech"
+       "url": "#helpandsupport"
       },
       {
        "kind": "page",
@@ -1239,7 +1239,7 @@
         "en": "Help & Support",
         "zh": "帮助与支援"
        },
-       "url": "#tech"
+       "url": "#helpandsupport"
       },
       {
        "kind": "page",
@@ -1558,7 +1558,7 @@
         "en": "Help & Support",
         "zh": "帮助与支援"
        },
-       "url": "#tech"
+       "url": "#helpandsupport"
       },
       {
        "kind": "page",
@@ -1908,7 +1908,7 @@
         "en": "Help & Support",
         "zh": "帮助与支援"
        },
-       "url": "#tech"
+       "url": "#helpandsupport"
       },
       {
        "kind": "page",
@@ -1939,7 +1939,7 @@
   {
    "collapse": true,
    "icon": "school",
-   "id": "school-life",
+   "id": "school-information",
    "parent": null,
    "photo": "img/banner-school.jpg",
    "sections": [
@@ -2042,20 +2042,100 @@
     },
     {
      "body": {
-      "en": "",
-      "zh": ""
+      "en": "School starts at 7.30am for all students and closes at 5.30pm.\n\n- Absent? Tell the General Office or email the form teacher on the day. On return, bring a medical certificate or a letter from a parent. A medical certificate is needed for a missed assessment. Please take holidays during the school holidays.\n- Leaving early? Pick your child up from the General Office.\n- Changing how your child goes home? Please avoid it unless necessary, and tell the form teacher and the bus operator (if any).",
+      "zh": "所有学生早上 7.30 开始上课，学校下午 5.30 关闭。\n\n- 缺席：请于当天通知学校办公室或电邮级任老师。返校时，请带上医生证明或家长信。缺考须提交医生证明。请在学校假期安排出游。\n- 提早离校：请到学校办公室接孩子。\n- 更改放学接送安排：如非必要，请勿更改，并请通知级任老师及校车业者（如适用）。"
      },
-     "hidden": true,
      "id": "hours",
-     "links": [],
-     "rows": [],
+     "links": [
+      {
+       "kind": "web",
+       "label": {
+        "en": "School hours and procedures (school website)",
+        "zh": "上课时间与学校规定（学校网站）"
+       },
+       "url": "https://www.redswastika.moe.edu.sg/for-parents/school-hours-and-school-procedures/"
+      }
+     ],
+     "rows": [
+      {
+       "label": {
+        "en": "Lunch for students staying after school",
+        "zh": "放学后留校学生午餐"
+       },
+       "value": "1.30–2.00pm"
+      },
+      {
+       "label": {
+        "en": "General Office (school term)",
+        "zh": "学校办公室（学期）"
+       },
+       "value": "Mon–Fri 6.30am–5.30pm"
+      },
+      {
+       "label": {
+        "en": "General Office (school holidays)",
+        "zh": "学校办公室（学校假期）"
+       },
+       "value": "Mon–Fri 7.30am–5.00pm · Closed on weekends and public holidays"
+      }
+     ],
      "sub": {
-      "en": "When the school day starts and ends",
-      "zh": "每日上课与放学时间"
+      "en": "Start and end of the school day, recess and office hours",
+      "zh": "上课、放学、小息与办公室时间"
      },
      "title": {
       "en": "School Hours",
       "zh": "上课时间"
+     },
+     "table": {
+      "caption": {
+       "en": "Recess, meal break and dismissal times",
+       "zh": "小息、用餐时间与放学时间"
+      },
+      "head": [
+       "Level 年级",
+       "Recess 小息",
+       "Meal break 用餐",
+       "Dismissal 放学"
+      ],
+      "rows": [
+       [
+        "P1",
+        "8.30–9.00am",
+        "11.25–11.35am",
+        "1.25pm"
+       ],
+       [
+        "P2",
+        "9.00–9.30am",
+        "11.25–11.35am",
+        "1.25pm"
+       ],
+       [
+        "P3",
+        "9.30–10.00am",
+        "12.25–12.35pm",
+        "1.30pm"
+       ],
+       [
+        "P4",
+        "10.00–10.30am",
+        "12.25–12.35pm",
+        "1.30pm"
+       ],
+       [
+        "P5",
+        "10.30–11.00am",
+        "8.55–9.05am",
+        "1.30pm"
+       ],
+       [
+        "P6",
+        "11.00–11.30am",
+        "8.55–9.05am",
+        "1.30pm"
+       ]
+      ]
      }
     },
     {
@@ -2440,7 +2520,7 @@
         "en": "Help & Support",
         "zh": "帮助与支援"
        },
-       "url": "#tech"
+       "url": "#helpandsupport"
       }
      ],
      "rows": [],
@@ -3108,7 +3188,7 @@
   },
   {
    "icon": "tech",
-   "id": "tech",
+   "id": "helpandsupport",
    "parent": null,
    "photo": "img/banner-help.jpg",
    "sections": [
@@ -3166,15 +3246,11 @@
      }
     },
     {
-     "id": "sls-help",
-     "title": {
-      "en": "Help with SLS",
-      "zh": "SLS 使用协助"
-     },
      "body": {
       "en": "1. Contact the school helpline: fill in the form, or call or email the school.\n2. Check MOE's SLS help pages for students.\n3. Contact the SLS Helpdesk.",
       "zh": "1. 联络学校支援热线：填写表格，或致电、发电邮给学校。\n2. 查看教育部为学生提供的 SLS 帮助网页。\n3. 联络 SLS 服务台。"
      },
+     "id": "sls-help",
      "links": [
       {
        "kind": "form",
@@ -3216,7 +3292,11 @@
        },
        "value": "School days Mon–Fri 4pm–9pm · School holidays Mon–Fri 9am–9pm · Sat 9am–3pm · Closed Sun and public holidays"
       }
-     ]
+     ],
+     "title": {
+      "en": "Help with SLS",
+      "zh": "SLS 使用协助"
+     }
     },
     {
      "body": {
@@ -3339,7 +3419,7 @@
   {
    "icon": "key",
    "id": "mims",
-   "parent": "tech",
+   "parent": "helpandsupport",
    "photo": "",
    "sections": [
     {
@@ -3371,13 +3451,12 @@
        "url": "https://mims.moe.gov.sg"
       },
       {
+       "embed": true,
        "kind": "pdf",
        "label": {
         "en": "Guide: Setting up security questions, answers and MIMS password",
         "zh": "指南：设置安全问题、答案和 MIMS 密码"
        },
-       "url": "https://drive.google.com/file/d/1rLjKZrwIN2zGUt5cqGPe73cdhZHrJxqJ/view",
-       "embed": true,
        "pages": [
         "img/guides/mims-setup-01.jpg",
         "img/guides/mims-setup-02.jpg",
@@ -3391,7 +3470,8 @@
         "img/guides/mims-setup-10.jpg",
         "img/guides/mims-setup-11.jpg"
        ],
-       "ratio": "4/3"
+       "ratio": "4/3",
+       "url": "https://drive.google.com/file/d/1rLjKZrwIN2zGUt5cqGPe73cdhZHrJxqJ/view"
       }
      ],
      "rows": [],
@@ -3416,13 +3496,12 @@
        "url": "https://mims.moe.gov.sg/sspr"
       },
       {
+       "embed": true,
        "kind": "pdf",
        "label": {
         "en": "Guide: Resetting the password with SSPR",
         "zh": "指南：用 SSPR 重设密码"
        },
-       "url": "https://drive.google.com/file/d/1K8O7AooMtfKumvsQqWDRUyGT8wbeBRHZ/view",
-       "embed": true,
        "pages": [
         "img/guides/mims-reset-1.jpg",
         "img/guides/mims-reset-2.jpg",
@@ -3432,7 +3511,8 @@
         "img/guides/mims-reset-6.jpg",
         "img/guides/mims-reset-7.jpg"
        ],
-       "ratio": "4/3"
+       "ratio": "4/3",
+       "url": "https://drive.google.com/file/d/1K8O7AooMtfKumvsQqWDRUyGT8wbeBRHZ/view"
       }
      ],
      "rows": [],
@@ -3457,13 +3537,12 @@
        "url": "https://portal.mims.moe.gov.sg/sspr"
       },
       {
+       "embed": true,
        "kind": "pdf",
        "label": {
         "en": "Guide: Resetting security questions and answers",
         "zh": "指南：重设安全问题与答案"
        },
-       "url": "https://drive.google.com/file/d/1Kcu41IdkfmYpXqcIyUfnm0DcEeAw1B4F/view",
-       "embed": true,
        "pages": [
         "img/guides/mims-questions-01.jpg",
         "img/guides/mims-questions-02.jpg",
@@ -3476,7 +3555,8 @@
         "img/guides/mims-questions-09.jpg",
         "img/guides/mims-questions-10.jpg"
        ],
-       "ratio": "4/3"
+       "ratio": "4/3",
+       "url": "https://drive.google.com/file/d/1Kcu41IdkfmYpXqcIyUfnm0DcEeAw1B4F/view"
       },
       {
        "kind": "form",
@@ -3508,7 +3588,7 @@
    "hidden": true,
    "icon": "laptop",
    "id": "sls",
-   "parent": "tech",
+   "parent": "helpandsupport",
    "photo": "",
    "sections": [
     {
@@ -3571,7 +3651,7 @@
   {
    "icon": "mail",
    "id": "icon",
-   "parent": "tech",
+   "parent": "helpandsupport",
    "photo": "",
    "sections": [
     {
@@ -3588,24 +3668,19 @@
      }
     },
     {
-     "id": "login",
-     "title": {
-      "en": "Log in to Student iCON",
-      "zh": "登录 Student iCON"
-     },
      "body": {
       "en": "Your child signs in with their MIMS account. The school's guide shows each step. If the password doesn't work, reset it with the MIMS Self-Service Password Reset.",
       "zh": "孩子用 MIMS 账户登录。学校的指南列出每个步骤。如密码无效，请用 MIMS 自助重设密码服务重设。"
      },
+     "id": "login",
      "links": [
       {
+       "embed": true,
        "kind": "pdf",
        "label": {
         "en": "Guide: Logging in to Student iCON",
         "zh": "指南：登录 Student iCON"
        },
-       "url": "https://drive.google.com/file/d/1Hn-QWIGu_zRzVDF-4ex20BkbQMTLwHoC/view",
-       "embed": true,
        "pages": [
         "img/guides/icon-login-1.jpg",
         "img/guides/icon-login-2.jpg",
@@ -3615,7 +3690,8 @@
         "img/guides/icon-login-6.jpg",
         "img/guides/icon-login-7.jpg"
        ],
-       "ratio": "16/9"
+       "ratio": "16/9",
+       "url": "https://drive.google.com/file/d/1Hn-QWIGu_zRzVDF-4ex20BkbQMTLwHoC/view"
       },
       {
        "kind": "web",
@@ -3642,7 +3718,11 @@
        "url": "https://go.gov.sg/rss-schoolhelpline"
       }
      ],
-     "rows": []
+     "rows": [],
+     "title": {
+      "en": "Log in to Student iCON",
+      "zh": "登录 Student iCON"
+     }
     }
    ],
    "summary": {
@@ -3658,7 +3738,7 @@
   {
    "icon": "doc",
    "id": "office365",
-   "parent": "tech",
+   "parent": "helpandsupport",
    "photo": "",
    "sections": [
     {
@@ -3734,28 +3814,23 @@
   {
    "icon": "video",
    "id": "teams",
-   "parent": "tech",
+   "parent": "helpandsupport",
    "photo": "",
    "sections": [
     {
-     "id": "guide",
-     "title": {
-      "en": "Guide for parents",
-      "zh": "家长指南"
-     },
      "body": {
       "en": "The school's step-by-step guide to joining and using MS Teams meetings.",
       "zh": "学校编写的 MS Teams 会议加入与使用分步指南。"
      },
+     "id": "guide",
      "links": [
       {
+       "embed": true,
        "kind": "pdf",
        "label": {
         "en": "A guide to MS Teams (for parents)",
         "zh": "MS Teams 使用指南（家长版）"
        },
-       "url": "https://drive.google.com/file/d/135x5YvLNi5CAiq2p3RjPCFYBd6W2I4B0/view",
-       "embed": true,
        "pages": [
         "img/guides/teams-parents-01.jpg",
         "img/guides/teams-parents-02.jpg",
@@ -3775,10 +3850,15 @@
         "img/guides/teams-parents-16.jpg",
         "img/guides/teams-parents-17.jpg"
        ],
-       "ratio": "16/9"
+       "ratio": "16/9",
+       "url": "https://drive.google.com/file/d/135x5YvLNi5CAiq2p3RjPCFYBd6W2I4B0/view"
       }
      ],
-     "rows": []
+     "rows": [],
+     "title": {
+      "en": "Guide for parents",
+      "zh": "家长指南"
+     }
     },
     {
      "body": {
@@ -3803,15 +3883,11 @@
      }
     },
     {
-     "id": "app",
-     "title": {
-      "en": "Install the Teams app",
-      "zh": "安装 Teams 应用程序"
-     },
      "body": {
       "en": "- On a computer: download Teams from Microsoft.\n- On a phone or tablet: get it from Google Play or the App Store.",
       "zh": "- 电脑：从微软网站下载 Teams。\n- 手机或平板：从 Google Play 或 App Store 下载。"
      },
+     "id": "app",
      "links": [
       {
        "kind": "web",
@@ -3838,7 +3914,11 @@
        "url": "https://apps.apple.com/my/app/microsoft-teams/id1113153706"
       }
      ],
-     "rows": []
+     "rows": [],
+     "title": {
+      "en": "Install the Teams app",
+      "zh": "安装 Teams 应用程序"
+     }
     }
    ],
    "summary": {
@@ -4200,7 +4280,7 @@
         "en": "Teachers list",
         "zh": "教师名单"
        },
-       "url": "#school-life--teachers"
+       "url": "#school-information--teachers"
       },
       {
        "kind": "form",
