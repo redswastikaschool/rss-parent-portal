@@ -3376,7 +3376,8 @@
         "en": "Guide: Setting up security questions, answers and MIMS password",
         "zh": "指南：设置安全问题、答案和 MIMS 密码"
        },
-       "url": "https://drive.google.com/file/d/1rLjKZrwIN2zGUt5cqGPe73cdhZHrJxqJ/view"
+       "url": "https://drive.google.com/file/d/1rLjKZrwIN2zGUt5cqGPe73cdhZHrJxqJ/view",
+       "embed": true
       }
      ],
      "rows": [],
@@ -3406,7 +3407,8 @@
         "en": "Guide: Resetting the password with SSPR",
         "zh": "指南：用 SSPR 重设密码"
        },
-       "url": "https://drive.google.com/file/d/1K8O7AooMtfKumvsQqWDRUyGT8wbeBRHZ/view"
+       "url": "https://drive.google.com/file/d/1K8O7AooMtfKumvsQqWDRUyGT8wbeBRHZ/view",
+       "embed": true
       }
      ],
      "rows": [],
@@ -3436,7 +3438,8 @@
         "en": "Guide: Resetting security questions and answers",
         "zh": "指南：重设安全问题与答案"
        },
-       "url": "https://drive.google.com/file/d/1Kcu41IdkfmYpXqcIyUfnm0DcEeAw1B4F/view"
+       "url": "https://drive.google.com/file/d/1Kcu41IdkfmYpXqcIyUfnm0DcEeAw1B4F/view",
+       "embed": true
       },
       {
        "kind": "form",
@@ -3564,7 +3567,8 @@
         "en": "Guide: Logging in to Student iCON",
         "zh": "指南：登录 Student iCON"
        },
-       "url": "https://drive.google.com/file/d/1Hn-QWIGu_zRzVDF-4ex20BkbQMTLwHoC/view"
+       "url": "https://drive.google.com/file/d/1Hn-QWIGu_zRzVDF-4ex20BkbQMTLwHoC/view",
+       "embed": true
       },
       {
        "kind": "web",
@@ -3703,7 +3707,8 @@
         "en": "A guide to MS Teams (for parents)",
         "zh": "MS Teams 使用指南（家长版）"
        },
-       "url": "https://drive.google.com/file/d/135x5YvLNi5CAiq2p3RjPCFYBd6W2I4B0/view"
+       "url": "https://drive.google.com/file/d/135x5YvLNi5CAiq2p3RjPCFYBd6W2I4B0/view",
+       "embed": true
       }
      ],
      "rows": []

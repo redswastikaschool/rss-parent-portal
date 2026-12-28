@@ -645,6 +645,15 @@ nav.main a[aria-current=page],nav.main li.dd:has(>a[aria-current=page]){backgrou
 ol.steps{list-style:none;counter-reset:st;margin:10px 0 4px;padding:0;display:grid;gap:10px}
 ol.steps li{counter-increment:st;position:relative;padding:2px 0 2px 42px;line-height:1.5}
 ol.steps li:before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--hc,#1b2463);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+
+/* inline PDF previews */
+.pdfv{margin:14px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.pdfv figcaption{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.pdfv figcaption b{flex:1;min-width:0;color:var(--navy)}
+.pdfv .k{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;background:#fdecea;color:#d6252c}
+.pdfv .pdfo{font-size:13.5px;font-weight:600;color:#2b49b0;white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
+.pdfv iframe{display:block;width:100%;height:560px;border:0;background:#f5f6fa}
+@media(max-width:600px){.pdfv iframe{height:460px}.pdfv figcaption{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -895,7 +904,10 @@ function every(){const o=[];for(const p of pages())for(const s of (p.sections||[
 function table(tb){if(!tb||!Array.isArray(tb.rows)||!tb.rows.length)return'';const hd=Array.isArray(tb.head)?tb.head:[];
  return'<div class="tbl" tabindex="0"><table>'+(tx(tb.caption)?'<caption>'+esc(tx(tb.caption))+'</caption>':'')+(hd.length?'<thead><tr>'+hd.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+tb.rows.map(r=>'<tr>'+(r||[]).map((c,i)=>i?'<td>'+escL(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 function rows(r){const v=(r||[]).filter(x=>tx(x.label)||x.value);return v.length?'<dl class="rows">'+v.map(x=>'<div><dt>'+esc(tx(x.label))+'</dt><dd>'+(/fax|传真/i.test(JSON.stringify(x.label||''))?esc(x.value):escL(x.value))+'</dd></div>').join('')+'</dl>':''}
-function links(l,compact){return l.length?'<div class="links">'+l.map(x=>link(x,compact)).join('')+'</div>':''}
+const EMBED_OK=/(^|\.)github\.io$|\.test$|^localhost$/.test(location.hostname);
+function driveFileId(u){const m=/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]{10,})/.exec(u||'');return m?m[1]:''}
+function pdfView(l){const id=driveFileId(l.url),nm=tx(l.label);return '<figure class="pdfv"><figcaption><span class="k pdf">'+icon('pdf')+'</span><b>'+esc(nm)+'</b>'+A(l.url,esc(zh()?'在新窗口打开':'Open full screen')+' '+icon('out'),'pdfo')+'</figcaption><iframe src="https://drive.google.com/file/d/'+id+'/preview" title="'+esc(nm)+'" loading="lazy" allow="autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe></figure>'}
+function links(l,compact){if(!l.length)return'';const emb=!compact&&EMBED_OK?l.filter(x=>x.embed&&driveFileId(x.url)):[];const rest=l.filter(x=>!emb.includes(x));return (emb.length?emb.map(pdfView).join(''):'')+(rest.length?'<div class="links">'+rest.map(x=>link(x,compact)).join('')+'</div>':'')}
 function pageView(p){
  const par=p.parent?page(p.parent):null;const ph=p.photo||(par&&par.photo)||'';const isLv=p.parent==='level'||p.id==='level';
  const full=p.parent==='level'&&!!photoUrl(p.photo);
