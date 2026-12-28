@@ -719,6 +719,16 @@ nav.main a{padding:7px 11px!important;font-size:14px!important}}
 .hero{padding-bottom:6px}}
 @media(min-width:601px) and (max-width:900px){.hero .hcard .lead{white-space:normal!important}}
 @media(max-width:600px){.hero .pano{aspect-ratio:2.4/1!important;background-position:center bottom!important}}
+
+/* step 20: home banner same 4.5:1 as other banners */
+.hero .pano{aspect-ratio:4.5/1!important}
+@media(min-width:601px){
+.hero .hbody{top:calc(20px + clamp(8px,1vw,14px))!important;width:min(820px,calc(100% - 80px))!important}
+.hero .hcard{padding:8px clamp(14px,2.4vw,24px) 9px!important}
+.hero .hcard h1{font-size:clamp(18px,1.8vw,24px)!important}
+.hero .hcard .lead{margin-top:2px!important}}
+@media(min-width:601px) and (max-width:900px){.hero .hcard .lead{display:none}}
+@media(max-width:600px){.hero .pano{aspect-ratio:4.5/1!important;background-position:center center!important}}
 </style>
 </head>
 <body>
