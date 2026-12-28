@@ -733,6 +733,10 @@ nav.main a{padding:7px 11px!important;font-size:14px!important}}
 /* step 21: card close to the top of the home banner */
 @media(min-width:601px){.hero .hbody{top:8px!important}
 .hero .hcard{padding:6px clamp(14px,2.4vw,24px) 7px!important}}
+
+/* step 22: no empty side column when a page has one section */
+.playout.notoc{grid-template-columns:minmax(0,1fr)!important}
+@media(min-width:901px){.playout.notoc .subs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -1012,7 +1016,7 @@ function pageView(p){
  secs.forEach((x,i)=>{x.th=CYC[i%CYC.length]});
  const ch=kids(p.id);const groups=[];for(const x of secs){const g=tx(x.group);const last=groups[groups.length-1];if(last&&last.g===g)last.items.push(x);else groups.push({g,items:[x]})}
  const href=x=>'#'+esc(p.id)+'--'+esc(x.id);
- s+='<div class="playout">'+(secs.length>1?'<nav class="toc" aria-label="'+esc(t('onPage'))+'"><b>'+esc(t('onPage'))+'</b>'+groups.map(g=>(g.g?'<span class="tg">'+esc(g.g)+'</span>':'')+g.items.map(x=>'<a href="'+href(x)+'">'+duo(x.ic,'sm',x.th)+'<span>'+esc(tx(x.title))+'</span></a>').join('')).join('')+'</nav>':'<div></div>')+'<div>';
+ s+='<div class="playout'+(secs.length>1?'':' notoc')+'">'+(secs.length>1?'<nav class="toc" aria-label="'+esc(t('onPage'))+'"><b>'+esc(t('onPage'))+'</b>'+groups.map(g=>(g.g?'<span class="tg">'+esc(g.g)+'</span>':'')+g.items.map(x=>'<a href="'+href(x)+'">'+duo(x.ic,'sm',x.th)+'<span>'+esc(tx(x.title))+'</span></a>').join('')).join('')+'</nav>':'')+'<div>';
  if(ch.length)s+='<div class="subs">'+ch.map(c=>'<a class="sub'+(c.id==='p1-2027'?' p27':'')+(/^p\d/.test(c.id)?'':' dz')+'" style="'+pcs(c)+'" href="#'+esc(c.id)+'">'+(/^p\d/.test(c.id)?'':duo(TILEICON[c.id]||'doc','',CYC[(ch.indexOf(c)+2)%CYC.length]))+'<span class="n">'+(/^p\d/.test(c.id)?esc(lvShort(c)):'')+'</span><span><b>'+esc(tx(c.title))+'</b><span>'+esc(tx(c.summary))+'</span></span></a>').join('')+'</div>';
  if(secs.length>2)s+='<nav class="jump" aria-label="'+esc(t('onPage'))+'"><p class="jt">'+esc(zh()?'您想找什么？':'What are you looking for?')+'</p>'+groups.map(g=>'<div class="jg">'+(g.g?'<b>'+esc(g.g)+'</b>':'')+'<div class="jgrid">'+g.items.map(x=>'<a class="jb" href="'+href(x)+'">'+duo(x.ic,'',x.th)+'<span>'+esc(tx(x.title))+'</span></a>').join('')+'</div></div>').join('')+'</nav>';
  const head=x=>'<div class="sh" style="--hc:'+hcol(x.th)+'">'+duo(x.ic,'',x.th)+'<div><h2>'+bi(x.title)+'</h2>'+(p.collapse&&tx(x.sub)?'<p class="ssub">'+esc(tx(x.sub))+'</p>':'')+'</div></div>';
