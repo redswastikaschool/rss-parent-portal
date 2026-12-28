@@ -3377,7 +3377,21 @@
         "zh": "指南：设置安全问题、答案和 MIMS 密码"
        },
        "url": "https://drive.google.com/file/d/1rLjKZrwIN2zGUt5cqGPe73cdhZHrJxqJ/view",
-       "embed": true
+       "embed": true,
+       "pages": [
+        "img/guides/mims-setup-01.jpg",
+        "img/guides/mims-setup-02.jpg",
+        "img/guides/mims-setup-03.jpg",
+        "img/guides/mims-setup-04.jpg",
+        "img/guides/mims-setup-05.jpg",
+        "img/guides/mims-setup-06.jpg",
+        "img/guides/mims-setup-07.jpg",
+        "img/guides/mims-setup-08.jpg",
+        "img/guides/mims-setup-09.jpg",
+        "img/guides/mims-setup-10.jpg",
+        "img/guides/mims-setup-11.jpg"
+       ],
+       "ratio": "4/3"
       }
      ],
      "rows": [],
@@ -3408,7 +3422,17 @@
         "zh": "指南：用 SSPR 重设密码"
        },
        "url": "https://drive.google.com/file/d/1K8O7AooMtfKumvsQqWDRUyGT8wbeBRHZ/view",
-       "embed": true
+       "embed": true,
+       "pages": [
+        "img/guides/mims-reset-1.jpg",
+        "img/guides/mims-reset-2.jpg",
+        "img/guides/mims-reset-3.jpg",
+        "img/guides/mims-reset-4.jpg",
+        "img/guides/mims-reset-5.jpg",
+        "img/guides/mims-reset-6.jpg",
+        "img/guides/mims-reset-7.jpg"
+       ],
+       "ratio": "4/3"
       }
      ],
      "rows": [],
@@ -3439,7 +3463,20 @@
         "zh": "指南：重设安全问题与答案"
        },
        "url": "https://drive.google.com/file/d/1Kcu41IdkfmYpXqcIyUfnm0DcEeAw1B4F/view",
-       "embed": true
+       "embed": true,
+       "pages": [
+        "img/guides/mims-questions-01.jpg",
+        "img/guides/mims-questions-02.jpg",
+        "img/guides/mims-questions-03.jpg",
+        "img/guides/mims-questions-04.jpg",
+        "img/guides/mims-questions-05.jpg",
+        "img/guides/mims-questions-06.jpg",
+        "img/guides/mims-questions-07.jpg",
+        "img/guides/mims-questions-08.jpg",
+        "img/guides/mims-questions-09.jpg",
+        "img/guides/mims-questions-10.jpg"
+       ],
+       "ratio": "4/3"
       },
       {
        "kind": "form",
@@ -3568,7 +3605,17 @@
         "zh": "指南：登录 Student iCON"
        },
        "url": "https://drive.google.com/file/d/1Hn-QWIGu_zRzVDF-4ex20BkbQMTLwHoC/view",
-       "embed": true
+       "embed": true,
+       "pages": [
+        "img/guides/icon-login-1.jpg",
+        "img/guides/icon-login-2.jpg",
+        "img/guides/icon-login-3.jpg",
+        "img/guides/icon-login-4.jpg",
+        "img/guides/icon-login-5.jpg",
+        "img/guides/icon-login-6.jpg",
+        "img/guides/icon-login-7.jpg"
+       ],
+       "ratio": "16/9"
       },
       {
        "kind": "web",
@@ -3708,7 +3755,27 @@
         "zh": "MS Teams 使用指南（家长版）"
        },
        "url": "https://drive.google.com/file/d/135x5YvLNi5CAiq2p3RjPCFYBd6W2I4B0/view",
-       "embed": true
+       "embed": true,
+       "pages": [
+        "img/guides/teams-parents-01.jpg",
+        "img/guides/teams-parents-02.jpg",
+        "img/guides/teams-parents-03.jpg",
+        "img/guides/teams-parents-04.jpg",
+        "img/guides/teams-parents-05.jpg",
+        "img/guides/teams-parents-06.jpg",
+        "img/guides/teams-parents-07.jpg",
+        "img/guides/teams-parents-08.jpg",
+        "img/guides/teams-parents-09.jpg",
+        "img/guides/teams-parents-10.jpg",
+        "img/guides/teams-parents-11.jpg",
+        "img/guides/teams-parents-12.jpg",
+        "img/guides/teams-parents-13.jpg",
+        "img/guides/teams-parents-14.jpg",
+        "img/guides/teams-parents-15.jpg",
+        "img/guides/teams-parents-16.jpg",
+        "img/guides/teams-parents-17.jpg"
+       ],
+       "ratio": "16/9"
       }
      ],
      "rows": []

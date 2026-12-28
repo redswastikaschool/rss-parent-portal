@@ -654,6 +654,18 @@ ol.steps li:before{content:counter(st);position:absolute;left:0;top:0;width:28px
 .pdfv .pdfo{font-size:13.5px;font-weight:600;color:#2b49b0;white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
 .pdfv iframe{display:block;width:100%;height:560px;border:0;background:#f5f6fa}
 @media(max-width:600px){.pdfv iframe{height:460px}.pdfv figcaption{flex-wrap:wrap}}
+
+/* page-by-page guide viewer */
+.pdfv.slides .pvs{position:relative;background:#eef1f7;width:100%;overflow:hidden;touch-action:pan-y}
+.pdfv.slides .pvs img{display:block;width:100%;height:100%;object-fit:contain}
+.pvbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.pvb{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;background:#1b2463;color:#fff;font:inherit;font-weight:700;font-size:14.5px;padding:9px 16px;cursor:pointer;min-height:40px}
+.pvb svg{width:16px;height:16px}
+.pvb:not(.nx) svg{transform:rotate(180deg)}
+.pvb:disabled{background:#d9deeb;color:#8a90ad;cursor:default}
+.pvb:not(:disabled):hover{background:#2b49b0}
+.pvc{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.pdfv.slides:focus-visible{outline:3px solid #2b49b0;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -907,7 +919,17 @@ function rows(r){const v=(r||[]).filter(x=>tx(x.label)||x.value);return v.length
 const EMBED_OK=/(^|\.)github\.io$|\.test$|^localhost$/.test(location.hostname);
 function driveFileId(u){const m=/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]{10,})/.exec(u||'');return m?m[1]:''}
 function pdfView(l){const id=driveFileId(l.url),nm=tx(l.label);return '<figure class="pdfv"><figcaption><span class="k pdf">'+icon('pdf')+'</span><b>'+esc(nm)+'</b>'+A(l.url,esc(zh()?'在新窗口打开':'Open full screen')+' '+icon('out'),'pdfo')+'</figcaption><iframe src="https://drive.google.com/file/d/'+id+'/preview" title="'+esc(nm)+'" loading="lazy" allow="autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe></figure>'}
-function links(l,compact){if(!l.length)return'';const emb=!compact&&EMBED_OK?l.filter(x=>x.embed&&driveFileId(x.url)):[];const rest=l.filter(x=>!emb.includes(x));return (emb.length?emb.map(pdfView).join(''):'')+(rest.length?'<div class="links">'+rest.map(x=>link(x,compact)).join('')+'</div>':'')}
+function okPage(p){return typeof p==='string'&&/^img\/guides\/[a-z0-9-]+\.(jpg|png|webp)$/.test(p)}
+function pdfSlides(l){const pg=l.pages.filter(okPage),n=pg.length,nm=tx(l.label),ar=/^\d{1,2}\/\d{1,2}$/.test(l.ratio||'')?l.ratio:'16/9';const pl=zh()?'第 1 页，共 '+n+' 页':'Page 1 of '+n;
+ return '<figure class="pdfv slides" data-i="0" data-pages="'+esc(JSON.stringify(pg))+'" tabindex="0" aria-roledescription="'+(zh()?'幻灯片':'slides')+'" aria-label="'+esc(nm)+'"><figcaption><span class="k pdf">'+icon('pdf')+'</span><b>'+esc(nm)+'</b>'+A(l.url,esc(zh()?'打开 PDF':'Open PDF')+' '+icon('out'),'pdfo')+'</figcaption>'
+ +'<div class="pvs" style="aspect-ratio:'+ar.replace('/',' / ')+'"><img src="'+esc(pg[0])+'" alt="'+esc(nm+' – '+pl)+'" loading="lazy" decoding="async"></div>'
+ +'<div class="pvbar"><button type="button" class="pvb" data-pv="-1" disabled aria-label="'+(zh()?'上一页':'Previous page')+'">'+icon('arrow')+'<span>'+(zh()?'上一页':'Previous')+'</span></button><span class="pvc" aria-live="polite">'+(zh()?'1 / '+n:'1 / '+n)+'</span><button type="button" class="pvb nx" data-pv="1"'+(n<2?' disabled':'')+' aria-label="'+(zh()?'下一页':'Next page')+'"><span>'+(zh()?'下一页':'Next')+'</span>'+icon('arrow')+'</button></div></figure>'}
+function pvGo(fig,d){let pg;try{pg=JSON.parse(fig.dataset.pages)}catch(e){return}const n=pg.length,i=Math.max(0,Math.min(n-1,(+fig.dataset.i||0)+d));if(i===+fig.dataset.i)return;fig.dataset.i=i;const im=fig.querySelector('.pvs img'),nm=fig.getAttribute('aria-label');im.src=pg[i];im.alt=nm+' – '+(zh()?'第 '+(i+1)+' 页，共 '+n+' 页':'Page '+(i+1)+' of '+n);fig.querySelector('.pvc').textContent=(i+1)+' / '+n;fig.querySelector('[data-pv="-1"]').disabled=i===0;fig.querySelector('[data-pv="1"]').disabled=i===n-1;if(i+1<n){const p=new Image();p.src=pg[i+1]}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const f=b.closest('.pdfv.slides');if(f){e.preventDefault();pvGo(f,+b.dataset.pv)}});
+document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('.pdfv.slides');if(!f)return;if(e.key==='ArrowRight'){e.preventDefault();pvGo(f,1)}else if(e.key==='ArrowLeft'){e.preventDefault();pvGo(f,-1)}});
+let pvT=null;document.addEventListener('touchstart',e=>{const f=e.target.closest&&e.target.closest('.pdfv.slides .pvs');pvT=f?{f:f.closest('.pdfv'),x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!pvT)return;const t=e.changedTouches[0],dx=t.clientX-pvT.x,dy=t.clientY-pvT.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)pvGo(pvT.f,dx<0?1:-1);pvT=null},{passive:true});
+function links(l,compact){if(!l.length)return'';const emb=compact?[]:l.filter(x=>x.embed&&((Array.isArray(x.pages)&&x.pages.some(okPage))||(EMBED_OK&&driveFileId(x.url))));const rest=l.filter(x=>!emb.includes(x));return (emb.length?emb.map(x=>Array.isArray(x.pages)&&x.pages.some(okPage)?pdfSlides(x):pdfView(x)).join(''):'')+(rest.length?'<div class="links">'+rest.map(x=>link(x,compact)).join('')+'</div>':'')}
 function pageView(p){
  const par=p.parent?page(p.parent):null;const ph=p.photo||(par&&par.photo)||'';const isLv=p.parent==='level'||p.id==='level';
  const full=p.parent==='level'&&!!photoUrl(p.photo);
