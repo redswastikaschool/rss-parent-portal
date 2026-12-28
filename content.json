@@ -3114,11 +3114,19 @@
    "sections": [
     {
      "body": {
-      "en": "For MIMS, Student iCON or SLS problems, fill in the school helpline form, call or email the school.",
-      "zh": "遇到 MIMS、Student iCON 或 SLS 问题，请填写学校支援表格，或致电、发电邮给学校。"
+      "en": "1. First, reset the password yourself with the MIMS Self-Service Password Reset (SSPR). You need the security questions set up earlier.\n2. Still stuck? Fill in the school helpline form, or call or email the school.",
+      "zh": "1. 先用 MIMS 自助重设密码服务（SSPR）自行重设密码。您需要之前设置的安全问题答案。\n2. 仍有问题？请填写学校支援表格，或致电、发电邮给学校。"
      },
      "id": "helpline",
      "links": [
+      {
+       "kind": "web",
+       "label": {
+        "en": "Reset the password (SSPR)",
+        "zh": "重设密码（SSPR）"
+       },
+       "url": "https://mims.moe.gov.sg/sspr"
+      },
       {
        "kind": "form",
        "label": {
@@ -3126,6 +3134,14 @@
         "zh": "学校支援表格"
        },
        "url": "https://go.gov.sg/rss-schoolhelpline"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "MIMS guides",
+        "zh": "MIMS 指南"
+       },
+       "url": "#mims"
       }
      ],
      "rows": [
@@ -3142,7 +3158,50 @@
         "zh": "学校电邮"
        },
        "value": "redswastika@moe.edu.sg"
+      }
+     ],
+     "title": {
+      "en": "Forgot a MIMS or Student iCON password?",
+      "zh": "忘记 MIMS 或 Student iCON 密码？"
+     }
+    },
+    {
+     "id": "sls-help",
+     "title": {
+      "en": "Help with SLS",
+      "zh": "SLS 使用协助"
+     },
+     "body": {
+      "en": "1. Contact the school helpline: fill in the form, or call or email the school.\n2. Check MOE's SLS help pages for students.\n3. Contact the SLS Helpdesk.",
+      "zh": "1. 联络学校支援热线：填写表格，或致电、发电邮给学校。\n2. 查看教育部为学生提供的 SLS 帮助网页。\n3. 联络 SLS 服务台。"
+     },
+     "links": [
+      {
+       "kind": "form",
+       "label": {
+        "en": "School helpline form",
+        "zh": "学校支援表格"
+       },
+       "url": "https://go.gov.sg/rss-schoolhelpline"
       },
+      {
+       "kind": "web",
+       "label": {
+        "en": "SLS help for students",
+        "zh": "SLS 学生帮助网页"
+       },
+       "url": "https://www.learning.moe.edu.sg/students/"
+      },
+      {
+       "kind": "web",
+       "label": {
+        "en": "Log in to SLS",
+        "zh": "登录 SLS"
+       },
+       "url": "https://vle.learning.moe.edu.sg/login"
+      }
+     ],
+     "rows": [
       {
        "label": {
         "en": "SLS Helpdesk",
@@ -3152,16 +3211,12 @@
       },
       {
        "label": {
-        "en": "SLS Helpdesk hours",
-        "zh": "SLS 服务台时间"
+        "en": "Helpdesk hours",
+        "zh": "服务台时间"
        },
-       "value": "School days Mon–Fri 4pm–9pm · Holidays Mon–Fri 9am–9pm · Sat 9am–3pm · Closed Sun and public holidays"
+       "value": "School days Mon–Fri 4pm–9pm · School holidays Mon–Fri 9am–9pm · Sat 9am–3pm · Closed Sun and public holidays"
       }
-     ],
-     "title": {
-      "en": "Get help",
-      "zh": "寻求协助"
-     }
+     ]
     },
     {
      "body": {
@@ -3173,7 +3228,32 @@
       "zh": ""
      },
      "id": "glossary",
-     "links": [],
+     "links": [
+      {
+       "kind": "web",
+       "label": {
+        "en": "MIMS portal",
+        "zh": "MIMS 门户"
+       },
+       "url": "https://mims.moe.gov.sg"
+      },
+      {
+       "kind": "web",
+       "label": {
+        "en": "Student Learning Space (SLS)",
+        "zh": "学生学习平台（SLS）"
+       },
+       "url": "https://www.learning.moe.edu.sg"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "Student iCON guide",
+        "zh": "Student iCON 指南"
+       },
+       "url": "#icon"
+      }
+     ],
      "rows": [
       {
        "label": {
@@ -3212,8 +3292,8 @@
       }
      ],
      "title": {
-      "en": "What do these terms mean?",
-      "zh": "这些名称是什么意思？"
+      "en": "Your child's accounts and what the terms mean",
+      "zh": "孩子的账户与常用名称"
      }
     },
     {
@@ -3277,8 +3357,8 @@
     },
     {
      "body": {
-      "en": "Log in to the MIMS portal, then set up security questions, answers and a password.",
-      "zh": "登录 MIMS 门户，设置安全问题、答案和密码。"
+      "en": "Your child logs in to the MIMS portal for the first time, then sets up security questions, answers and a password. The guide shows each step.",
+      "zh": "孩子第一次登录 MIMS 门户后，设置安全问题、答案和密码。指南列出每个步骤。"
      },
      "id": "setup",
      "links": [
@@ -3289,6 +3369,14 @@
         "zh": "MIMS 门户"
        },
        "url": "https://mims.moe.gov.sg"
+      },
+      {
+       "kind": "pdf",
+       "label": {
+        "en": "Guide: Setting up security questions, answers and MIMS password",
+        "zh": "指南：设置安全问题、答案和 MIMS 密码"
+       },
+       "url": "https://drive.google.com/file/d/1KHJutvVwMG9_IWPRXvDGOAI22fnUWtK4/view"
       }
      ],
      "rows": [],
@@ -3299,18 +3387,26 @@
     },
     {
      "body": {
-      "en": "Use the self-service password reset. You need the security answers set up earlier.",
-      "zh": "使用自助重设密码服务，需要之前设置的安全问题答案。"
+      "en": "Use the MIMS Student Self-Service Password Reset (SSPR). You need the security answers set up earlier.",
+      "zh": "使用 MIMS 学生自助重设密码服务（SSPR），需要之前设置的安全问题答案。"
      },
      "id": "reset",
      "links": [
       {
        "kind": "web",
        "label": {
-        "en": "Reset MIMS password",
-        "zh": "重设 MIMS 密码"
+        "en": "Reset MIMS password (SSPR)",
+        "zh": "重设 MIMS 密码（SSPR）"
        },
        "url": "https://mims.moe.gov.sg/sspr"
+      },
+      {
+       "kind": "pdf",
+       "label": {
+        "en": "Guide: Resetting the password with SSPR",
+        "zh": "指南：用 SSPR 重设密码"
+       },
+       "url": "https://drive.google.com/file/d/1rNCoJecnEN6votFPNZdXKTSuguNz3Pw2/view"
       }
      ],
      "rows": [],
@@ -3321,8 +3417,8 @@
     },
     {
      "body": {
-      "en": "",
-      "zh": ""
+      "en": "Forgot the security answers, or want to change them? Reset them on the MIMS portal. If you still can't get in, ask the school.",
+      "zh": "忘记安全问题答案或想更改？请在 MIMS 门户重设。如仍无法登录，请联络学校。"
      },
      "id": "questions",
      "links": [
@@ -3333,6 +3429,14 @@
         "zh": "重设安全问题"
        },
        "url": "https://portal.mims.moe.gov.sg/sspr"
+      },
+      {
+       "kind": "pdf",
+       "label": {
+        "en": "Guide: Resetting security questions and answers",
+        "zh": "指南：重设安全问题与答案"
+       },
+       "url": "https://drive.google.com/file/d/1f5_VGDjBz-HcMHkdeXY9jyBl0-FIGX1N/view"
       },
       {
        "kind": "form",
@@ -3432,11 +3536,52 @@
    "sections": [
     {
      "body": {
-      "en": "A Google-based account (email, Google Classroom, Google Docs) that stays with your child from primary school to junior college. Primary school students use email differently, for cyber wellness reasons.\n\nYour child signs in with their MIMS account.",
-      "zh": "这是以 Google 为基础的账户（电邮、Google Classroom、Google Docs），从小学一直用到初级学院。出于网络健康考量，小学生的电邮使用方式有所不同。\n\n孩子用 MIMS 账户登录。"
+      "en": "A Google-based account (email, Google Classroom, Google Docs) that stays with your child from primary school to junior college. Primary school students use email differently, for cyber wellness reasons.",
+      "zh": "这是以 Google 为基础的账户（电邮、Google Classroom、Google Docs），从小学一直用到初级学院。出于网络健康考量，小学生的电邮使用方式有所不同。"
      },
      "id": "about",
+     "links": [],
+     "rows": [],
+     "title": {
+      "en": "What Student iCON is",
+      "zh": "什么是 Student iCON"
+     }
+    },
+    {
+     "id": "login",
+     "title": {
+      "en": "Log in to Student iCON",
+      "zh": "登录 Student iCON"
+     },
+     "body": {
+      "en": "Your child signs in with their MIMS account. The school's guide shows each step. If the password doesn't work, reset it with the MIMS Self-Service Password Reset.",
+      "zh": "孩子用 MIMS 账户登录。学校的指南列出每个步骤。如密码无效，请用 MIMS 自助重设密码服务重设。"
+     },
      "links": [
+      {
+       "kind": "pdf",
+       "label": {
+        "en": "Guide: Logging in to Student iCON",
+        "zh": "指南：登录 Student iCON"
+       },
+       "url": "https://drive.google.com/file/d/1boqHh3hYSGl8KGnGJcc7xyC3MrCQbyhN/view"
+      },
+      {
+       "kind": "web",
+       "label": {
+        "en": "MIMS portal",
+        "zh": "MIMS 门户"
+       },
+       "url": "https://mims.moe.gov.sg"
+      },
+      {
+       "kind": "page",
+       "label": {
+        "en": "MIMS guides",
+        "zh": "MIMS 指南"
+       },
+       "url": "#mims"
+      },
       {
        "kind": "form",
        "label": {
@@ -3446,16 +3591,12 @@
        "url": "https://go.gov.sg/rss-schoolhelpline"
       }
      ],
-     "rows": [],
-     "title": {
-      "en": "What Student iCON is",
-      "zh": "什么是 Student iCON"
-     }
+     "rows": []
     }
    ],
    "summary": {
-    "en": "Your child's Google account for email, Classroom and Docs.",
-    "zh": "孩子的 Google 账户，用于电邮、Classroom 和文件。"
+    "en": "Your child's Google account for email, Classroom and Docs, and how to log in.",
+    "zh": "孩子用于电邮、Classroom 和文件的 Google 账户，以及登录方法。"
    },
    "thumb": "",
    "title": {
@@ -3471,8 +3612,8 @@
    "sections": [
     {
      "body": {
-      "en": "Under the MOE–Microsoft Student Use Programme, your child can install the full Word, Excel and PowerPoint on their own PC or Mac, signing in with their MIMS (Student iCON) account.\n\nCheck the computer meets Microsoft's system requirements first.",
-      "zh": "通过教育部与微软的学生使用计划，孩子可以用 MIMS（Student iCON）账户登录，在自己的电脑上安装完整版 Word、Excel 和 PowerPoint。\n\n安装前请先确认电脑符合微软的系统要求。"
+      "en": "Under the MOE–Microsoft Student Use Programme, your child can install the full Word, Excel and PowerPoint on their own PC or Mac.\n\n1. Check the computer meets Microsoft's system requirements.\n2. Download the installer for Windows or Mac.\n3. Sign in with your child's MIMS (Student iCON) account.",
+      "zh": "通过教育部与微软的学生使用计划，孩子可以在自己的电脑上安装完整版 Word、Excel 和 PowerPoint。\n\n1. 确认电脑符合微软的系统要求。\n2. 下载 Windows 或 Mac 安装程序。\n3. 用孩子的 MIMS（Student iCON）账户登录。"
      },
      "id": "about",
      "links": [
@@ -3503,8 +3644,8 @@
      ],
      "rows": [],
      "title": {
-      "en": "Free Office for your child",
-      "zh": "孩子可免费使用 Office"
+      "en": "Free Office for your child: how to install",
+      "zh": "孩子可免费使用 Office：安装方法"
      }
     },
     {
@@ -3546,9 +3687,31 @@
    "photo": "",
    "sections": [
     {
+     "id": "guide",
+     "title": {
+      "en": "Guide for parents",
+      "zh": "家长指南"
+     },
      "body": {
-      "en": "If you have a Meeting ID and passcode, join from Microsoft's page. To use the app, install it first.",
-      "zh": "如果您有会议编号和密码，可在微软网页加入会议。如要使用应用程序，请先安装。"
+      "en": "The school's step-by-step guide to joining and using MS Teams meetings.",
+      "zh": "学校编写的 MS Teams 会议加入与使用分步指南。"
+     },
+     "links": [
+      {
+       "kind": "pdf",
+       "label": {
+        "en": "A guide to MS Teams (for parents)",
+        "zh": "MS Teams 使用指南（家长版）"
+       },
+       "url": "https://drive.google.com/file/d/1CFOMP32MlxDwBmQcdn-iOcjRBZThV4il/view"
+      }
+     ],
+     "rows": []
+    },
+    {
+     "body": {
+      "en": "Got a Meeting ID and passcode from the school? Join from Microsoft's page in your browser, no app needed.",
+      "zh": "收到学校发出的会议编号和密码？可直接在浏览器打开微软网页加入，无需安装应用程序。"
      },
      "id": "join",
      "links": [
@@ -3559,7 +3722,25 @@
         "zh": "用会议编号加入"
        },
        "url": "https://www.microsoft.com/en-sg/microsoft-teams/join-a-meeting"
-      },
+      }
+     ],
+     "rows": [],
+     "title": {
+      "en": "Join a meeting",
+      "zh": "加入会议"
+     }
+    },
+    {
+     "id": "app",
+     "title": {
+      "en": "Install the Teams app",
+      "zh": "安装 Teams 应用程序"
+     },
+     "body": {
+      "en": "- On a computer: download Teams from Microsoft.\n- On a phone or tablet: get it from Google Play or the App Store.",
+      "zh": "- 电脑：从微软网站下载 Teams。\n- 手机或平板：从 Google Play 或 App Store 下载。"
+     },
+     "links": [
       {
        "kind": "web",
        "label": {
@@ -3585,16 +3766,12 @@
        "url": "https://apps.apple.com/my/app/microsoft-teams/id1113153706"
       }
      ],
-     "rows": [],
-     "title": {
-      "en": "Join a meeting",
-      "zh": "加入会议"
-     }
+     "rows": []
     }
    ],
    "summary": {
-    "en": "Join an online meeting from a computer, phone or tablet.",
-    "zh": "用电脑、手机或平板加入网上会议。"
+    "en": "The parent guide, joining a meeting and installing the app.",
+    "zh": "家长指南、加入会议和安装应用程序。"
    },
    "thumb": "",
    "title": {
