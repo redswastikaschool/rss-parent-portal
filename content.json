@@ -485,7 +485,7 @@
    "icon": "p1",
    "id": "p1",
    "parent": "level",
-   "photo": "img/upload-7d05d0550e3c3a4317aa00cec4b27c55.jpg",
+   "photo": "img/banner-p1-v1.jpg",
    "sections": [
     {
      "body": {
@@ -679,7 +679,7 @@
    "icon": "p2",
    "id": "p2",
    "parent": "level",
-   "photo": "img/upload-fd4353eec5fb23644efccdf338474f99.jpg",
+   "photo": "img/banner-p2-v1.jpg",
    "sections": [
     {
      "body": {
@@ -866,7 +866,7 @@
    "icon": "p3",
    "id": "p3",
    "parent": "level",
-   "photo": "img/upload-4174f5c751d8768edf0a3eb728dc908b.jpg",
+   "photo": "img/banner-p3-v1.jpg",
    "sections": [
     {
      "body": {
@@ -1046,7 +1046,7 @@
    "icon": "p4",
    "id": "p4",
    "parent": "level",
-   "photo": "img/upload-221f229f8294fe01a81e61149a032f62.jpg",
+   "photo": "img/banner-p4-v1.jpg",
    "sections": [
     {
      "body": {
@@ -1272,7 +1272,7 @@
    "icon": "p5",
    "id": "p5",
    "parent": "level",
-   "photo": "img/upload-2ea97cf5353ef8b346d140b7f10db3cb.jpg",
+   "photo": "img/banner-p5-v1.jpg",
    "sections": [
     {
      "body": {
@@ -1591,7 +1591,7 @@
    "icon": "p6",
    "id": "p6",
    "parent": "level",
-   "photo": "img/upload-2a1042a62a86bccf7ed40e61f88226f9.jpg",
+   "photo": "img/banner-p6-v1.jpg",
    "sections": [
     {
      "body": {
