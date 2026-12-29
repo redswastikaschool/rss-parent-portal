@@ -220,7 +220,8 @@ function items(D){
   return out;
 }
 const place=(D,i)=>(i.duty?D.duties.find(d=>d.id===i.duty):D.cells.find(c=>c.c===i.c&&c.p===i.p)).ps[i.k];
-const load=(I,t)=>new Set(I.filter(i=>i.who===t).map(i=>i.a)).size;
+/* duties before 0730 and after 1330 are not periods */
+const load=(I,t)=>new Set(I.filter(i=>i.who===t&&i.a>=450&&i.a<810).map(i=>i.a)).size;
 /* same activity and venue at the same time counts as combined classes, not a clash */
 const joint=(x,y)=>!x.duty&&!y.duty&&x.s&&x.s===y.s&&x.v&&x.v===y.v;
 function clashes(I){const by={},out=[];for(const i of I)if(i.who)(by[i.who]??=[]).push(i);
@@ -332,7 +333,7 @@ function dayV(){
 }
 const sugg=f=>[...f.filter(o=>o.own).slice(0,2),...f.filter(o=>!o.own)].slice(0,4);
 const pd=n=>n+' period'+(n===1?'':'s')+' today';
-const sugB=(f,at)=>f.map(o=>`<button type="button" ${at(o)}>${esc(o.t.name)}<small>${o.own?'Teaches this class':pd(o.n)}</small></button>`).join('');
+const sugB=(f,at)=>f.map(o=>`<button type="button" ${at(o)}>${esc(o.t.name)}<small>${o.own?'Teaches this class · ':''}${pd(o.n)}</small></button>`).join('');
 function relV(D,I){
   const N=single(I.filter(i=>i.need)),R=single(I.filter(i=>i.cover)),K=single(I.filter(i=>i.nr)),np=I.filter(i=>i.need&&i.pal).length,C=clashes(I);
   const head=g=>{const i=g[0],w=i.duty?[]:[...new Set(g.flatMap(q=>I.filter(o=>!o.duty&&o.c===q.c&&o.p===q.p&&o.k!==q.k&&o.who).map(o=>tn(o.who))))],tk=i.duty?'':taskFor(D,i.s,i.c);return `<div><div class="t">${tm(i.a)}–${tm(g.at(-1).z)} · ${esc(i.c)}</div><p class="mute">${esc([i.s,i.l].filter(Boolean).join(', ')||'Lesson')}${i.t?' · for '+esc(tn(i.t)):' · open place'}</p>${w.length?`<p class="mute">Also with this class: ${esc(w.join(', '))}</p>`:''}${tk?`<p style="font-size:14px">${esc(tk)}</p>`:''}</div>`};
