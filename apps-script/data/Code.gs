@@ -58,7 +58,10 @@ function makeFile_(folder, name, obj) {
 /* ---------------- storage ---------------- */
 
 function readDoc_(path) {
-  if (path === 'site/team') return { moderators: editors_().filter(e => e.role === 'moderator').map(e => e.email) };
+  if (path === 'site/team') {
+    const eds = editors_(), owner = Session.getEffectiveUser().getEmail().toLowerCase();
+    return { owner: owner, admins: eds.filter(e => e.role === 'admin' && e.email !== owner).map(e => e.email), moderators: eds.filter(e => e.role === 'moderator').map(e => e.email) };
+  }
   const id = PROPS.getProperty('FILE_' + DOCS[path]);
   if (!id) return null;
   const t = DriveApp.getFileById(id).getBlob().getDataAsString('UTF-8');
@@ -96,18 +99,26 @@ function roleOf_(email) {
   return e ? e.role : 'none';
 }
 
-function setModerators_(list) {
+function setTeam_(doc, caller) {
+  const valid = x => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+  const clean = l => [...new Set((l || []).map(x => String(x || '').trim().toLowerCase()).filter(valid))];
+  const owner = Session.getEffectiveUser().getEmail().toLowerCase();
   const sh = SpreadsheetApp.openById(PROPS.getProperty('SHEET_ID')).getSheetByName('Editors');
-  const want = [...new Set((list || []).map(x => String(x || '').trim().toLowerCase()).filter(x => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)))];
   const values = sh.getDataRange().getValues();
   const head = values[0], rows = values.slice(1).filter(r => String(r[0] || '').trim());
-  const admins = rows.filter(r => String(r[1]).trim().toLowerCase() === 'admin');
-  const adminSet = new Set(admins.map(r => String(r[0]).trim().toLowerCase()));
-  const oldMods = {}; rows.filter(r => String(r[1]).trim().toLowerCase() === 'moderator').forEach(r => { oldMods[String(r[0]).trim().toLowerCase()] = r; });
-  const mods = want.filter(e => !adminSet.has(e)).map(e => oldMods[e] || [e, 'moderator', '']);
-  const out = [head].concat(admins, mods);
+  const old = {}; rows.forEach(r => { old[String(r[0]).trim().toLowerCase()] = r; });
+  const cur = readDoc_('site/team');
+  let admins = doc.admins === undefined ? cur.admins : clean(doc.admins);
+  let mods = clean(doc.moderators);
+  // Safeguards: the owner is always an admin; an admin can't remove or demote themselves.
+  admins = admins.filter(e => e !== owner);
+  if (caller && caller !== owner && !admins.includes(caller)) admins.push(caller);
+  mods = mods.filter(e => e !== owner && !admins.includes(e));
+  const row = (e, role) => { const r = old[e]; return [r ? r[0] : e, role, r ? (r[2] || '') : '']; };
+  const ownerRow = old[owner] ? [[old[owner][0], 'admin', old[owner][2] || '']] : [[owner, 'admin', '']];
+  const out = [head].concat(ownerRow, admins.map(e => row(e, 'admin')), mods.map(e => row(e, 'moderator')));
   sh.getRange(2, 1, Math.max(sh.getLastRow(), 2), 3).clearContent();
-  sh.getRange(1, 1, out.length, 3).setValues(out.map(r => [r[0], r[1], r[2] || '']));
+  sh.getRange(1, 1, out.length, 3).setValues(out);
   CacheService.getScriptCache().put('team_at', String(Date.now()), 21600);
 }
 
@@ -193,7 +204,7 @@ function handle_(req) {
       try {
         let doc = data;
         if (req.op === 'update') { doc = Object.assign({}, readDoc_(path) || {}, data || {}); }
-        if (path === 'site/team') setModerators_((doc && doc.moderators) || []);
+        if (path === 'site/team') setTeam_(doc || {}, email);
         else writeDoc_(path, doc);
         return { data: readDoc_(path), at: stamp_(path) };
       } finally { lock.releaseLock(); }
