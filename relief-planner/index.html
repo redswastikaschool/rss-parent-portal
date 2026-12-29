@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Event day relief planner · Staff sign-in</title>
+<link rel="icon" href="crest.png">
+<style>
+:root{--navy:#1b2463;--red:#d6252c;--ink:#1f2937;--mute:#5b6475;--bg:#f4f6fb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:3px solid var(--red)}
+.bar{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px}
+.bar img{height:40px}
+.cn{font-weight:900;font-size:16px;color:var(--red);line-height:1.1}
+.en{font-weight:800;font-size:13px;color:var(--navy);letter-spacing:.02em}
+.pp{font-size:11px;color:var(--mute)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.card{background:#fff;border:1px solid #e3e7f0;border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.08);max-width:520px;width:100%;padding:36px 32px;text-align:center}
+.card img{width:76px;height:76px}
+h1{font-size:26px;margin:14px 0 4px;color:var(--navy)}
+h1 span{display:block;font-size:16px;color:var(--red);margin-top:2px}
+p{margin:10px 0;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;padding:14px 26px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.btn:hover,.btn:focus-visible{background:#121a4d}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.status{font-size:14px;min-height:1.5em}
+ul{text-align:left;color:var(--mute);font-size:14px;margin:18px 0 0;padding-left:20px}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:16px}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header><div class="bar"><img src="crest.png" alt="Red Swastika School crest"><div><div class="cn">卍慈学校</div><div class="en">RED SWASTIKA SCHOOL</div><div class="pp">Event day relief planner</div></div></div></header>
+<main>
+<div class="card">
+<img src="crest.png" alt="">
+<h1>Staff sign-in<span>Event day relief planner</span></h1>
+<p>For admins and moderators who plan event days and relief.</p>
+<a class="btn" id="go" href="https://script.google.com/a/macros/moe.edu.sg/s/AKfycbyi0wg05wYBGQJhIwFxBxgy-zSxnNe6coDzFiN1EFgdK153MxoUcrIG61sDr1Jp7KaWXw/exec">Sign in with your ICON account</a>
+<p class="status" id="st" aria-live="polite"></p>
+<ul>
+<li>Use your <b>ICON email</b>. If Google asks, choose it from the list.</li>
+<li>If you see “You do not have access yet”, ask a planner admin to add your email.</li>
+<li>Teachers do not need this page. Use the timetable link shared by the school.</li>
+</ul>
+</div>
+</main>
+<footer>Red Swastika School</footer>
+<script>
+(function(){var go=document.getElementById('go'),st=document.getElementById('st');
+ if(/[?&]stay\b/.test(location.search))return;
+ st.textContent='Taking you to the planner…';
+ setTimeout(function(){location.href=go.href},1500)})();
+</script>
+</body>
+</html>
