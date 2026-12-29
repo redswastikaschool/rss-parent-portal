@@ -1064,7 +1064,7 @@ window.Portal={icons:Object.keys(DUO),duo,secIcon,tileIcon:id=>TILEICON[id]||'do
 }
 </script>
 <script>
-{const STAFF="https://claude.ai/artifact/V11e2dcwuXGiRpC4Hoqnyy",LIVE="";
+{const STAFF="https://script.google.com/a/macros/moe.edu.sg/s/AKfycbysRnKzor5HYkrxJfGS78zw-HO1D_9kTNiKZEO0euPaOvCPMw1HGymDJZWdWst-pJme/exec",LIVE="https://script.google.com/macros/s/AKfycbw9ww1gCGZZ1A1hUUbNIDEv_xE9BmDtHk3BtAbNeij93nY6sdolHiDyiVeVoWekciD51g/exec";
  const show=c=>Portal.boot({content:c,mode:'site',staffUrl:STAFF});
  const get=(u,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(0),ms);fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{clearTimeout(t);if(!j||!Array.isArray(j.pages))throw 0;res(j)}).catch(e=>{clearTimeout(t);rej(e)})});
  const local=()=>get('content.json?v='+Date.now(),15000);
