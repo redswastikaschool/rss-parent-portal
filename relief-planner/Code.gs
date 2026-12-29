@@ -1,10 +1,11 @@
 /**
  * Event day relief planner: server side.
  * Everything is kept in this Google Sheet. The People sheet lists the admins and moderators.
- * Teachers do not sign in: anyone who opens the page without being on that list gets the view-only timetables.
+ * Teachers do not sign in: anyone who opens the page without being on that list gets the timetables, which are view-only,
+ * and the checklist, where they can tick tasks for a class. The Ticks sheet keeps a record of every tick.
  * @OnlyCurrentDoc
  */
-var PEOPLE = 'People', DATA = 'Data', PART = 45000;
+var PEOPLE = 'People', DATA = 'Data', TICKS = 'Ticks', PART = 45000;
 var ROLES = ['admin', 'moderator'];
 
 function doGet(e) {
@@ -37,6 +38,9 @@ function sheet_(name) {
     s.getRange(1, 1, 1, 2).setValues([['Email', 'Role']]).setFontWeight('bold');
     s.getRange(2, 1, 1, 2).setValues([[owner_(), 'admin']]);
     s.setColumnWidth(1, 280);
+  } else if (name === TICKS) {
+    s.getRange(1, 1, 1, 7).setValues([['Date', 'Class', 'Task ID', 'Task', 'Done', 'Ticked by', 'When']]).setFontWeight('bold');
+    s.setColumnWidth(4, 420);
   } else {
     s.getRange(1, 1, 1, 5).setValues([['Record', 'Version', 'Saved at', 'Saved by', 'Contents. Please do not edit: use the planner']]).setFontWeight('bold');
     s.getRange(1, 1, s.getMaxRows(), s.getMaxColumns()).setNumberFormat('@').setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
@@ -178,6 +182,65 @@ function teacherData() {
   return out;
 }
 
+/* ---- the teacher checklist. Every tick is a new row in the Ticks sheet, and the latest row counts ---- */
+function tickRows_() {
+  var s = sheet_(TICKS), n = s.getLastRow() - 1;
+  return n < 1 ? [] : s.getRange(2, 1, n, 7).getValues();
+}
+function latest_(rows) {
+  var o = {};
+  rows.forEach(function (r) { o[r[0] + '|' + r[1] + '|' + r[2]] = r; });
+  return Object.keys(o).map(function (k) { return o[k]; }).filter(function (r) { return r[4] === 'Yes'; });
+}
+function tickMap_(rows) {
+  var o = {};
+  latest_(rows).forEach(function (r) {
+    var d = o[r[0]] = o[r[0]] || {}, c = d[r[1]] = d[r[1]] || {};
+    c[r[2]] = [String(r[5]), String(r[6])];
+  });
+  return o;
+}
+
+/** What has been ticked: {date: {class: {task: [name, when]}}}. Teachers get only the days shown to them. */
+function ticks() {
+  var c = CacheService.getScriptCache(), all = !!who_().role, v = all ? null : c.get('tk');
+  if (v) return v;
+  var o = tickMap_(tickRows_());
+  if (all) return JSON.stringify(o);
+  var ok = {};
+  JSON.parse(teacherData()).days.forEach(function (d) { if (o[d.date]) ok[d.date] = o[d.date]; });
+  v = JSON.stringify(ok);
+  if (v.length < 30000) c.put('tk', v, 20);
+  return v;
+}
+
+/** A teacher ticks or unticks one task for a class. Anyone with the teacher link can call this, so everything is checked against the plan. */
+function tick(date, cls, id, on, by) {
+  var D = JSON.parse(teacherData()), day = D.days.filter(function (d) { return d.date === date; })[0], lev = '', task;
+  if (!day) throw new Error('This day is no longer shown');
+  day.levels.forEach(function (l) { if (l.rows.some(function (r) { return r.n === cls; })) lev = l.n; });
+  task = (day.check || []).filter(function (k) { return k.id === id && (!k.lv || k.lv.split(/[,;]\s*/).indexOf(lev) >= 0); })[0];
+  if (!lev || !task) throw new Error('This task is no longer on the checklist');
+  if (D.names.indexOf(by) < 0) throw new Error('Choose your name first');
+  return locked_(function () {
+    var s = sheet_(TICKS), rows = tickRows_(), now = tickMap_(rows), had = !!((now[date] || {})[cls] || {})[id];
+    if (had !== !!on) {
+      if (rows.length > 4000) { /* keep only what counts */
+        var keep = latest_(rows);
+        s.getRange(2, 1, rows.length, 7).clearContent();
+        if (keep.length) s.getRange(2, 1, keep.length, 7).setNumberFormat('@').setValues(keep);
+        rows = keep;
+      }
+      var r = rows.length + 2, row = [date, cls, id, task.d.slice(0, 300), on ? 'Yes' : 'No', by, Utilities.formatDate(new Date(), 'Asia/Singapore', 'd MMM, h:mm a')];
+      if (r > s.getMaxRows()) s.insertRowAfter(s.getMaxRows());
+      s.getRange(r, 1, 1, 7).setNumberFormat('@').setValues([row]);
+      rows.push(row);
+      CacheService.getScriptCache().remove('tk');
+    }
+    return JSON.stringify((tickMap_(rows)[date] || {})[cls] || {});
+  });
+}
+
 function forTeachers_(S, D, date) {
   var name = {}, R = S.rooms || {}, special = {};
   S.teachers.forEach(function (t) { name[t.id] = t.name; });
@@ -216,7 +279,7 @@ function forTeachers_(S, D, date) {
   (D.away || []).forEach(function (x) { (away[nm(x.t)] = away[nm(x.t)] || []).push([x.from, x.to]); });
   var row = function (c) { var L = at[c] || []; for (var i = 0; i < 12; i++) L[i] = L[i] || null; return { n: c, p: L }; };
   return {
-    date: date, title: D.title, mine: mine, away: away,
+    date: date, title: D.title, mine: mine, away: away, check: D.check || [],
     levels: S.levels.filter(function (l) { return l.classes.length; }).map(function (l) {
       return { n: l.name, rows: l.classes.map(row), special: (l.special || []).filter(function (c) { return at[c]; }).map(row) };
     })

@@ -5,7 +5,7 @@ A Google Apps Script web app for planning event day timetables and relief. It ke
 - `Code.gs`: server side: who may sign in, saving and loading, and what teachers can see.
 - `Planner.html`: the planner, for admins and moderators signed in with their ICON email.
 - `index.html`: staff sign-in page that sends admins and moderators to the planner. Add `?stay` to the address to see it without being sent on.
-- `Teacher.html`: the view-only page for teachers, by teacher and by level. No sign-in.
+- `Teacher.html`: the page for teachers: timetables by teacher and by level (view-only), and a checklist each class can tick off. No sign-in. Ticks are kept in the Ticks sheet.
 
 ## Set up
 

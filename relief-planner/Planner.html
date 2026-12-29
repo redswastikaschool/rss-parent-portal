@@ -89,6 +89,12 @@ dialog::backdrop{background:rgba(8,11,35,.6)}dialog form{display:grid;gap:14px}
 details summary{cursor:pointer;font-weight:700;padding:8px 0}
 #toast{position:fixed;inset:auto auto 20px 50%;margin:0;transform:translateX(-50%);background:#131736;color:#fff;border-radius:10px;padding:10px 16px;z-index:9;width:max-content;max-width:92vw;font-weight:600;border:1px solid #6d78c4}
 #toast:empty{display:none}
+.pb{display:block;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}.pb u{display:block;height:100%;background:var(--teal)}
+.pcs{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center}.pcs>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.pcs button{text-align:left;line-height:1.25;font-size:14px}.pcs small{display:block;font-weight:600;font-size:13px;color:var(--mute)}.pcs .full{background:var(--tealbg);border-color:var(--teal)}
+.ckl{border:1px solid var(--line);border-radius:14px;overflow:hidden}.ckl h3{background:var(--navy);color:#fff;padding:10px 14px}.ckl h3 .mute{color:#d5daf8;font-weight:600;margin-left:6px}.ckl h4{margin:0;background:var(--soft);color:var(--navy);padding:7px 14px;font-size:14px}
+.ckr{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--line)}.ckr:last-child{border:0}.ckr>div{flex:1}.ckr p{white-space:pre-line;max-width:80ch;margin-top:2px}.ckn{text-align:right;font-weight:800;white-space:nowrap}.ckn small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.act3>b{flex:0 0 210px}.act3 small{display:block;color:var(--mute);font-size:13px}.ckr.act3 p{flex:1;margin:0;max-width:none}@media(max-width:700px){.act3{flex-wrap:wrap}.act3>b{flex:1 1 60%}.act3 p{order:3;flex:1 1 100%}}
+.bx{flex:none;width:24px;height:24px;border:2px solid #9aa2c8;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;color:#fff}.bx.on{background:var(--teal);border-color:var(--teal)}
 .tl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 </style>
 </head>
@@ -175,6 +181,7 @@ function sample(){
   const a=mk('Sports Day',1,[['Games stations',0,3,['P3','P4'],'Field'],['Finals',8,11,['P3','P4','P5'],'Field']]);
   a.away=[{t:'s1',from:420,to:1080,why:'On leave'},{t:'s4',from:600,to:1080,why:'Course or training'}];
   a.duties=[{id:'d1',name:'First aid point',from:450,to:570,ps:[{t:'s12'},{t:''}]}];
+  a.check=[['c1','Before the event','Class','Check that every student has a water bottle',''],['c2','Before the event','Class','Brief students on the games and safety rules','P3, P4'],['c3','End of Day 1','After the event','Confirm attendance before dismissal','']].map(([id,by,g,d,lv])=>({id,by,g,d,lv,n:''}));
   mk('Learning Journey, P5',4,[['Learning Journey',2,9,['P5'],'Off site']]);
   mk('Year-end concert',7,[['Concert',6,9,['P3','P4','P5'],'Hall']]);
   return S;
@@ -350,9 +357,25 @@ function shareV(D){const m=relTot(D),L=teachers().filter(t=>m[t.id]||(!notIn(t.i
   return `<p class="mute">Relief periods over all ${nd} event days, including days still to come. For planners only: it is not in the PDF for teachers. Suggestions put teachers of the class first, then whoever has the fewest periods that day.</p>
   ${did.length?`<div class="share"><b>Teacher</b><b></b><b>Total</b><b>This day</b><b>Days</b>${did.map(x=>`<span>${esc(x.t.name)}</span><i><u style="width:${x.n/mx*100}%"></u></i><strong>${x.n}</strong><span>${x.day}</span><span>${x.ds.size}</span>`).join('')}</div>`:'<p>No relief has been assigned yet.</p>'}
   <details><summary>${none.length} teachers with no relief so far</summary><p>${esc(none.map(x=>x.t.name).join(', '))}</p></details>`}
-const taskV=D=>`<div class="row"><p class="mute" style="flex:1 1 260px">What teachers do on this day. Tasks named after an activity also show on its relief cards and in the relief list.</p><button class="pri" data-a="task">Add task</button></div><section class="cards">${(D.tasks||[]).map((t,i)=>`<div class="item"><div class="row"><h3>${esc(t.s)}${t.lv?` <span class="mute">${esc(t.lv)}</span>`:''}</h3><span class="sp"></span><button data-task="${i}">Edit</button></div><p style="white-space:pre-line;max-width:75ch">${esc(t.d)}</p></div>`).join('')||'<p class="mute">No tasks yet.</p>'}</section>`;
+/* the teacher checklist: jobs to tick off by a deadline, grouped by when they are due. KP holds the ticks where teachers have a page to tick on */
+let KP=null;
+const forLv=(k,c)=>!k.lv||k.lv.split(/[,;]\s*/).includes(levelOf(c));
+const dueN=b=>{const m=String(b||'').match(/(day|week)\s*(\d+)/i);return m?(/day/i.test(m[1])?0:100)+ +m[2]:b?1000:2000};
+const dues=L=>{const m=new Map();for(const k of L)(m.get(k.by)||m.set(k.by,[]).get(k.by)).push(k);return[...m].sort((a,b)=>dueN(a[0])-dueN(b[0]))};
+const tkOf=c=>KP?.get(cur,c)||{},bar=(n,m)=>`<i class="pb"><u style="width:${m?Math.round(n/m*100):0}%"></u></i>`;
+const chkV=D=>{const K=D.check||[],C=S.setup.levels.flatMap(l=>l.classes),done=c=>K.filter(k=>forLv(k,c)&&tkOf(c)[k.id]).length;
+  return `<div class="row"><div style="flex:1 1 280px"><h2>Teacher checklist</h2><p class="mute">${KP?(D.pub?'Each class ticks these off on the teacher page.':'Teachers can tick these off once you press “Show to teachers”.'):'Jobs for teachers to finish, by deadline.'}</p></div><button class="pri" data-a="chk">Add to checklist</button></div>
+  ${KP&&K.length?`<section class="cards"><h3>Progress by class</h3>${S.setup.levels.filter(l=>l.classes.length).map(l=>`<div class="pcs"><b>${esc(l.name)}</b><div>${l.classes.map(c=>{const m=K.filter(k=>forLv(k,c)).length,n=done(c);return `<button data-kc="${esc(c)}" class="${m&&n===m?'full':''}">${esc(c.replace(/^\d\s*/,''))}<small>${n} of ${m}</small>${bar(n,m)}</button>`}).join('')}</div></div>`).join('')}</section>`:''}
+  ${dues(K).map(([by,L])=>`<section class="ckl"><h3>${esc(by||'No deadline')} <span class="mute">${L.length} task${L.length===1?'':'s'}</span></h3>${L.map((k,i)=>{const A=C.filter(c=>forLv(k,c)),n=A.filter(c=>tkOf(c)[k.id]).length;return `${k.g&&k.g!==L[i-1]?.g?`<h4>${esc(k.g)}</h4>`:''}<div class="ckr"><div><b>${esc(k.d)}</b>${k.lv?` <span class="mute">${esc(k.lv)} only</span>`:''}${k.n?`<p class="mute">${esc(k.n)}</p>`:''}</div>${KP?`<span class="ckn">${n} of ${A.length}<small>classes</small></span>`:''}<button data-chk="${esc(k.id)}">Edit</button></div>`}).join('')}</section>`).join('')||'<div class="item"><p class="mute">Nothing on the checklist yet.</p></div>'}`};
+function kcF(c){const L=(day().check||[]).filter(k=>forLv(k,c)),t=tkOf(c);
+  form(esc(c),`<p class="mute">${L.filter(k=>t[k.id]).length} of ${L.length} done</p>${dues(L).map(([by,L])=>`<section class="ckl"><h3>${esc(by||'No deadline')}</h3>${L.map(k=>{const x=t[k.id];return `<div class="ckr"><span class="bx ${x?'on':''}" role="img" aria-label="${x?'Done':'Not done'}">${x?'✓':''}</span><div><b>${esc(k.d)}</b>${x?`<p class="mute">${esc(x[0])}, ${esc(x[1])}</p>`:''}</div></div>`}).join('')}</section>`).join('')}`,close,'Close');dlg.querySelector('[data-a=x]').hidden=true}
+function chkF(id){const K=day().check||[],o=K.find(k=>k.id===id),k=o||{by:K.at(-1)?.by||'End of Day 1',g:K.at(-1)?.g||'',d:'',lv:'',n:''},dl=(i,f)=>`<datalist id="${i}">${[...new Set(K.map(f).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+  form(o?'Edit checklist task':'Add to checklist',`<label>Task<textarea id="f1" rows="2" required>${esc(k.d)}</textarea></label><div class="two"><label>Due<input id="f2" list="kb" value="${esc(k.by)}" placeholder="e.g. End of Day 1">${dl('kb',x=>x.by)}</label><label>Section<input id="f3" list="kg" value="${esc(k.g)}">${dl('kg',x=>x.g)}</label></div><label>Levels, blank for all<input id="f4" value="${esc(k.lv)}" placeholder="e.g. P3, P4"></label><label>Details, if any<textarea id="f5" rows="4">${esc(k.n)}</textarea></label>`,()=>{
+    const v={d:val('#f1'),by:val('#f2'),g:val('#f3'),lv:val('#f4').toUpperCase(),n:val('#f5')};mut(D=>{D.check??=[];const x=D.check.find(q=>q.id===id);if(x)return void Object.assign(x,v);const at=D.check.findLastIndex(q=>q.by===v.by&&q.g===v.g);D.check.splice(at<0?D.check.length:at+1,0,{id:uid(),...v})});close()},'Save',o?'<button type="button" class="del" data-a="kdl">Delete</button>':'');
+  const x=dlg.querySelector('[data-a=kdl]');if(x)x.onclick=()=>{mut(D=>{D.check=D.check.filter(q=>q.id!==id)});close()}}
+const taskV=D=>`${chkV(D)}<div class="row" style="margin-top:14px"><div style="flex:1 1 280px"><h2>What to do in each activity</h2><p class="mute">These also show on relief cards and in the relief list.</p></div><button data-a="task">Add note</button></div>${(D.tasks||[]).length?`<section class="ckl">${D.tasks.map((t,i)=>`<div class="ckr act3"><b>${esc(t.s)}${t.lv?`<small>${esc(t.lv)}</small>`:''}</b><p>${esc(t.d)}</p><button data-task="${i}">Edit</button></div>`).join('')}</section>`:'<p class="mute">No notes yet.</p>'}`;
 function taskF(i){const t=day().tasks?.[i]||{s:'',lv:'',d:''},acts=[...new Set(day().cells.map(c=>c.s).filter(Boolean))];
-  form(i>=0?'Edit task':'Add task',`<label>Activity or heading<input id="f1" required list="acts" value="${esc(t.s)}"><datalist id="acts">${acts.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label><label>Levels, blank for all<input id="f2" value="${esc(t.lv)}" placeholder="e.g. P3, P4"></label><label>What to do<textarea id="f3" rows="7" required>${esc(t.d)}</textarea></label>`,()=>{
+  form(i>=0?'Edit note':'Add note',`<label>Activity or heading<input id="f1" required list="acts" value="${esc(t.s)}"><datalist id="acts">${acts.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label><label>Levels, blank for all<input id="f2" value="${esc(t.lv)}" placeholder="e.g. P3, P4"></label><label>What to do<textarea id="f3" rows="7" required>${esc(t.d)}</textarea></label>`,()=>{
     const v={s:val('#f1'),lv:val('#f2').toUpperCase(),d:val('#f3')};mut(D=>{D.tasks??=[];i>=0?D.tasks[i]=v:D.tasks.push(v)});close()},'Save',i>=0?'<button type="button" class="del" data-a="tdl">Delete</button>':'');
   const x=dlg.querySelector('[data-a=tdl]');if(x)x.onclick=()=>{mut(D=>D.tasks.splice(i,1));close()}}
 function lvTabs(){const L=S.setup.levels.filter(l=>l.classes.length).map(l=>l.name);if(lv!=='all'&&!L.includes(lv))lv=L[0]||'all';return `<div class="seg">${[...L,'all'].map(l=>`<button data-lv="${esc(l)}" ${l===lv?'aria-current="true"':''}>${l==='all'?'All':esc(l)}</button>`).join('')}</div>`}
@@ -410,7 +433,7 @@ function newDay(){
   <label>Start from<select id="f3">${n?opt('week','The normal timetable for that weekday'):''}${opt('','A blank timetable')}${ds.map(d=>opt(d,`Copy of ${S.days[d].title}, ${fd(d)}`)).join('')}</select></label><label>Note (optional)<input id="f4"></label>`,()=>{
     const d=val('#f2'),src=val('#f3');if(S.days[d])return say('There is already an event day on that date');
     let D={cells:[],duties:[],tasks:[]};if(src==='week'){D=fromWeek(d);if(!D)return say('There is no normal timetable for that weekday')}else if(src)D=clone(S.days[src]);
-    D={title:val('#f1'),note:val('#f4'),cells:D.cells,duties:D.duties,tasks:D.tasks||[],away:[]};tidy(D);if(!canWrite)return say('You can view this planner but not change it');
+    D={title:val('#f1'),note:val('#f4'),cells:D.cells,duties:D.duties,tasks:D.tasks||[],...(D.check?.length?{check:D.check}:{}),away:[]};tidy(D);if(!canWrite)return say('You can view this planner but not change it');
     undoS.push([d,null]);put('days/'+d,D);cur=d;tab='tt';close();draw();say('Event day added')},'Add day');
 }
 const fromWeek=d=>{const w=S.week[(+d.slice(5,7)<=6?1:2)+'-'+WD[dt(d).getDay()]];return w?clone(w):null};
@@ -635,13 +658,13 @@ async function exportX(){const b=await book(),filename=`Relief ${cur} ${day().ti
 const saveSetup=fn=>{if(!canWrite)return say('You can view this planner but not change it');const s=clone(S.setup);fn(s);put('setup/main',s)};
 const ACT={undo(){const u=undoS.pop();if(!u)return;put('days/'+u[0],u[1]);if(u[1])cur=u[0];draw();say('Undone')},setup(){tab='setup';draw()},done(){tab='relief';draw()},own(){demo=false;S=blank();undoS=[];cur='';tab='setup';draw()},
   newday:newDay,editday:editDay,delday(){ask('Delete this event day?',`“${esc(day().title)}”, its timetable and its relief will be removed.`,()=>{undoS.push([cur,clone(day())]);put('days/'+cur,null);cur='';draw();say('Deleted')},'Delete')},
-  pub:setPub,bkup,loadx(){$('#xf').click()},padd:addP,psave:saveP,pdrop:dropP,tpage(){open(G.url+'?view=teacher','_blank')},away:awayF,task(){taskF(-1)},fill,block:blockF,addsp(){specF()},skipall:skipAll,copyc(){copyF()},paste:pasteF,duty(){dutyF('')},copy:copyL,xl:exportX,pdf:exportP,x:close,imp(){$('#bk').click()},dep(){$('#df').click()},
+  pub:setPub,bkup,loadx(){$('#xf').click()},padd:addP,psave:saveP,pdrop:dropP,tpage(){open(G.url+'?view=teacher','_blank')},away:awayF,chk(){chkF('')},task(){taskF(-1)},fill,block:blockF,addsp(){specF()},skipall:skipAll,copyc(){copyF()},paste:pasteF,duty(){dutyF('')},copy:copyL,xl:exportX,pdf:exportP,x:close,imp(){$('#bk').click()},dep(){$('#df').click()},
   addt(){const have=new Set(S.setup.teachers.map(t=>t.name.toLowerCase())),L=$('#names').value.split('\n').map(s=>s.trim()).filter(s=>s&&!have.has(s.toLowerCase())&&have.add(s.toLowerCase()));if(!L.length)return say('Type at least one new name');saveSetup(s=>L.forEach(name=>s.teachers.push({id:nid(name),name})));draw();say(L.length+' added')}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.a)return ACT[d.a]?.();
   if(d.day){cur=d.day;if(tab==='setup')tab='relief';return draw()}if(d.tab){tab=d.tab;return draw()}if(d.lv){lv=d.lv;return draw()}
   if(d.put)return setRel(d.g,d.put);if(d.pick)return pickF(d.pick);if(d.skip)return setNR(d.skip,1);if(d.unskip)return setNR(d.unskip,0);if(d.back)return mut(D=>D.away.splice(+d.back,1));
-  if(d.task)return taskF(+d.task);if(d.c)return cellF(d.c,+d.p);if(d.duty)return dutyF(d.duty);if(d.sp)return specF(d.sp);
+  if(d.chk)return chkF(d.chk);if(d.kc)return kcF(d.kc);if(d.task)return taskF(+d.task);if(d.c)return cellF(d.c,+d.p);if(d.duty)return dutyF(d.duty);if(d.sp)return specF(d.sp);
   if(d.tdel)return ask('Remove this teacher?',`${esc(tn(d.tdel))} will be taken off every event day here.`,()=>{const id=d.tdel;
     for(const k of['days','week'])for(const[i,D]of Object.entries(S[k])){if(!JSON.stringify(D).includes(`"${id}"`))continue;const X=clone(D);for(const c of X.cells)c.ps=c.ps.filter(q=>q.t!==id);for(const q of X.duties)for(const o of q.ps)if(o.t===id)o.t='';for(const c of[...X.cells,...X.duties])for(const q of c.ps)if(q.r===id)delete q.r;if(X.away)X.away=X.away.filter(a=>a.t!==id);put(k+'/'+i,X)}
     undoS=[];saveSetup(s=>{s.teachers=s.teachers.filter(t=>t.id!==id);s.teach=(s.teach||[]).filter(x=>x.t!==id)});draw()},'Remove')});
@@ -674,6 +697,7 @@ function dbBook(B){
     sh('Duties',[14,16,9,9,32,24,24],['Date','Duty ID','From','To','Duty','Teacher','Relief'],days.flatMap(d=>dut([d],B.days[d]))),
     sh('Away',[14,26,9,9,26],['Date','Teacher','From','To','Reason'],days.flatMap(d=>B.days[d].away.map(a=>[d,n(a.t),tm(a.from),tm(a.to),a.why]))),
     sh('Tasks',[14,28,16,90],['Date','Activity','Levels','What to do'],days.flatMap(d=>(B.days[d].tasks||[]).map(t=>[d,t.s,t.lv,t.d]))),
+    sh('Checklist',[14,18,34,70,14,90,12],['Date','Due','Section','Task','Levels','Details','Task ID'],days.flatMap(d=>(B.days[d].check||[]).map(k=>[d,k.by,k.g,k.d,k.lv,k.n,k.id]))),
     sh('Teachers',[32,22],['Name','Suggest for relief'],B.setup.teachers.map(t=>[t.name,(B.setup.norel||[]).includes(t.id)?'No':''])),
     sh('Teaching',[10,24,12,30,16],['Level','Class or group','Subject','Teacher','When'],(B.setup.teach||[]).map(x=>[x.lv,x.c,x.r,n(x.t),x.g])),
     sh('Locations',[24,34],['Class or subject','Usual location'],[['PE','s:PE'],['Art','s:ART'],['Music','s:MU'],...B.setup.levels.flatMap(l=>[...l.classes,...(l.special||[])].map(c=>[c,c]))].map(([a,k])=>[a,B.setup.rooms?.[k]||''])),
@@ -698,6 +722,7 @@ async function parse(buf){
   for(const r of X.Teaching||[])if(r.Teacher&&r.Subject)B.setup.teach.push({lv:r.Level||'',c:r['Class or group']||'',r:roleOf(r.Subject)||r.Subject,t:nm(r.Teacher),g:r.When||''});
   for(const r of X['Event days']){const d=rdD(r.Date);if(d)B.days[d]={title:r.Event||'Event day',note:r.Note||'',cells:[],duties:[],tasks:[],away:[]};else skip++}
   for(const r of X.Tasks||[]){const D=B.days[rdD(r.Date)];if(D&&r.Activity)D.tasks.push({s:r.Activity,lv:r.Levels||'',d:r['What to do']||''});else skip++}
+  for(const r of X.Checklist||[]){const D=B.days[rdD(r.Date)];if(D&&r.Task){const L=D.check??=[];let id=(r['Task ID']||'').replace(/[^\w-]/g,'').slice(0,20);while(!id||L.some(k=>k.id===id))id=uid();L.push({id,by:r.Due||'',g:r.Section||'',d:r.Task,lv:r.Levels||'',n:r.Details||''})}else skip++}
   for(const r of X.Timetable){const D=B.days[rdD(r.Date)],p=rdP(r.Period);if(!D||p<0||!r.Class){skip++;continue}const ps=[];for(let i=1;('Teacher '+i)in r;i++){const t=nm(r['Teacher '+i]),w=r['Relief '+i],q=isNR(w)?'':nm(w);if(t)ps.push(isNR(w)?{t,nr:1}:q?{t,r:q}:{t})}
     D.cells=D.cells.filter(c=>c.c!==r.Class||c.p!==p);D.cells.push({c:r.Class,p,s:r.Activity||'',v:r.Venue||'',ps})}
   const dut=(D,r)=>{const from=rdT(r.From),to=rdT(r.To);if(!D||!(to>from)){skip++;return}const k=r['Duty ID']||[r.From,r.To,r.Duty].join(' ');let q=D.duties.find(q=>q.id===k);if(!q)D.duties.push(q={id:k,name:r.Duty||'Duty',from,to,ps:[]});if(r.Teacher!=='(no places)'){const x=isNR(r.Relief)?'':nm(r.Relief);q.ps.push(isNR(r.Relief)?{t:nm(r.Teacher),nr:1}:x?{t:nm(r.Teacher),r:x}:{t:nm(r.Teacher)})}};
@@ -737,14 +762,23 @@ function setPub(){
   const D=day(),I=items(D),n=I.filter(i=>i.need).length;if(D.pub)return ask('Hide this day from teachers?','Teachers will no longer see it. Your plan stays as it is.',()=>mut(D=>{delete D.pub},'Hidden from teachers'),'Hide');
   ask('Show this day to teachers?',`Teachers will see their own timetable and the level timetables for ${esc(D.title)}. Changes you make after this show straight away.${n?` <b>${n} place${n===1?' still needs':'s still need'} cover</b> and will show as “Relief to be arranged”.`:''} They do not sign in, so anyone with the teacher link can see it, including who is away. Reasons for absence and the relief count are never shown.`,()=>mut(D=>{D.pub=1},'Teachers can now see this day'),'Show');
 }
+/* ---- ticks from the teacher page ---- */
+const TK={d:{},j:''};KP={get:(d,c)=>TK.d[d]?.[c]};
+const getTK=()=>{if(G.ok&&!demo&&!document.hidden)call('ticks').then(j=>{if(j!==TK.j){TK.j=j;TK.d=JSON.parse(j);if(tab==='task')redraw()}},()=>{})};
+setInterval(()=>{if(tab==='task')getTK()},20000);
+document.addEventListener('click',e=>{if(e.target.closest('[data-tab=task]'))getTK()});
 /* ---- Excel data files ---- */
 async function bkup(){saveAs(await dbBook(clone(S)),'Copy '+today()+' Event day relief data.xlsx')}
 async function loadX(f){let B;try{B=await parse(await f.arrayBuffer())}catch(e){return say('Could not read the file: '+e.message)}
   const ds=Object.keys(B.days),gone=demo?[]:Object.keys(S.days).filter(d=>!B.days[d]);
-  ask('Load this data file?',`${B.setup.teachers.length} teachers, ${B.setup.levels.reduce((n,l)=>n+l.classes.length,0)} classes and ${ds.length} event day${ds.length===1?'':'s'}.${demo?'':` This replaces everything in the planner now${gone.length?`, and removes ${gone.length} event day${gone.length===1?'':'s'} not in the file`:''}.`}${parse.skip?` ${parse.skip} rows could not be read.`:''}`,()=>{
-    const old=demo?blank():S;if(demo)S=blank();demo=false;undoS=[];for(const d of ds)if(old.days[d]?.pub)B.days[d].pub=1;
+  const all=()=>{const old=demo?blank():S;if(demo)S=blank();demo=false;undoS=[];for(const d of ds)if(old.days[d]?.pub)B.days[d].pub=1;
     put('setup/main',B.setup);for(const k of['days','week']){for(const i in old[k])if(!B[k][i])put(k+'/'+i,null);for(const i in B[k])put(k+'/'+i,B[k][i])}
-    cur='';tab='relief';draw();say('Loaded. Wait for “Saved” at the top')},'Load')}
+    cur='';tab='relief';draw();say('Loaded. Wait for “Saved” at the top')};
+  const hit=demo?[]:ds.filter(d=>S.days[d]&&(B.days[d].check?.length||B.days[d].tasks.length));
+  const only=()=>{for(const d of hit){const D=clone(S.days[d]);D.tasks=B.days[d].tasks;if(B.days[d].check?.length)D.check=B.days[d].check;put('days/'+d,D)}undoS=[];cur=hit[0];tab='task';draw();getTK();say('Tasks loaded. Everything else is unchanged')};
+  const info=`${B.setup.teachers.length} teachers, ${B.setup.levels.reduce((n,l)=>n+l.classes.length,0)} classes and ${ds.length} event day${ds.length===1?'':'s'}.${parse.skip?` ${parse.skip} rows could not be read.`:''}`;
+  form('Load this data file?',`<p>${info}</p>${hit.length?`<label>What to load<select id="f1">${opt('all','Everything')}${opt('t','Only the tasks and checklist')}</select></label>`:''}<p id="lw">${demo?'':`This replaces everything in the planner now, including relief${gone.length?`, and removes ${gone.length} event day${gone.length===1?'':'s'} not in the file`:''}.`}</p>`,()=>{const t=val('#f1')==='t';close();t?only():all()},'Load');
+  if(hit.length)$('#f1').onchange=e=>$('#lw').hidden=e.target.value==='t'}
 /* ---- start ---- */
 let late=false;
 const redraw=()=>{if(dlg.open||document.activeElement?.matches('main input,main textarea,main select')||$('#pn')?.value.trim())late=true;else{late=false;draw()}};
