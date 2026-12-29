@@ -858,8 +858,8 @@ const tx=v=>{if(!v)return'';if(typeof v==='string')return v;return zh()?(v.zh||v
 const tx2=v=>{if(!v||typeof v==='string')return'';const a=zh()?v.en:v.zh,b=tx(v);return a&&a!==b?a:''};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const safeUrl=u=>typeof u==='string'&&(/^https?:\/\/[^\s"'<>]+$/i.test(u)||/^#[a-z0-9-]+$/i.test(u));
-const asset=p=>(window.PORTAL_ASSETS&&window.PORTAL_ASSETS[p])||p;
-const photoUrl=p=>{if(typeof p!=='string'||!p)return'';if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p))return p;if(/^img\/[a-z0-9-]+\.(jpg|png|webp)$/.test(p))return asset(p);if(/^[A-Za-z0-9_-]+$/.test(p))return'/_blob/'+p;return''};
+const asset=p=>(window.PORTAL_ASSETS&&window.PORTAL_ASSETS[p])||(window.PORTAL_IMG_BASE&&/^img\//.test(p)?window.PORTAL_IMG_BASE+p:p);
+const photoUrl=p=>{if(typeof p!=='string'||!p)return'';if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p))return p;if(/^img\/[a-z0-9-]+\.(jpg|png|webp)$/.test(p))return asset(p);if(/^gd:[A-Za-z0-9_-]{20,}$/.test(p))return'https://lh3.googleusercontent.com/d/'+p.slice(3)+'=w1600';if(/^[A-Za-z0-9_-]+$/.test(p))return'/_blob/'+p;return''};
 const PCOL={level:['#1d4ed8','#fff'],'p1-2027':['#dc2626','#fff'],p1:['#16a34a','#fff'],p2:['#0d9488','#fff'],p3:['#2563eb','#fff'],p4:['#9333ea','#fff'],p5:['#ea580c','#fff'],p6:['#db2777','#fff'],'school-information':['#15803d','#fff'],learning:['#c2410c','#fff'],services:['#f5b700','#1b2463'],helpandsupport:['#0e7490','#fff'],support:['#db2777','#fff'],contact:['#0e7490','#fff']};
 const TXTC={green:['#15803d','#52d47f'],gold:['#b45309','#ffc53f'],sky:['#0369a1','#4eb0ff'],purple:['#6d28d9','#ab90ff'],pink:['#be185d','#ff6d9d'],teal:['#0f766e','#2fd6c1'],orange:['#c2410c','#ff8a3d'],red:['#d6252c','#ff505a']};
 const hcol=k=>{const c=TXTC[k]||TXTC.red;return'light-dark('+c[0]+','+c[1]+')'};
@@ -1000,9 +1000,9 @@ function pdfView(l){const id=driveFileId(l.url),nm=tx(l.label);return '<figure c
 function okPage(p){return typeof p==='string'&&/^img\/guides\/[a-z0-9-]+\.(jpg|png|webp)$/.test(p)}
 function pdfSlides(l){const pg=l.pages.filter(okPage),n=pg.length,nm=tx(l.label),ar=/^\d{1,2}\/\d{1,2}$/.test(l.ratio||'')?l.ratio:'16/9';const pl=zh()?'第 1 页，共 '+n+' 页':'Page 1 of '+n;
  return '<figure class="pdfv slides" data-i="0" data-pages="'+esc(JSON.stringify(pg))+'" tabindex="0" aria-roledescription="'+(zh()?'幻灯片':'slides')+'" aria-label="'+esc(nm)+'"><figcaption><span class="k pdf">'+icon('pdf')+'</span><b>'+esc(nm)+'</b>'+A(l.url,esc(zh()?'打开 PDF':'Open PDF')+' '+icon('out'),'pdfo')+'</figcaption>'
- +'<div class="pvs" style="aspect-ratio:'+ar.replace('/',' / ')+'"><img src="'+esc(pg[0])+'" alt="'+esc(nm+' – '+pl)+'" loading="lazy" decoding="async"></div>'
+ +'<div class="pvs" style="aspect-ratio:'+ar.replace('/',' / ')+'"><img src="'+esc(asset(pg[0]))+'" alt="'+esc(nm+' – '+pl)+'" loading="lazy" decoding="async"></div>'
  +'<div class="pvbar"><button type="button" class="pvb" data-pv="-1" disabled aria-label="'+(zh()?'上一页':'Previous page')+'">'+icon('arrow')+'<span>'+(zh()?'上一页':'Previous')+'</span></button><span class="pvc" aria-live="polite">'+(zh()?'1 / '+n:'1 / '+n)+'</span><button type="button" class="pvb nx" data-pv="1"'+(n<2?' disabled':'')+' aria-label="'+(zh()?'下一页':'Next page')+'"><span>'+(zh()?'下一页':'Next')+'</span>'+icon('arrow')+'</button></div></figure>'}
-function pvGo(fig,d){let pg;try{pg=JSON.parse(fig.dataset.pages)}catch(e){return}const n=pg.length,i=Math.max(0,Math.min(n-1,(+fig.dataset.i||0)+d));if(i===+fig.dataset.i)return;fig.dataset.i=i;const im=fig.querySelector('.pvs img'),nm=fig.getAttribute('aria-label');im.src=pg[i];im.alt=nm+' – '+(zh()?'第 '+(i+1)+' 页，共 '+n+' 页':'Page '+(i+1)+' of '+n);fig.querySelector('.pvc').textContent=(i+1)+' / '+n;fig.querySelector('[data-pv="-1"]').disabled=i===0;fig.querySelector('[data-pv="1"]').disabled=i===n-1;if(i+1<n){const p=new Image();p.src=pg[i+1]}}
+function pvGo(fig,d){let pg;try{pg=JSON.parse(fig.dataset.pages)}catch(e){return}const n=pg.length,i=Math.max(0,Math.min(n-1,(+fig.dataset.i||0)+d));if(i===+fig.dataset.i)return;fig.dataset.i=i;const im=fig.querySelector('.pvs img'),nm=fig.getAttribute('aria-label');im.src=asset(pg[i]);im.alt=nm+' – '+(zh()?'第 '+(i+1)+' 页，共 '+n+' 页':'Page '+(i+1)+' of '+n);fig.querySelector('.pvc').textContent=(i+1)+' / '+n;fig.querySelector('[data-pv="-1"]').disabled=i===0;fig.querySelector('[data-pv="1"]').disabled=i===n-1;if(i+1<n){const p=new Image();p.src=pg[i+1]}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const f=b.closest('.pdfv.slides');if(f){e.preventDefault();pvGo(f,+b.dataset.pv)}});
 document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('.pdfv.slides');if(!f)return;if(e.key==='ArrowRight'){e.preventDefault();pvGo(f,1)}else if(e.key==='ArrowLeft'){e.preventDefault();pvGo(f,-1)}});
 let pvT=null;document.addEventListener('touchstart',e=>{const f=e.target.closest&&e.target.closest('.pdfv.slides .pvs');pvT=f?{f:f.closest('.pdfv'),x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
@@ -1060,13 +1060,15 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;doSearch()}});
 window.addEventListener('hashchange',()=>{{const h=location.hash.slice(1),u=unalias(h);if(u!==h)history.replaceState(null,'','#'+u)}searchOpen=false;menuOpen=false;ddOpen=false;q='';render()});
-window.Portal={icons:Object.keys(DUO),duo,secIcon,tileIcon:id=>TILEICON[id]||'doc',taskIcon:k=>TASKICON[k]||'star',boot(o){C=o.content;mode=o.mode||'live';staffUrl=/^https:\/\/claude\.ai\//.test(o.staffUrl||'')?o.staffUrl:'';if(mode==='export'){try{route=decodeURIComponent(location.hash.slice(1))}catch(e){route=''}}render()},setContent(c,o){C=c;previewing=!!(o&&o.preview);render()},get content(){return C},render};
+window.Portal={icons:Object.keys(DUO),duo,secIcon,tileIcon:id=>TILEICON[id]||'doc',taskIcon:k=>TASKICON[k]||'star',boot(o){C=o.content;mode=o.mode||'live';staffUrl=/^https:\/\/(claude\.ai\/|script\.google\.com\/)/.test(o.staffUrl||'')?o.staffUrl:'';if(mode==='export'){try{route=decodeURIComponent(location.hash.slice(1))}catch(e){route=''}}render()},setContent(c,o){C=c;previewing=!!(o&&o.preview);render()},get content(){return C},render};
 }
 </script>
 <script>
-{const STAFF='https://claude.ai/artifact/V11e2dcwuXGiRpC4Hoqnyy';
+{const STAFF="https://claude.ai/artifact/V11e2dcwuXGiRpC4Hoqnyy",LIVE="";
  const show=c=>Portal.boot({content:c,mode:'site',staffUrl:STAFF});
- fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(show).catch(()=>{document.getElementById('app').innerHTML='<p style="padding:40px;font:16px sans-serif">The portal could not load. Please refresh the page, or call the school at 6443 0380.</p>'})}
+ const get=(u,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(0),ms);fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{clearTimeout(t);if(!j||!Array.isArray(j.pages))throw 0;res(j)}).catch(e=>{clearTimeout(t);rej(e)})});
+ const local=()=>get('content.json?v='+Date.now(),15000);
+ (LIVE?get(LIVE+'?json=1',8000).catch(local):local()).then(show).catch(()=>{document.getElementById('app').innerHTML='<p style="padding:40px;font:16px sans-serif">The portal could not load. Please refresh the page, or call the school at 6443 0380.</p>'})}
 </script>
 </body>
 </html>
