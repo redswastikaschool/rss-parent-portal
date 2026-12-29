@@ -4281,14 +4281,6 @@
         "zh": "教师名单"
        },
        "url": "#school-information--teachers"
-      },
-      {
-       "kind": "form",
-       "label": {
-        "en": "School helpline (for Child's ICT Account)",
-        "zh": "学校支援热线（孩子的ICT账户）"
-       },
-       "url": "https://go.gov.sg/rss-schoolhelpline"
       }
      ],
      "rows": [
@@ -4311,7 +4303,7 @@
         "en": "MIMS, SLS, Student iCON",
         "zh": "MIMS、SLS、Student iCON"
        },
-       "value": "School helpline form, or 6443 0380 (weekdays 8am–5pm)"
+       "value": "[School helpline form](https://go.gov.sg/rss-schoolhelpline), or 6443 0380 (weekdays 8am–5pm)"
       },
       {
        "label": {
