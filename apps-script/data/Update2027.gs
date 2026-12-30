@@ -2,7 +2,7 @@
  * One-off update for 2027: switch P1–P6 to the 2027 form and subject teacher lists,
  * replace the 2026 parent conference slides (P2–P6) with empty 2027 folders, label P1's conference folder 2027,
  * clear the 2026 Exams and Assessments documents (the section stays, ready for 2027),
- * and point Letters and Announcements at the empty Parents Gateway folders in Parent Portal v2.
+ * and clear the listed letters in Letters and Announcements (each level keeps its own folder).
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
  */
@@ -21,14 +21,6 @@ function update2027() {
     p4: '1OIGUbO3PnaF5C5lfvcWuewJWuwmVBEYp',
     p5: '1tSideiLZAg2olUd8bvVzoj9DP4N2Hp4X',
     p6: '11i5WIlHNIgmu9HfVmVB5QySzITwyLcyp'
-  };
-  const PG = { // empty folders in Parent Portal v2 › 2. Primary 1 to Primary 6
-    p1: '1y3KSCmwsO6FGSaKEM461wgplaTlcnnO1',
-    p2: '1H9tBh5bYrdA3y_mimkZc8bWo40m6oR_4',
-    p3: '1diQqwTerQPxgecsdLSBfIm4xxg7n3R3X',
-    p4: '1Txq0BqvHXmOCKmwaVglERdSN8HKdc_1z',
-    p5: '1bSQHtWnshPgoOWvnAc1lx7D7PELh89O5',
-    p6: '1Ktic1iNL8ri-2jP33fIpDDmdFOfyfbzt'
   };
   const ZH = { p2: '二', p3: '三', p4: '四', p5: '五', p6: '六' };
   const url = id => 'https://drive.google.com/file/d/' + id + '/view';
@@ -85,13 +77,13 @@ function update2027() {
           }
         });
       }
-      // Letters and Announcements: use the empty Parents Gateway folder, keep the section
-      if (PG[p.id]) {
+      // Letters and Announcements: clear the listed letters, keep the same folder and section
+      if (/^p[1-6]$/.test(p.id)) {
         (p.sections || []).filter(s => s.id === 'pg').forEach(s => {
           (s.links || []).filter(l => l.kind === 'folder').forEach(l => {
-            if ((l.url || '').indexOf(PG[p.id]) < 0) letters += (l.items || []).length;
-            l.url = 'https://drive.google.com/drive/folders/' + PG[p.id];
+            const before = (l.items || []).length;
             l.items = [];
+            letters += before - l.items.length;
             l.checked = '2026-12-30';
           });
         });
