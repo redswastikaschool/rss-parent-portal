@@ -11,6 +11,7 @@
  * Parenting Support: Parent Webinars / Parent Engagement Forum texts no longer tied to one date; AI in primary schools document dates set to 1 Jan 2027.
  * Who do I contact?: removes the 'School bus until 31 Dec 2026' (Goh Transport) row.
  * Links every mention of the MIMS Self-Service Password Reset (SSPR) and the school helpline form in page text.
+ * My Child's Level › Primary 1: adds the Year Head welcome video, School Life and Routines (FAQs) and Settling into Primary 1 infographics, with picture cards.
  * No folder link is changed.
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
@@ -38,7 +39,7 @@ function update2027() {
   ['site/published', 'site/draft'].forEach(path => {
     const doc = readDoc_(path);
     if (!doc || !doc.content || !doc.content.pages) { report.push(path + ': not found'); return; }
-    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0, hbl = 0, support = 0, aiDates = 0, busRow = 0, textLinks = 0, hb2027 = 0;
+    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0, hbl = 0, support = 0, aiDates = 0, busRow = 0, textLinks = 0, hb2027 = 0, p1media = 0;
     doc.content.pages.forEach(p => {
       // Level pages: the teacher list link and the section text
       if (NEW[p.id]) {
@@ -190,6 +191,12 @@ function update2027() {
         if (s.body) ['en', 'zh'].forEach(k => { if (typeof s.body[k] === 'string') s.body[k] = linkText_(s.body[k], c => textLinks += c); });
         (s.rows || []).forEach(r => { if (r && typeof r.value === 'string') r.value = linkText_(r.value, c => textLinks += c); });
       });
+      // My Child's Level › Primary 1: welcome video, FAQs and settling-in infographics (added once, at the top)
+      if (p.id === 'p1') {
+        p.sections = p.sections || [];
+        const add = P1_MEDIA_().filter(n => !p.sections.some(x => x.id === n.id));
+        if (add.length) { p.sections.unshift.apply(p.sections, add); p1media += add.length; }
+      }
       // School Information: show the 2027 lists in the teachers folder straight away
       if (p.id === 'school-information') {
         (p.sections || []).filter(s => s.id === 'teachers').forEach(s => {
@@ -209,7 +216,7 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed, ' + hbl + ' old HBL overview removed, ' + support + ' Parenting Support sections reworded, ' + aiDates + ' AI document dates set to 1 Jan 2027, ' + busRow + ' old school bus contact removed, ' + textLinks + ' text links added, ' + hb2027 + ' 2027 Student Handbook added');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed, ' + hbl + ' old HBL overview removed, ' + support + ' Parenting Support sections reworded, ' + aiDates + ' AI document dates set to 1 Jan 2027, ' + busRow + ' old school bus contact removed, ' + textLinks + ' text links added, ' + hb2027 + ' 2027 Student Handbook added, ' + p1media + ' P1 sections added');
   });
 
   try {
@@ -243,4 +250,28 @@ function linkText_(t, count) {
     });
   });
   return t;
+}
+
+// Sections for My Child's Level › Primary 1, from the old site's Primary 1 (2027) page.
+function P1_MEDIA_() {
+  const f = id => 'https://drive.google.com/file/d/' + id + '/view';
+  return [
+    { id: 'yh-welcome', icon: 'video', title: { en: 'Welcome Message by Year Head (Lower Primary)', zh: '低年级级主任欢迎词' },
+      sub: { en: 'A video welcome for P1 parents', zh: '给一年级家长的欢迎视频' },
+      body: { en: 'For the best viewing on a phone, turn it sideways.', zh: '用手机观看时，可把手机横放。' }, rows: [],
+      links: [{ kind: 'video', embed: true, label: { en: 'Welcome message by Year Head (Lower Primary)', zh: '低年级级主任欢迎词' },
+        url: 'https://docs.google.com/presentation/d/e/2PACX-1vRXu-51YvFTs8DXuLinpJ2SVEcFhNpmyE7s8eVWDCvZvpxl0OPboZUA6O-TC-S4lK3wpTvOk3vj0Tbr/embed' }] },
+    { id: 'p1-routines', icon: 'clock', title: { en: 'School Life and Routines', zh: '校园生活与作息' },
+      sub: { en: 'Answers to common questions', zh: '常见问题解答' },
+      body: { en: 'What a school day looks like, with answers to common questions.', zh: '介绍学校一天的安排，并解答常见问题。' }, rows: [],
+      links: [{ kind: 'pdf', label: { en: 'FAQs', zh: '常见问题' }, url: f('1z1HEhSyYVwMX3gi18V527PpuodJ8Pqoq'), thumb: '1YRlL3XI8rHw1FuPCZF0kiVxoT81KG-QD' }] },
+    { id: 'p1-settling', icon: 'backpack', title: { en: 'Settling Into Primary 1', zh: '适应一年级生活' },
+      sub: { en: 'Infographics for parents', zh: '给家长的图表' },
+      body: { en: '', zh: '' }, rows: [],
+      links: [
+        { kind: 'pdf', label: { en: 'A Bright New Beginning', zh: '美好的新开始' }, url: f('1g4QXuhkrIBbpQxfDGhlXj0qc2rL20hxp'), thumb: '1g4QXuhkrIBbpQxfDGhlXj0qc2rL20hxp' },
+        { kind: 'pdf', label: { en: 'Building Bright Foundations Together', zh: '携手打好基础' }, url: f('10r3tSZAe44_F7vpW9OI8j3_Uv33uxRBb'), thumb: '10r3tSZAe44_F7vpW9OI8j3_Uv33uxRBb' },
+        { kind: 'pdf', label: { en: "Supporting your child's Primary 1 Journey", zh: '陪伴孩子走过一年级' }, url: f('1yyAI9HTBHbKaWtaJjUkqc6L5_YwmI4pw'), thumb: '1yyAI9HTBHbKaWtaJjUkqc6L5_YwmI4pw' }
+      ] }
+  ];
 }
