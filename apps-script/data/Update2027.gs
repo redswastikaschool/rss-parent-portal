@@ -1,6 +1,6 @@
 /**
  * One-off update for 2027: switch P1–P6 to the 2027 form and subject teacher lists,
- * remove the 2026 parent conference slides (P2–P6), and label P1's conference folder 2027.
+ * replace the 2026 parent conference slides (P2–P6) with empty 2027 folders, and label P1's conference folder 2027.
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
  */
@@ -13,6 +13,14 @@ function update2027() {
     p5: '1P0tDrVDr-blXfMKkgIR8qm8m3ROafTRl',
     p6: '1SonLPHR6a4s54f1Gr9z9hUnSpqY5ic6Z'
   };
+  const CONF = { // empty 2027 parent conference folders in Parent Portal v2 › 2. Primary 1 to Primary 6 › 2. Teachers and parent conference
+    p2: '1wnNV2c-I4rGSqZFldwQlOh3pA7ig9BXO',
+    p3: '1U7THXyU6TLHXzn8mwr83k6OtL1dQNF84',
+    p4: '1OIGUbO3PnaF5C5lfvcWuewJWuwmVBEYp',
+    p5: '1tSideiLZAg2olUd8bvVzoj9DP4N2Hp4X',
+    p6: '11i5WIlHNIgmu9HfVmVB5QySzITwyLcyp'
+  };
+  const ZH = { p2: '二', p3: '三', p4: '四', p5: '五', p6: '六' };
   const url = id => 'https://drive.google.com/file/d/' + id + '/view';
   const report = [];
 
@@ -37,16 +45,20 @@ function update2027() {
               links++;
             }
           });
-          const before = (s.links || []).length;
-          s.links = (s.links || []).filter(l => !(l.kind !== 'folder' && /parent conference/i.test((l.label || {}).en || '') && /2026/.test(JSON.stringify(l.label || {}))));
-          conf += before - s.links.length;
+          if (CONF[p.id]) {
+            const folder = { kind: 'folder', label: { en: p.id.toUpperCase() + ' parent conference slides 2027', zh: '2027年' + ZH[p.id] + '年级家长会简报' },
+              url: 'https://drive.google.com/drive/folders/' + CONF[p.id], items: [], checked: '2026-12-30' };
+            const i = (s.links || []).findIndex(l => l.kind !== 'folder' && /parent conference/i.test((l.label || {}).en || '') && /2026/.test(JSON.stringify(l.label || {})));
+            const have = (s.links || []).some(l => (l.url || '').indexOf(CONF[p.id]) >= 0);
+            if (i >= 0) { s.links[i] = folder; conf++; }
+            else if (!have) { s.links = (s.links || []).concat([folder]); conf++; }
+          }
           const b = s.body || {};
           if (b.en) b.en = b.en
             .replace('teachers for 2026', 'teachers for 2027');
-          const hasSlides = (s.links || []).some(l => /parent conference/i.test((l.label || {}).en || ''));
-          if (b.en && !hasSlides) b.en = b.en.replace(/, and the slides shared at (this year's|the 20\d\d) parent conference\./, '.');
+          if (b.en) b.en = b.en.replace('the slides shared at the 2026 parent conference.', "the slides shared at this year's parent conference.");
           if (b.zh) b.zh = b.zh.replace(/^2026年/, '2027年');
-          if (b.zh && !hasSlides) b.zh = b.zh.replace(/，以及(今年|20\d\d年)家长会的简报。/, '。');
+          if (b.zh) b.zh = b.zh.replace('以及2026年家长会的简报', '以及今年家长会的简报');
         });
       }
       // School Information: show the 2027 lists in the teachers folder straight away
@@ -68,12 +80,12 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' old conference slide links removed');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders');
   });
 
   try {
     const log = readDoc_('site/log') || { entries: [] };
-    const what = 'Updated P1–P6 to the 2027 teacher lists and removed the 2026 conference slides';
+    const what = 'Updated P1–P6 to the 2027 teacher lists and 2027 parent conference folders';
     if ((log.entries || [])[0] && log.entries[0].what === what) throw 'already logged';
     log.entries = [{ t: Date.now(), who: Session.getEffectiveUser().getEmail(), what: what }].concat(log.entries || []).slice(0, 150);
     writeDoc_('site/log', log);
