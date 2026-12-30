@@ -8,6 +8,7 @@
  * School Information › Student Handbook: removes the 2026 handbook link and sets the section up for 2027.
  * Homework Guidelines: keeps the folder, clears the listed PDF. Canteen Menus: removes the 2026 menu, text set for 2027.
  * Learning Resources › Home-based Learning: removes the May 2026 HBL overview.
+ * Parenting Support: Parent Webinars / Parent Engagement Forum texts no longer tied to one date; AI in primary schools document dates set to 1 Jan 2027.
  * No folder link is changed.
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
@@ -35,7 +36,7 @@ function update2027() {
   ['site/published', 'site/draft'].forEach(path => {
     const doc = readDoc_(path);
     if (!doc || !doc.content || !doc.content.pages) { report.push(path + ': not found'); return; }
-    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0, hbl = 0;
+    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0, hbl = 0, support = 0, aiDates = 0;
     doc.content.pages.forEach(p => {
       // Level pages: the teacher list link and the section text
       if (NEW[p.id]) {
@@ -148,6 +149,27 @@ function update2027() {
           if (b.zh) b.zh = b.zh.replace('概览列出各年级的学习活动。', '每次居家学习日前，各年级的学习活动概览会上载到这里。');
         });
       }
+      // Parenting Support: webinar and forum sections now hold all future materials; AI document dates to 1 Jan 2027
+      if (p.id === 'support') {
+        (p.sections || []).forEach(s => {
+          if (s.id === 'webinar') {
+            const t = { en: 'Parent Webinars', zh: '家长网络研讨会' };
+            if (JSON.stringify(s.title) !== JSON.stringify(t)) support++;
+            s.title = t;
+            s.sub = { en: 'Recordings and materials from our webinars', zh: '历次研讨会的录像与资料' };
+            s.body = { en: 'Recordings and materials from parent webinars held at RSS.', zh: '本校举办的家长网络研讨会的录像与资料。' };
+          }
+          if (s.id === 'forum') {
+            const b = { en: 'Key takeaways and recordings from Parent Engagement Forums held at RSS.', zh: '本校举办的家长交流会的重点摘要与录像。' };
+            if (JSON.stringify(s.body) !== JSON.stringify(b)) support++;
+            s.body = b;
+            s.sub = { en: 'Key takeaways and recordings', zh: '重点摘要与录像' };
+          }
+          if (s.id === 'ai') {
+            (s.links || []).forEach(l => (l.items || []).forEach(i => { if (i.date !== '2027-01-01') { i.date = '2027-01-01'; aiDates++; } }));
+          }
+        });
+      }
       // School Information: show the 2027 lists in the teachers folder straight away
       if (p.id === 'school-information') {
         (p.sections || []).filter(s => s.id === 'teachers').forEach(s => {
@@ -167,7 +189,7 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed, ' + hbl + ' old HBL overview removed');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed, ' + hbl + ' old HBL overview removed, ' + support + ' Parenting Support sections reworded, ' + aiDates + ' AI document dates set to 1 Jan 2027');
   });
 
   try {
