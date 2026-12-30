@@ -5,7 +5,7 @@
  * clear the listed letters in Letters and Announcements (each level keeps its own folder),
  * and stop showing Homework Guidelines and the Student Handbook under Useful Information for All Parents.
  * Also removes three old documents from P6 Booklist and Learning Resources (DSA sheet, 2025 S1 posting and proxy form).
- * School Information › Student Handbook: removes the 2026 handbook link and sets the section up for 2027.
+ * School Information › Student Handbook: removes the 2026 handbook link and adds the 2027 Student Handbook PDF.
  * Homework Guidelines: keeps the folder, clears the listed PDF. Canteen Menus: removes the 2026 menu, text set for 2027.
  * Learning Resources › Home-based Learning: removes the May 2026 HBL overview.
  * Parenting Support: Parent Webinars / Parent Engagement Forum texts no longer tied to one date; AI in primary schools document dates set to 1 Jan 2027.
@@ -38,7 +38,7 @@ function update2027() {
   ['site/published', 'site/draft'].forEach(path => {
     const doc = readDoc_(path);
     if (!doc || !doc.content || !doc.content.pages) { report.push(path + ': not found'); return; }
-    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0, hbl = 0, support = 0, aiDates = 0, busRow = 0, textLinks = 0;
+    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0, hbl = 0, support = 0, aiDates = 0, busRow = 0, textLinks = 0, hb2027 = 0;
     doc.content.pages.forEach(p => {
       // Level pages: the teacher list link and the section text
       if (NEW[p.id]) {
@@ -122,7 +122,12 @@ function update2027() {
           s.links = (s.links || []).filter(l => !/2026/.test(JSON.stringify(l.label || {})));
           handbook += before - s.links.length;
           s.sub = { en: 'The 2027 Student Handbook', zh: '2027年学生手册' };
-          if (!s.links.length) s.body = { en: 'The 2027 Student Handbook will be added here when it is ready.', zh: '2027年学生手册将在准备好后上载到这里。' };
+          const HB = '1u-lpRhZAv3OJhxmPAZjoHRzKEsD38pWS';
+          if (!s.links.some(l => (l.url || '').indexOf(HB) >= 0)) {
+            s.links.unshift({ kind: 'pdf', label: { en: '2027 Student Handbook', zh: '2027年学生手册' }, url: 'https://drive.google.com/file/d/' + HB + '/view' });
+            hb2027++;
+          }
+          s.body = { en: 'Rules, routines and key information for students in 2027.', zh: '2027年学生须知的校规、日常安排和重要资讯。' };
         });
       }
       // School Information › Homework Guidelines: keep the folder, clear the listed PDF
@@ -203,7 +208,7 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed, ' + hbl + ' old HBL overview removed, ' + support + ' Parenting Support sections reworded, ' + aiDates + ' AI document dates set to 1 Jan 2027, ' + busRow + ' old school bus contact removed, ' + textLinks + ' text links added');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed, ' + hbl + ' old HBL overview removed, ' + support + ' Parenting Support sections reworded, ' + aiDates + ' AI document dates set to 1 Jan 2027, ' + busRow + ' old school bus contact removed, ' + textLinks + ' text links added, ' + hb2027 + ' 2027 Student Handbook added');
   });
 
   try {
