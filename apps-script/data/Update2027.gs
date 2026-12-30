@@ -5,6 +5,7 @@
  * clear the listed letters in Letters and Announcements (each level keeps its own folder),
  * and stop showing Homework Guidelines and the Student Handbook under Useful Information for All Parents.
  * Also removes three old documents from P6 Booklist and Learning Resources (DSA sheet, 2025 S1 posting and proxy form).
+ * School Information › Student Handbook: removes the 2026 handbook link and sets the section up for 2027.
  * No folder link is changed.
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
@@ -32,7 +33,7 @@ function update2027() {
   ['site/published', 'site/draft'].forEach(path => {
     const doc = readDoc_(path);
     if (!doc || !doc.content || !doc.content.pages) { report.push(path + ': not found'); return; }
-    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0;
+    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0;
     doc.content.pages.forEach(p => {
       // Level pages: the teacher list link and the section text
       if (NEW[p.id]) {
@@ -109,6 +110,16 @@ function update2027() {
           p6old += before - s.links.length;
         });
       }
+      // School Information › Student Handbook: remove the 2026 link, keep the section for the 2027 handbook
+      if (p.id === 'school-information') {
+        (p.sections || []).filter(s => s.id === 'handbook').forEach(s => {
+          const before = (s.links || []).length;
+          s.links = (s.links || []).filter(l => !/2026/.test(JSON.stringify(l.label || {})));
+          handbook += before - s.links.length;
+          s.sub = { en: 'The 2027 Student Handbook', zh: '2027年学生手册' };
+          if (!s.links.length) s.body = { en: 'The 2027 Student Handbook will be added here when it is ready.', zh: '2027年学生手册将在准备好后上载到这里。' };
+        });
+      }
       // School Information: show the 2027 lists in the teachers folder straight away
       if (p.id === 'school-information') {
         (p.sections || []).filter(s => s.id === 'teachers').forEach(s => {
@@ -128,7 +139,7 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed');
   });
 
   try {
