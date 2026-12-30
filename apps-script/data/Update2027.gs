@@ -2,7 +2,9 @@
  * One-off update for 2027: switch P1–P6 to the 2027 form and subject teacher lists,
  * replace the 2026 parent conference slides (P2–P6) with empty 2027 folders, label P1's conference folder 2027,
  * clear the 2026 Exams and Assessments documents (the section stays, ready for 2027),
- * and clear the listed letters in Letters and Announcements (each level keeps its own folder).
+ * clear the listed letters in Letters and Announcements (each level keeps its own folder),
+ * and stop showing Homework Guidelines and the Student Handbook under Useful Information for All Parents.
+ * No folder or document link is changed.
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
  */
@@ -29,7 +31,7 @@ function update2027() {
   ['site/published', 'site/draft'].forEach(path => {
     const doc = readDoc_(path);
     if (!doc || !doc.content || !doc.content.pages) { report.push(path + ': not found'); return; }
-    let links = 0, conf = 0, exams = 0, letters = 0;
+    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0;
     doc.content.pages.forEach(p => {
       // Level pages: the teacher list link and the section text
       if (NEW[p.id]) {
@@ -88,6 +90,15 @@ function update2027() {
           });
         });
       }
+      // Useful Information for All Parents (on every level page): stop showing Homework Guidelines and the Student Handbook.
+      // They stay on the School Information page with the same links.
+      if (p.id === 'school-information') {
+        (p.sections || []).filter(s => s.id === 'homework' || s.id === 'handbook').forEach(s => {
+          (s.links || []).forEach(l => {
+            if (Array.isArray(l.levels) && l.levels.indexOf('all') >= 0) { l.levels = l.levels.filter(x => x !== 'all'); untagged++; }
+          });
+        });
+      }
       // School Information: show the 2027 lists in the teachers folder straight away
       if (p.id === 'school-information') {
         (p.sections || []).filter(s => s.id === 'teachers').forEach(s => {
@@ -107,12 +118,12 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents');
   });
 
   try {
     const log = readDoc_('site/log') || { entries: [] };
-    const what = 'Updated P1–P6 for 2027: teacher lists, parent conference folders, cleared 2026 exam documents and letters';
+    const what = 'Updated P1–P6 for 2027: teacher lists, conference folders, cleared 2026 exams and letters, tidied Useful Information';
     if ((log.entries || [])[0] && log.entries[0].what === what) throw 'already logged';
     log.entries = [{ t: Date.now(), who: Session.getEffectiveUser().getEmail(), what: what }].concat(log.entries || []).slice(0, 150);
     writeDoc_('site/log', log);
