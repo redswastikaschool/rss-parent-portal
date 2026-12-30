@@ -6,6 +6,7 @@
  * and stop showing Homework Guidelines and the Student Handbook under Useful Information for All Parents.
  * Also removes three old documents from P6 Booklist and Learning Resources (DSA sheet, 2025 S1 posting and proxy form).
  * School Information › Student Handbook: removes the 2026 handbook link and sets the section up for 2027.
+ * Homework Guidelines: keeps the folder, clears the listed PDF. Canteen Menus: removes the 2026 menu, text set for 2027.
  * No folder link is changed.
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
@@ -33,7 +34,7 @@ function update2027() {
   ['site/published', 'site/draft'].forEach(path => {
     const doc = readDoc_(path);
     if (!doc || !doc.content || !doc.content.pages) { report.push(path + ': not found'); return; }
-    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0;
+    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0;
     doc.content.pages.forEach(p => {
       // Level pages: the teacher list link and the section text
       if (NEW[p.id]) {
@@ -120,6 +121,21 @@ function update2027() {
           if (!s.links.length) s.body = { en: 'The 2027 Student Handbook will be added here when it is ready.', zh: '2027年学生手册将在准备好后上载到这里。' };
         });
       }
+      // School Information › Homework Guidelines: keep the folder, clear the listed PDF
+      // School Information › Canteen Menus: remove the 2026 menu, set the text for 2027
+      if (p.id === 'school-information') {
+        (p.sections || []).filter(s => s.id === 'homework').forEach(s => {
+          (s.links || []).filter(l => l.kind === 'folder').forEach(l => { hw += (l.items || []).length; l.items = []; l.checked = '2026-12-30'; });
+        });
+        (p.sections || []).filter(s => s.id === 'canteen').forEach(s => {
+          const before = (s.links || []).length;
+          s.links = (s.links || []).filter(l => l.kind === 'folder' || !/2026/.test(JSON.stringify(l.label || {})));
+          canteen += before - s.links.length;
+          s.body = s.links.length
+            ? { en: 'What each canteen stall sells in 2027.', zh: '2027年各食堂摊位的菜单。' }
+            : { en: 'What each canteen stall sells in 2027. The menus will be added here when they are ready.', zh: '2027年各食堂摊位的菜单将在准备好后上载到这里。' };
+        });
+      }
       // School Information: show the 2027 lists in the teachers folder straight away
       if (p.id === 'school-information') {
         (p.sections || []).filter(s => s.id === 'teachers').forEach(s => {
@@ -139,7 +155,7 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed');
   });
 
   try {
