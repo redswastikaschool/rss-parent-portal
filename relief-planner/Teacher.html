@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Event day timetable</title>
 <style>
-:root{color-scheme:only light;--ink:#131736;--mute:#565c80;--line:#d5d9ea;--soft:#eef0fa;--navy:#1b2463;--red:#c81f27;--redbg:#ffdcdc;--teal:#08675f;--tealbg:#d6f2ed;--rec:#f8def6;--recink:#86257c;--free:#fff1a8}
+:root{color-scheme:only light;--ink:#131736;--mute:#565c80;--line:#d5d9ea;--soft:#eef0fa;--navy:#1b2463;--red:#c81f27;--redbg:#ffdcdc;--teal:#08675f;--tealbg:#d6f2ed;--rec:#f8def6;--recink:#86257c;--dty:#d9e6ff;--free:#fff1a8}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,30px);line-height:1.1;font-weight:800}h2{font-size:22px;line-height:1.2;font-weight:800}
@@ -33,7 +33,7 @@ main{padding-block:18px 60px;display:grid;gap:16px;grid-template-columns:minmax(
 .day .t{background:var(--soft);padding:11px 12px;font-weight:800;color:var(--navy)}.day .t small{display:block;font-weight:600;font-size:13px;color:var(--mute);white-space:nowrap}
 .day .b{padding:11px 14px;display:grid;gap:2px;align-content:center}.day .b>div+div{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 .day .c{font-weight:800;font-size:17px;color:var(--navy)}
-.free .b{background:var(--free);color:#5c4700;font-weight:700}.rec .b{background:var(--rec)}.rel .b{background:var(--tealbg)}.need .b{background:var(--redbg)}
+.free .b{background:var(--free);color:#5c4700;font-weight:700}.rec .b{background:var(--rec)}.dty .b{background:var(--dty)}.rel .b{background:var(--tealbg)}.need .b{background:var(--redbg)}
 .now .t{box-shadow:inset 5px 0 0 var(--red)}
 .ven{display:inline-flex;gap:3px;align-items:flex-start;width:fit-content;max-width:100%;margin-top:4px;padding:2px 7px 2px 5px;border-radius:6px;background:#e4edff;color:#1c4fb0;font-size:13px;line-height:1.35;font-weight:600}.ven svg{flex:none;width:11px;height:11px;margin-top:3px}
 .relt{color:var(--teal);font-weight:700}.needt{color:var(--red);font-weight:700}.gone{color:var(--mute)}
@@ -65,22 +65,23 @@ td.rec{background:var(--rec)}td.rec b,.rec .c{color:var(--recink)}td.rel{backgro
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pad=n=>String(n).padStart(2,'0'),tm=m=>pad(m/60|0)+pad(m%60),dt=d=>new Date(d+'T00:00'),WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const P=[...Array(12).keys()].map(p=>({l:'P'+(p+1),a:450+p*30,z:480+p*30})),ALL=[{l:'Duty',a:420,z:450,d:1},...P,{l:'Duty',a:810,z:840,d:1}];
+const P=[...Array(12).keys()].map(p=>({l:'P'+(p+1),a:450+p*30,z:480+p*30})),ALL=[{l:'Duty',a:420,z:450,d:1},...P,{l:'Dismissal',a:810,z:840,d:1}];
 const PIN='<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 0a4.2 4.2 0 0 0-4.2 4.2C1.8 7.4 6 12 6 12s4.2-4.6 4.2-7.8A4.2 4.2 0 0 0 6 0Zm0 5.8a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Z"/></svg>';
 const loc=l=>l?`<span class="ven">${PIN}<span>${esc(l)}</span></span>`:'',isRec=t=>/(^|\/)\s*recess\b/i.test(t||'');
 /* today and the time now, in Singapore */
 const sg=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:p.year+'-'+p.month+'-'+p.day,m:p.hour*60+ +p.minute}};
 let X=null,cur='',tab='me',cls={},at=0,me='';try{me=localStorage.getItem('event-day-name')||''}catch(e){}
 const day=()=>X.days.find(d=>d.date===cur),mineL=D=>D.mine[me]||[],lev=()=>day()?.levels.find(l=>l.n===tab),wide=()=>innerWidth>=900;
+const dnm=n=>n.replace(/^(before school|after school|dismissal):\s*/i,'').replace(/\s+duty$/i,'');
 function mine(D){
   const pick=`<label class="mute" style="max-width:420px;font-weight:600">${me?'Showing the timetable of':'Choose your name to see your timetable'}<select id="nm"><option value="">Choose your name</option>${X.names.map(n=>`<option ${n===me?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
   if(!me)return pick+'<p class="mute">This phone or computer will remember your name. Or tap a level above to see its timetable.</p>';
-  const L=mineL(D),W=D.away[me]||[],now=sg(),n=P.filter(x=>L.some(i=>i.a<x.z&&x.a<i.z)).length,rl=P.filter(x=>L.some(i=>i.r&&i.a<x.z&&x.a<i.z)).length;
-  return `${pick}<div><h2>${esc(me)}</h2><p class="mute">${n} period${n===1?'':'s'}${rl?`, including ${rl} relief`:''}</p></div>
-  <div class="key"><span><i style="background:var(--free)"></i>Free</span><span><i style="background:var(--tealbg)"></i>Relief</span><span><i style="background:var(--rec)"></i>Recess</span>${W.length?'<span><i style="background:var(--redbg)"></i>Away</span>':''}</div>
-  <ol class="day">${ALL.map(x=>{const h=L.filter(i=>i.a<x.z&&x.a<i.z),g=W.some(w=>w[0]<x.z&&x.a<w[1]);if(x.d&&!h.length)return'';
-    const k=h.some(i=>i.r)?'rel':h.length?(h.every(i=>isRec(i.s))?'rec':''):g?'need':'free',on=now.d===cur&&now.m>=x.a&&now.m<x.z;
-    return `<li class="${k}${on?' now':''}"><div class="t">${x.l}<small>${tm(x.a)}–${tm(x.z)}</small></div><div class="b">${h.map(i=>`<div><span class="c">${esc(i.d?i.c.replace(/^(before|after) school:\s*/i,''):i.c)}</span>${i.r?`<br><span class="relt">Relief${i.f?' for '+esc(i.f):''}</span>`:''}${i.s?'<br>'+esc(i.s):''}${i.l?'<br>'+loc(i.l):''}</div>`).join('')||(g?'<span class="needt">Away</span>':'Free')}</div></li>`}).join('')}</ol>`;
+  const L=mineL(D),W=D.away[me]||[],now=sg(),n=P.filter(x=>L.some(i=>i.a<x.z&&x.a<i.z)).length,du=[...new Set(L.filter(i=>i.d).sort((x,y)=>x.a-y.a).map(i=>dnm(i.c)))],rl=P.filter(x=>L.some(i=>i.r&&i.a<x.z&&x.a<i.z)).length;
+  return `${pick}<div><h2>${esc(me)}</h2><p class="mute">${n} period${n===1?'':'s'}${rl?`, including ${rl} relief`:''}${du.length?`. Duty: ${esc(du.join(', '))}`:''}</p></div>
+  <div class="key"><span><i style="background:var(--free)"></i>Free</span><span><i style="background:var(--tealbg)"></i>Relief</span><span><i style="background:var(--rec)"></i>Recess</span>${L.some(i=>i.d)?'<span><i style="background:var(--dty)"></i>Duty</span>':''}${W.length?'<span><i style="background:var(--redbg)"></i>Away</span>':''}</div>
+  <ol class="day">${ALL.map(x=>{const h=L.filter(i=>!x.d?i.a<x.z&&x.a<i.z:i.d&&(x.a<450?i.a<450:i.z>810)),g=W.some(w=>w[0]<x.z&&x.a<w[1]);if(x.d&&!h.length)return'';
+    const k=h.some(i=>i.r)?'rel':h.length?(h.every(i=>isRec(i.s))?'rec':h.every(i=>i.d)?'dty':''):g?'need':'free',on=now.d===cur&&now.m>=x.a&&now.m<x.z;
+    return `<li class="${k}${on?' now':''}"><div class="t">${x.l}<small>${x.d&&h.length?tm(Math.min(...h.map(i=>i.a)))+'–'+tm(Math.max(...h.map(i=>i.z))):tm(x.a)+'–'+tm(x.z)}</small></div><div class="b">${h.map(i=>`<div><span class="c">${esc(i.d?dnm(i.c):i.c)}</span>${i.r?`<br><span class="relt">Relief${i.f?' for '+esc(i.f):''}</span>`:''}${i.s?'<br>'+esc(i.s)+(i.d&&(h.length>1||i.a%30||i.z%30)?', '+tm(i.a)+'–'+tm(i.z):''):''}${i.l?'<br>'+loc(i.l):''}</div>`).join('')||(g?'<span class="needt">Away</span>':'Free')}</div></li>`}).join('')}</ol>`;
 }
 const cell=x=>!x?'<td></td>':`<td class="${x.k||(isRec(x.s)?'rec':'')}"><b>${esc(x.s)}</b>${x.ps.map(who).join('')}${loc(x.l)}</td>`;
 const who=([t,k])=>k==='rel'?`<span class="relt">${esc(t)} (relief)</span>`:k==='need'?`<span class="needt">${esc(t)}</span>`:k==='away'?`<span class="gone">${esc(t)} (away)</span>`:`<span>${esc(t)}</span>`;
