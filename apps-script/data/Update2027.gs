@@ -122,7 +122,8 @@ function update2027() {
           s.links = (s.links || []).filter(l => !/2026/.test(JSON.stringify(l.label || {})));
           handbook += before - s.links.length;
           s.sub = { en: 'The 2027 Student Handbook', zh: '2027年学生手册' };
-          const HB = '1u-lpRhZAv3OJhxmPAZjoHRzKEsD38pWS';
+          const HB = '10udI8Xy1U9p2TkMTmD97WSHKMIh8TJ87', HB_OLD = '1u-lpRhZAv3OJhxmPAZjoHRzKEsD38pWS';
+          s.links = s.links.filter(l => (l.url || '').indexOf(HB_OLD) < 0);
           if (!s.links.some(l => (l.url || '').indexOf(HB) >= 0)) {
             s.links.unshift({ kind: 'pdf', label: { en: '2027 Student Handbook', zh: '2027年学生手册' }, url: 'https://drive.google.com/file/d/' + HB + '/view' });
             hb2027++;
