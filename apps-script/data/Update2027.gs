@@ -1,6 +1,7 @@
 /**
  * One-off update for 2027: switch P1–P6 to the 2027 form and subject teacher lists,
- * replace the 2026 parent conference slides (P2–P6) with empty 2027 folders, and label P1's conference folder 2027.
+ * replace the 2026 parent conference slides (P2–P6) with empty 2027 folders, label P1's conference folder 2027,
+ * and clear the 2026 Exams and Assessments documents (the section stays, ready for 2027).
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
  */
@@ -27,7 +28,7 @@ function update2027() {
   ['site/published', 'site/draft'].forEach(path => {
     const doc = readDoc_(path);
     if (!doc || !doc.content || !doc.content.pages) { report.push(path + ': not found'); return; }
-    let links = 0, conf = 0;
+    let links = 0, conf = 0, exams = 0;
     doc.content.pages.forEach(p => {
       // Level pages: the teacher list link and the section text
       if (NEW[p.id]) {
@@ -61,6 +62,20 @@ function update2027() {
           if (b.zh) b.zh = b.zh.replace('以及2026年家长会的简报', '以及今年家长会的简报');
         });
       }
+      // Exams and Assessments: remove the 2026 documents, keep the section
+      if (/^p[1-6]$/.test(p.id)) {
+        (p.sections || []).filter(s => s.id === 'exams').forEach(s => {
+          const before = (s.links || []).length;
+          s.links = (s.links || []).filter(l => !/2026/.test(JSON.stringify(l.label || {})));
+          exams += before - s.links.length;
+          const lv = p.id.slice(1), zhn = { 1: '一', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六' }[lv];
+          if (!s.links.length) {
+            s.body = s.body || {};
+            s.body.en = 'The 2027 assessment plan and test dates for P' + lv + ' will be added here when they are ready.';
+            s.body.zh = '2027年' + zhn + '年级的评估计划和考试日期将在准备好后上载到这里。';
+          }
+        });
+      }
       // School Information: show the 2027 lists in the teachers folder straight away
       if (p.id === 'school-information') {
         (p.sections || []).filter(s => s.id === 'teachers').forEach(s => {
@@ -80,12 +95,12 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed');
   });
 
   try {
     const log = readDoc_('site/log') || { entries: [] };
-    const what = 'Updated P1–P6 to the 2027 teacher lists and 2027 parent conference folders';
+    const what = 'Updated P1–P6 for 2027: teacher lists, parent conference folders, cleared 2026 exam documents';
     if ((log.entries || [])[0] && log.entries[0].what === what) throw 'already logged';
     log.entries = [{ t: Date.now(), who: Session.getEffectiveUser().getEmail(), what: what }].concat(log.entries || []).slice(0, 150);
     writeDoc_('site/log', log);
