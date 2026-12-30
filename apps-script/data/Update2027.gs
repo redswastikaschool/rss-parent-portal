@@ -1,6 +1,6 @@
 /**
  * One-off update for 2027: switch P1–P6 to the 2027 form and subject teacher lists,
- * and rename the parent conference slide links to 2027.
+ * remove the 2026 parent conference slides (P2–P6), and label P1's conference folder 2027.
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
  */
@@ -26,10 +26,9 @@ function update2027() {
         (p.sections || []).filter(s => s.id === 'teachers').forEach(s => {
           (s.links || []).forEach(l => {
             const lab = l.label || {};
-            if (/parent conference/i.test(lab.en || '') || /家长会/.test(lab.zh || '')) {
+            if (l.kind === 'folder' && (/parent conference/i.test(lab.en || '') || /家长会/.test(lab.zh || ''))) {
               lab.en = (lab.en || '').replace(/20\d\d/, '2027');
               if (lab.zh) lab.zh = lab.zh.replace(/20\d\d/, '2027');
-              conf++;
             }
             if (/form and subject teachers/i.test(lab.en || '')) {
               lab.en = lab.en.replace(/20\d\d/, '2027');
@@ -38,11 +37,16 @@ function update2027() {
               links++;
             }
           });
+          const before = (s.links || []).length;
+          s.links = (s.links || []).filter(l => !(l.kind !== 'folder' && /parent conference/i.test((l.label || {}).en || '') && /2026/.test(JSON.stringify(l.label || {}))));
+          conf += before - s.links.length;
           const b = s.body || {};
           if (b.en) b.en = b.en
-            .replace('the slides shared at the 2026 parent conference.', "the slides shared at this year's parent conference.")
             .replace('teachers for 2026', 'teachers for 2027');
-          if (b.zh) b.zh = b.zh.replace(/^2026年/, '2027年').replace('以及2026年家长会的简报', '以及今年家长会的简报');
+          const hasSlides = (s.links || []).some(l => /parent conference/i.test((l.label || {}).en || ''));
+          if (b.en && !hasSlides) b.en = b.en.replace(/, and the slides shared at (this year's|the 20\d\d) parent conference\./, '.');
+          if (b.zh) b.zh = b.zh.replace(/^2026年/, '2027年');
+          if (b.zh && !hasSlides) b.zh = b.zh.replace(/，以及(今年|20\d\d年)家长会的简报。/, '。');
         });
       }
       // School Information: show the 2027 lists in the teachers folder straight away
@@ -64,12 +68,12 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists and ' + conf + ' parent conference links updated');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' old conference slide links removed');
   });
 
   try {
     const log = readDoc_('site/log') || { entries: [] };
-    const what = 'Updated P1–P6 to the 2027 teacher lists and parent conference links';
+    const what = 'Updated P1–P6 to the 2027 teacher lists and removed the 2026 conference slides';
     if ((log.entries || [])[0] && log.entries[0].what === what) throw 'already logged';
     log.entries = [{ t: Date.now(), who: Session.getEffectiveUser().getEmail(), what: what }].concat(log.entries || []).slice(0, 150);
     writeDoc_('site/log', log);
