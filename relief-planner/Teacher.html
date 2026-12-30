@@ -75,7 +75,7 @@ const day=()=>X.days.find(d=>d.date===cur),mineL=D=>D.mine[me]||[],lev=()=>day()
 const dnm=n=>n.replace(/^(before school|after school|dismissal):\s*/i,'').replace(/\s+duty$/i,'');
 function mine(D){
   const pick=`<label class="mute" style="max-width:420px;font-weight:600">${me?'Showing the timetable of':'Choose your name to see your timetable'}<select id="nm"><option value="">Choose your name</option>${X.names.map(n=>`<option ${n===me?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
-  if(!me)return pick+'<p class="mute">This phone or computer will remember your name. Or tap a level above to see its timetable.</p>';
+  if(!me)return pick+'<p class="mute">This phone or computer will remember your name. Or tap a level above to see its timetable.</p><p class="mute" style="font-size:13px">Version: 30 Dec, Deployment</p>';
   const L=mineL(D),W=D.away[me]||[],now=sg(),n=P.filter(x=>L.some(i=>i.a<x.z&&x.a<i.z)).length,du=[...new Set(L.filter(i=>i.d).sort((x,y)=>x.a-y.a).map(i=>dnm(i.c)))],rl=P.filter(x=>L.some(i=>i.r&&i.a<x.z&&x.a<i.z)).length;
   return `${pick}<div><h2>${esc(me)}</h2><p class="mute">${n} period${n===1?'':'s'}${rl?`, including ${rl} relief`:''}${du.length?`. Duty: ${esc(du.join(', '))}`:''}</p></div>
   <div class="key"><span><i style="background:var(--free)"></i>Free</span><span><i style="background:var(--tealbg)"></i>Relief</span><span><i style="background:var(--rec)"></i>Recess</span>${L.some(i=>i.d)?'<span><i style="background:var(--dty)"></i>Duty</span>':''}${W.length?'<span><i style="background:var(--redbg)"></i>Away</span>':''}</div>
