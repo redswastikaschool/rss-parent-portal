@@ -12,6 +12,7 @@
  * Who do I contact?: removes the 'School bus until 31 Dec 2026' (Goh Transport) row.
  * Links every mention of the MIMS Self-Service Password Reset (SSPR) and the school helpline form in page text.
  * My Child's Level › Primary 1: adds the Year Head welcome video, School Life and Routines (FAQs) and Settling into Primary 1 infographics, with picture cards.
+ * School Information › Accident insurance: replaces the 2026 fact sheet with the 2027 one.
  * No folder link is changed.
  * Paste into the Data project as a new script file, choose update2027Teachers and click Run.
  * Safe to run more than once. You can delete this file afterwards.
@@ -39,7 +40,7 @@ function update2027() {
   ['site/published', 'site/draft'].forEach(path => {
     const doc = readDoc_(path);
     if (!doc || !doc.content || !doc.content.pages) { report.push(path + ': not found'); return; }
-    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0, hbl = 0, support = 0, aiDates = 0, busRow = 0, textLinks = 0, hb2027 = 0, p1media = 0;
+    let links = 0, conf = 0, exams = 0, letters = 0, untagged = 0, p6old = 0, handbook = 0, hw = 0, canteen = 0, hbl = 0, support = 0, aiDates = 0, busRow = 0, textLinks = 0, hb2027 = 0, p1media = 0, gpa = 0;
     doc.content.pages.forEach(p => {
       // Level pages: the teacher list link and the section text
       if (NEW[p.id]) {
@@ -197,6 +198,18 @@ function update2027() {
         const add = P1_MEDIA_().filter(n => !p.sections.some(x => x.id === n.id));
         if (add.length) { p.sections.unshift.apply(p.sections, add); p1media += add.length; }
       }
+      // School Information › Accident insurance: 2027 fact sheet in place of the 2026 one
+      if (p.id === 'services') {
+        (p.sections || []).filter(s => s.id === 'insurance').forEach(s => {
+          (s.links || []).forEach(l => {
+            if ((l.url || '').indexOf('1LVrJ3PPg4NARSfjGe9Sk4iQXb2dXyCHe') >= 0) {
+              l.url = 'https://drive.google.com/file/d/1vMfdIM5PZwM3v1oUEnDwT0fGgQXJzHvG/view';
+              l.label = { en: '2027 Group Personal Accident Insurance fact sheet', zh: '2027年团体个人意外保险说明书' };
+              gpa++;
+            }
+          });
+        });
+      }
       // School Information: show the 2027 lists in the teachers folder straight away
       if (p.id === 'school-information') {
         (p.sections || []).filter(s => s.id === 'teachers').forEach(s => {
@@ -216,7 +229,7 @@ function update2027() {
     if (path === 'site/published') doc.publishedAt = Date.now();
     else { doc.updatedAt = Date.now(); doc.updatedBy = Session.getEffectiveUser().getEmail(); }
     writeDoc_(path, doc);
-    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed, ' + hbl + ' old HBL overview removed, ' + support + ' Parenting Support sections reworded, ' + aiDates + ' AI document dates set to 1 Jan 2027, ' + busRow + ' old school bus contact removed, ' + textLinks + ' text links added, ' + hb2027 + ' 2027 Student Handbook added, ' + p1media + ' P1 sections added');
+    report.push(path + ': ' + links + ' teacher lists updated, ' + conf + ' conference links set to the 2027 folders, ' + exams + ' old exam documents removed, ' + letters + ' old letters cleared, ' + untagged + ' links taken off Useful Information for All Parents, ' + p6old + ' old P6 documents removed, ' + handbook + ' old handbook link removed, ' + hw + ' homework PDF cleared, ' + canteen + ' old canteen menu removed, ' + hbl + ' old HBL overview removed, ' + support + ' Parenting Support sections reworded, ' + aiDates + ' AI document dates set to 1 Jan 2027, ' + busRow + ' old school bus contact removed, ' + textLinks + ' text links added, ' + hb2027 + ' 2027 Student Handbook added, ' + p1media + ' P1 sections added, ' + gpa + ' insurance fact sheet updated to 2027');
   });
 
   try {
