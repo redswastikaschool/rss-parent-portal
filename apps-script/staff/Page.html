@@ -816,7 +816,19 @@ body.staffmode{background:var(--bg)}
 :is(#staff,#dlgroot) .steps{margin:0 0 10px;padding-left:20px}:is(#staff,#dlgroot) .steps li{margin:6px 0}
 #dlgroot .dtip,:is(#staff,#dlgroot) .dtip{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;line-height:1.45}:is(#staff,#dlgroot) .dtip svg{flex:none;margin-top:2px}:is(#staff,#dlgroot) .dtip a,:is(#staff,#dlgroot) .hint a{color:inherit;font-weight:700;text-decoration:underline}:is(#staff,#dlgroot) .fillbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:2px 0 10px}:is(#staff,#dlgroot) .fillbar .hint{flex:1;min-width:200px;margin:0}:is(#staff,#dlgroot) .hint.bad{color:#b4232c}:is(#staff,#dlgroot) .hint.ok{color:#0e7a4f}:is(#staff,#dlgroot) .msg{padding:10px 14px;border-radius:12px;background:var(--navysoft);font-size:14.5px;margin:8px 0}
 :is(#staff,#dlgroot) .center{min-height:100vh;display:grid;place-items:center;padding:20px}
-:is(#staff,#dlgroot) .gate{max-width:440px;padding:28px;text-align:center;display:grid;gap:12px;justify-items:center}:is(#staff,#dlgroot) .gate h1{margin:0;font-size:22px}:is(#staff,#dlgroot) .gate p{margin:0;color:var(--mute)}
+:is(#staff,#dlgroot) .gatepic{width:200px;height:200px;object-fit:contain}.gatealt{font-size:14px;color:#2b49b0}
+.wel{max-width:460px;width:100%;padding:0;overflow:hidden;text-align:left}
+.welpic{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:center 40%}
+.welin{padding:24px 26px 26px;display:grid;gap:12px}
+.wel h1{margin:0;font-size:24px;color:var(--navy)}
+.wel p{margin:0;color:var(--mute)}
+.wel .who{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.wel .av{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.wel .who b{display:block;color:var(--ink)}.wel .who small{color:var(--mute);font-size:13.5px;word-break:break-all}
+.wel .welgo{width:100%;justify-content:center;padding:13px;font-size:16px}
+.welskip{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink)}.welskip input{width:18px;height:18px;accent-color:var(--navy)}
+.welalt{font-size:14px;color:#2b49b0}
+.gate{max-width:440px;padding:28px;text-align:center;display:grid;gap:12px;justify-items:center}:is(#staff,#dlgroot) .gate h1{margin:0;font-size:22px}:is(#staff,#dlgroot) .gate p{margin:0;color:var(--mute)}
 /* dialogs */
 #dlgroot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}#dlgroot[hidden]{display:none}
 #dlgroot .ov{position:absolute;inset:0;background:rgba(10,12,30,.45);backdrop-filter:blur(3px)}
@@ -1574,6 +1586,17 @@ function pageDetail(p){const pi=pagesOf().indexOf(p),secs=p.sections=p.sections|
 
 /* ---------- shell ---------- */
 const TABS=()=>[['overview','Overview','layout'],['home','Home page','home'],['pages','Pages','pages'],['links','All links','link'],['site','Public website','globe'],...(isAdmin()?[['team','Team','users']]:[])];
+const PP_STAFF_URL='https://script.google.com/a/macros/moe.edu.sg/s/AKfycbysRnKzor5HYkrxJfGS78zw-HO1D_9kTNiKZEO0euPaOvCPMw1HGymDJZWdWst-pJme/exec';
+function ppSkip(){try{return localStorage.getItem('pp_skip_welcome')==='1'}catch(e){return false}}
+function ppName(em){const u=String(em||'').split('@')[0].replace(/[._]+/g,' ').replace(/\d+/g,'').trim();return u?u.replace(/\b\w/g,c=>c.toUpperCase()):'Staff member'}
+function ppWelcome(root){const nm=ppName(me),ini=nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+ const img=window.PORTAL_IMG_BASE?'<img class="welpic" src="'+esc(window.PORTAL_IMG_BASE+'img/staff/hero.webp')+'" alt="" width="1400" height="933">':'';
+ root.innerHTML='<div class="center"><div class="card wel">'+img+'<div class="welin"><h1>Welcome</h1><p>You’re signed in with your Google account.</p>'
+  +'<div class="who"><span class="av">'+esc(ini)+'</span><span><b>'+esc(nm)+'</b><small>'+esc(me||'')+'</small></span></div>'
+  +'<button type="button" class="btn pri welgo" id="welgo">Continue</button>'
+  +'<label class="welskip"><input type="checkbox" id="welskip" checked> Skip this page next time</label>'
+  +'<a class="welalt" target="_top" href="https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(PP_STAFF_URL)+'">Use a different account</a></div></div></div>';
+ const go=root.querySelector('#welgo');go.focus();go.onclick=()=>{try{if(root.querySelector('#welskip').checked)localStorage.setItem('pp_skip_welcome','1');else localStorage.removeItem('pp_skip_welcome')}catch(e){}window.__ppWelcomed=true;renderDash()}}
 function renderDash(){const root=$('#staff');if(!document.body.classList.contains('staffmode'))return;
  if(role==='admin'&&work&&D.draft&&D.draft.status!=='submitted'&&(work.version||0)<3){let n=0;const sv=(work.pages||[]).find(p=>p.id==='services');const bk=sv&&(sv.sections||[]).find(x=>x.id==='books');
   ((bk&&bk.links)||[]).forEach(l=>{if(Array.isArray(l.levels)&&l.levels.length&&!l.levelSec&&/booklist/i.test(txt(l.label))){l.levelSec='resources';n++}});
@@ -1612,7 +1635,8 @@ function renderDash(){const root=$('#staff');if(!document.body.classList.contain
  const roleName=isAdmin()?'Administrator':role==='admin'?'Administrator (moderator view)':'Moderator';
  if(role==='loading')return root.innerHTML='<div class="center"><div class="card gate"><p>Checking your access…</p></div></div>';
  if(role==='signedout')return root.innerHTML='<div class="center"><div class="card gate">'+Portal.duo('key')+'<h1>Sign in to manage the portal</h1><p>'+(window.PORTAL_HOST==='gas'?(window.PORTAL_SIGNIN_MSG||'Open the staff link while signed in with your school Google account. Parents don’t need to sign in.'):'Open this page in claude.ai while signed in with your school account. Parents don’t need to sign in.')+'</p><a class="btn ghost" href="#">Back to the portal</a></div></div>';
- if(role==='viewer')return root.innerHTML='<div class="center"><div class="card gate">'+Portal.duo('shield')+'<h1>You don’t have editing access</h1><p>'+(window.PORTAL_HOST==='gas'?'You’re signed in as <b>'+esc(me||'')+'</b>. Ask a portal administrator to add this email under Team.':'Ask a portal administrator to give you Contributor access in the Share menu and add you under Team.')+'</p><a class="btn ghost" href="#">Back to the portal</a></div></div>';
+ if(role==='viewer')return root.innerHTML='<div class="center"><div class="card gate">'+(window.PORTAL_HOST==='gas'&&window.PORTAL_IMG_BASE?'<img class="gatepic" src="'+esc(window.PORTAL_IMG_BASE+'img/staff/noaccess.webp')+'" alt="" width="200" height="200">':Portal.duo('shield'))+'<h1>You don’t have editing access</h1><p>'+(window.PORTAL_HOST==='gas'?'You’re signed in as <b>'+esc(me||'')+'</b>. Ask a portal administrator to add this email under Team.':'Ask a portal administrator to give you Contributor access in the Share menu and add you under Team.')+'</p><a class="btn ghost" href="#">Back to the portal</a>'+(window.PORTAL_HOST==='gas'?'<a class="gatealt" target="_top" href="https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(PP_STAFF_URL)+'">Use a different account</a>':'')+'</div></div>';
+ if(window.PORTAL_HOST==='gas'&&!window.__ppWelcomed&&!ppSkip())return ppWelcome(root);
  if(D.draft===undefined)return root.innerHTML='<div class="center"><div class="card gate"><p>Loading the draft…</p></div></div>';
  if(!D.draft||!work)return root.innerHTML='<div class="center"><div class="card gate">'+Portal.duo('star')+'<h1>Start editing</h1><p>There’s no shared draft yet. Start one from what parents see now. Nothing changes for parents until you publish.</p><button class="btn pri" data-a="start">Start a draft</button><a class="btn ghost" href="#">Back to the portal</a></div></div>';
  const tabs=TABS();if(!tabs.some(t=>t[0]===tab))tab='overview';const tt=tabs.find(t=>t[0]===tab);
